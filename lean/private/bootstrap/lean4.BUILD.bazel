@@ -113,11 +113,23 @@ lean_cpp_stage(
     version_substitutions = _VERSION_SUBSTITUTIONS_FOR_PLATFORM,
 )
 
+# Mirrors `leanOptions` and `moreLeanArgs` in src/lakefile.toml.in, plus the `--wfail` CMake passes
+# to Lake.
+_CORE_OPTIONS = {"linter.coreInternal": "true"}
+
+_CORE_LEAN_ARGS = [
+    "-Dinterpreter.prefer_native=false",
+    "-Dpp.rawOnError=true",
+    "-DwarningAsError=true",
+]
+
 [
     lean_module(
         name = module,
         src = src,
+        lean_args = _CORE_LEAN_ARGS,
         module = module,
+        options = _CORE_OPTIONS,
         deps = {":" + dep: kind for dep, kind in imports.items()},
     )
     for module, (src, imports) in LEAN4_MODULES.items()

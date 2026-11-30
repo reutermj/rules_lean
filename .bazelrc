@@ -1,5 +1,13 @@
 build --incompatible_strict_action_env
 
+# Share Lean compile actions across configurations: the standard library is built for the
+# compiler in the exec configuration and again for user code in each target configuration, with
+# identical outputs. Cross-build reuse needs a disk or remote cache (e.g. `--disk_cache`).
+# Path mapping is limited to `LeanCompile`; see docs/issues/path-mapping.md.
+build --experimental_output_paths=strip
+build '--modify_execution_info=^(?!LeanCompile$).*=-supports-path-mapping'
+
 # Machine-local settings, e.g.
 #   common --repo_env=RULES_LEAN_LEAN4_PATH=/path/to/lean4
+#   build --disk_cache=~/.cache/bazel-disk-cache
 try-import %workspace%/user.bazelrc

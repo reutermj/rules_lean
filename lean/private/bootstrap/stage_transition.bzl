@@ -3,6 +3,7 @@
 load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
 load("//lean/private:bootstrap_stages.bzl", "DEFAULT_BOOTSTRAP_STAGE")
+load("//lean/private:lean_module.bzl", "LeanModuleInfo")
 
 _BOOTSTRAP_STAGE = str(Label("//lean:bootstrap_stage"))
 
@@ -63,6 +64,49 @@ builds all of them in a single configuration; only the Lean modules differ per s
             cfg = _default_stage_transition,
             executable = True,
             mandatory = True,
+        ),
+    },
+)
+
+# The compiler of stage N is linked from modules built by stage N-1, so code compiled by stage N
+# imports those same modules. stage0's compiler is built from committed C rather than modules, so
+# its code imports modules it compiled itself.
+_PREVIOUS_STAGE = {
+    "stage0": "stage0",
+    "stage1": "stage0",
+    "stage2": "stage1",
+}
+
+def _previous_stage_transition_impl(settings, _attr):
+    return {_BOOTSTRAP_STAGE: _PREVIOUS_STAGE[settings[_BOOTSTRAP_STAGE]]}
+
+_previous_stage_transition = transition(
+    implementation = _previous_stage_transition_impl,
+    inputs = [_BOOTSTRAP_STAGE],
+    outputs = [_BOOTSTRAP_STAGE],
+)
+
+def _lean_stdlib_module_impl(ctx):
+    actual = ctx.attr.actual[0]
+    return [
+        actual[DefaultInfo],
+        actual[LeanModuleInfo],
+        actual[CcInfo],
+        actual[OutputGroupInfo],
+    ]
+
+lean_stdlib_module = rule(
+    implementation = _lean_stdlib_module_impl,
+    doc = """A module of Lean's standard library as importers in this configuration should see it.
+
+It is built by the previous bootstrap stage's compiler: the same build the current stage's
+compiler was linked from, so importing the standard library reuses it instead of compiling the
+standard library once more.""",
+    attrs = {
+        "actual": attr.label(
+            cfg = _previous_stage_transition,
+            mandatory = True,
+            providers = [LeanModuleInfo, CcInfo],
         ),
     },
 )

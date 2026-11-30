@@ -45,6 +45,8 @@ LEAN_VERSION_PATCH = "{patch}"
         patch = _cmake_set_value(cmake, "LEAN_VERSION_PATCH"),
     ))
     rctx.file("BUILD.bazel", rctx.read(rctx.attr.build_file))
+    for path, build_file in rctx.attr.build_files.items():
+        rctx.file(path, rctx.read(build_file))
     rctx.file("REPO.bazel", "")
 
 lean_source = repository_rule(
@@ -52,6 +54,10 @@ lean_source = repository_rule(
     doc = "Fetches the Lean 4 sources (or links a local checkout) and adds the rules_lean BUILD overlay.",
     attrs = {
         "build_file": attr.label(mandatory = True, allow_single_file = True),
+        "build_files": attr.string_keyed_label_dict(
+            doc = "Additional BUILD files, keyed by their path in the repository.",
+            allow_files = True,
+        ),
         "sha256": attr.string(),
         "strip_prefix": attr.string(),
         "urls": attr.string_list(),
