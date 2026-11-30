@@ -44,11 +44,13 @@ def _lake_package_impl(rctx):
         options.update(lib.get("leanOptions", {}))
         attrs = _option_lines(options)
         attrs += '    package = "%s",\n' % rctx.attr.package
+        if rctx.attr.compile_data:
+            attrs += '    compile_data = ["//:lean_compile_data"],\n'
         attrs += '    visibility = ["//visibility:public"],\n'
         for root in lib.get("roots", [lib["name"]]):
             module_prefixes[root] = attrs
 
-    external = {root: _STDLIB for root in ["Init", "Std", "Lean"]}
+    external = {root: _STDLIB for root in ["Init", "Std", "Lean", "Lake"]}
     for root, repo in rctx.attr.module_roots.items():
         if root not in module_prefixes:
             external[root] = "@%s//:" % repo
@@ -63,11 +65,21 @@ def _lake_package_impl(rctx):
     )
     if not rctx.path("BUILD.bazel").exists:
         rctx.file("BUILD.bazel", "")
+    if rctx.attr.compile_data:
+        # Files Lean reads during elaboration, e.g. through `include_str`, for every module.
+        rctx.file("BUILD.bazel", rctx.read("BUILD.bazel") + """
+filegroup(
+    name = "lean_compile_data",
+    srcs = glob(%s),
+    visibility = ["//:__subpackages__"],
+)
+""" % json.encode(rctx.attr.compile_data))
 
 lake_package = repository_rule(
     implementation = _lake_package_impl,
     doc = "A Lake package fetched from GitHub with `lean_module` targets generated for its libraries.",
     attrs = {
+        "compile_data": attr.string_list(doc = "Globs of files (relative to the package root) that modules read while they are elaborated, e.g. through `include_str`."),
         "lean_libs": attr.string_list(doc = "For a lakefile.lean: the `lean_lib` root modules."),
         "lean_options": attr.string_dict(doc = "For a lakefile.lean: the package's `leanOptions`."),
         "module_roots": attr.string_dict(doc = "Root module name -> repository of every package in the build, for resolving imports across packages."),

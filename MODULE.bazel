@@ -49,3 +49,34 @@ register_toolchains(
 lake = use_extension("//lake:extensions.bzl", "lake", dev_dependency = True)
 lake.manifest(manifest = "//test/lake:lake-manifest.json")
 use_repo(lake, "batteries")
+
+# Mathlib and every package its lake-manifest.json pins, for //test/mathlib.
+lake.package(
+    name = "mathlib",
+    rev = "af798d578731413b44689948db4669bd16a8aad9",
+    url = "https://github.com/leanprover-community/mathlib4",
+)
+lake.manifest(manifest = "//test/mathlib:lake-manifest.json")
+
+# Settings from the lakefile.lean files of mathlib and ProofWidgets4.
+lake.config(
+    name = "mathlib",
+    lean_libs = ["Mathlib"],
+    lean_options = {
+        "autoImplicit": "false",
+        "maxSynthPendingDepth": "3",
+        "pp.unicode.fun": "true",
+        "weak.linter.allScriptsDocumented": "true",
+        "weak.linter.checkInitImports": "true",
+        "weak.linter.mathlibStandardSet": "true",
+        "weak.linter.style.header": "true",
+        "weak.linter.style.longFile": "1500",
+        "weak.linter.unnecessarySeqFocus": "false",
+        "weak.linter.unreachableTactic": "false",
+    },
+)
+lake.config(
+    name = "proofwidgets",
+    lean_libs = ["ProofWidgets"],
+)
+use_repo(lake, "mathlib")

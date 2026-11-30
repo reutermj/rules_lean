@@ -46,7 +46,7 @@ const (
 var flagAttrs = map[string]string{"public": "public_deps", "meta": "meta_deps", "all": "all_deps"}
 
 // Root module names whose imports resolve to the standard library shipped with the toolchain.
-var stdlibRoots = map[string]bool{"Init": true, "Std": true, "Lean": true}
+var stdlibRoots = map[string]bool{"Init": true, "Std": true, "Lean": true, "Lake": true}
 
 type leanConfig struct {
 	// Repository-relative directory that module names are relative to.

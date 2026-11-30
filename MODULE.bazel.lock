@@ -275,25 +275,242 @@
   "moduleExtensions": {
     "//lake:extensions.bzl%lake": {
       "general": {
-        "bzlTransitiveDigest": "99Xdycake2H2kak8IE+avg2Wo6OQJ7WLcVCC+XTrmAM=",
-        "usagesDigest": "NZXI7ndeg0m8+CAmp8DIDMlAMfmtvYJOtYHBT2i2Kag=",
+        "bzlTransitiveDigest": "LpNd9ED35VLvUIT7/IIxYkFjrEbbLvmOGMvyuwWTVj0=",
+        "usagesDigest": "tKMpjrHe0MyX49k1dtWfGd4LOAHS3CKl2n0QX1uTbPk=",
         "recordedInputs": [
-          "FILE:@@//test/lake/lake-manifest.json b3e238a21611e8799c254261fef66b3d2ee23dde240ffe9764a90e0c169101cb"
+          "FILE:@@//test/lake/lake-manifest.json b3e238a21611e8799c254261fef66b3d2ee23dde240ffe9764a90e0c169101cb",
+          "FILE:@@//test/mathlib/lake-manifest.json f29d26c8e0c8036736194328197bfd3e4542ee7431793a1d5b31a700a49bd2d5"
         ],
         "generatedRepoSpecs": {
+          "mathlib": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [
+                "Mathlib"
+              ],
+              "lean_options": {
+                "autoImplicit": "false",
+                "maxSynthPendingDepth": "3",
+                "pp.unicode.fun": "true",
+                "weak.linter.allScriptsDocumented": "true",
+                "weak.linter.checkInitImports": "true",
+                "weak.linter.mathlibStandardSet": "true",
+                "weak.linter.style.header": "true",
+                "weak.linter.style.longFile": "1500",
+                "weak.linter.unnecessarySeqFocus": "false",
+                "weak.linter.unreachableTactic": "false"
+              },
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "mathlib",
+              "rev": "af798d578731413b44689948db4669bd16a8aad9",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/mathlib4"
+            }
+          },
           "batteries": {
             "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
             "attributes": {
+              "compile_data": [],
               "lean_libs": [],
               "lean_options": {},
               "module_roots": {
-                "Batteries": "batteries"
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
               },
               "package": "batteries",
               "rev": "3b21c69529339a002bf23da058d8b9b541d0a785",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/batteries"
+            }
+          },
+          "plausible": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [],
+              "lean_options": {},
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "plausible",
+              "rev": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/plausible"
+            }
+          },
+          "LeanSearchClient": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [],
+              "lean_options": {},
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "LeanSearchClient",
+              "rev": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/LeanSearchClient"
+            }
+          },
+          "importGraph": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [],
+              "lean_options": {},
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "importGraph",
+              "rev": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/import-graph"
+            }
+          },
+          "proofwidgets": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [
+                "ProofWidgets"
+              ],
+              "lean_options": {},
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "proofwidgets",
+              "rev": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/ProofWidgets4"
+            }
+          },
+          "aesop": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [],
+              "lean_options": {},
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "aesop",
+              "rev": "637fdbb8689a3387a82568b07355231f892144d7",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/aesop"
+            }
+          },
+          "Qq": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [],
+              "lean_options": {},
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "Qq",
+              "rev": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/quote4"
+            }
+          },
+          "Cli": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "compile_data": [],
+              "lean_libs": [],
+              "lean_options": {},
+              "module_roots": {
+                "Mathlib": "mathlib",
+                "Batteries": "batteries",
+                "Plausible": "plausible",
+                "LeanSearchClient": "LeanSearchClient",
+                "ImportGraph": "importGraph",
+                "ProofWidgets": "proofwidgets",
+                "Aesop": "aesop",
+                "Qq": "Qq",
+                "Cli": "Cli"
+              },
+              "package": "Cli",
+              "rev": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover/lean4-cli"
             }
           }
         }

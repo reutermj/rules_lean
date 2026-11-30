@@ -220,7 +220,10 @@ def _lean_module_impl(ctx):
     ctx.actions.run(
         executable = lean_toolchain.compiler,
         arguments = [args, setup_args],
-        inputs = depset([ctx.file.src], transitive = [imports.plain_files, imports.all_files]),
+        inputs = depset(
+            [ctx.file.src] + ctx.files.compile_data,
+            transitive = [imports.plain_files, imports.all_files],
+        ),
         outputs = [olean, ilean, c_file] + extra_outputs,
         mnemonic = "LeanCompile",
         progress_message = "Compiling Lean module %s" % module,
@@ -326,6 +329,10 @@ lean_module = rule(
         "all_deps": attr.label_list(
             doc = "Modules imported with `import all`.",
             providers = [LeanModuleInfo, CcInfo],
+        ),
+        "compile_data": attr.label_list(
+            doc = "Files the module reads while it is elaborated, e.g. through `include_str`, which resolves paths relative to the source file.",
+            allow_files = True,
         ),
         "deps": attr.label_list(
             doc = "Modules imported with a plain (private) `import`.",

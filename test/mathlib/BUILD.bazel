@@ -1,0 +1,24 @@
+load("@rules_lean//lean:defs.bzl", "lean_module", "lean_test")
+
+# gazelle:lean_module_root
+# gazelle:lean_external Mathlib @mathlib//:
+
+exports_files(["lake-manifest.json"])
+
+# Mathlib, fetched with the `lake` module extension and built module by module.
+lean_test(
+    name = "mathlib_test",
+    main = ":MathlibTest",
+)
+
+lean_module(
+    name = "MathlibTest",
+    src = "MathlibTest.lean",
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "MathlibTest",
+    public_deps = [
+        "@mathlib//:Mathlib.Order.Basic",
+        "@rules_lean//lean/stdlib:Init",
+    ],
+    visibility = ["//test/mathlib:__subpackages__"],
+)

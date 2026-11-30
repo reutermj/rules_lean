@@ -45,6 +45,7 @@ _manifest = tag_class(
 _config = tag_class(
     doc = "Settings for a package, overriding its lakefile.toml (and required for a lakefile.lean).",
     attrs = {
+        "compile_data": attr.string_list(doc = "Globs of files (relative to the package root) that modules read while they are elaborated, e.g. through `include_str`."),
         "lean_libs": attr.string_list(doc = "The `lean_lib` root modules."),
         "lean_options": attr.string_dict(doc = "The package's `leanOptions`."),
         "name": attr.string(mandatory = True, doc = "The Lake package name."),
@@ -93,6 +94,7 @@ def _lake_impl(module_ctx):
         config = configs.get(package.name)
         lake_package(
             name = package.name,
+            compile_data = getattr(config, "compile_data", []) if config else [],
             lean_libs = config.lean_libs if config else [],
             lean_options = config.lean_options if config else {},
             module_roots = module_roots,
