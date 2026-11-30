@@ -1,0 +1,42 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Collect",
+    src = "Collect.lean",
+    all_deps = [
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Total",
+        "//src/Init:WFExtrinsicFix",
+    ],
+    module = "Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect",
+    public_deps = [
+        "//src/Init/Control:Lawful",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Array:Bootstrap",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Loop",
+    src = "Loop.lean",
+    all_deps = ["//src/Init/Data/Iterators/Consumers/Monadic:Loop"],
+    module = "Init.Data.Iterators.Lemmas.Consumers.Monadic.Loop",
+    public_deps = [
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Loop",
+        "//src/Init/Data/List:Control",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Collect",
+        "//src/Init:Omega",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+    ],
+)

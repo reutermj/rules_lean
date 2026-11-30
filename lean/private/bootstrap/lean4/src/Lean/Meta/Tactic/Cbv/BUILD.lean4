@@ -1,0 +1,112 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "CbvEvalExt",
+    src = "CbvEvalExt.lean",
+    module = "Lean.Meta.Tactic.Cbv.CbvEvalExt",
+    public_deps = [
+        "//src/Lean/Data:NameMap",
+        "//src/Lean/Elab:InfoTree",
+        "//src/Lean/Meta/Sym/Simp:Theorems",
+        "//src/Lean:ScopedEnvExtension",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta/Tactic:AuxLemma",
+    ],
+)
+
+lean_core_module(
+    name = "CbvSimproc",
+    src = "CbvSimproc.lean",
+    module = "Lean.Meta.Tactic.Cbv.CbvSimproc",
+    public_deps = [
+        "//src/Lean/Compiler:InitAttr",
+        "//src/Lean/Meta/Sym/Simp:App",
+        "//src/Lean/Meta/Sym/Simp:DiscrTree",
+        "//src/Lean/Meta/Sym/Simp:Result",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Sym:Pattern",
+        "//src/Lean:ScopedEnvExtension",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ControlFlow",
+    src = "ControlFlow.lean",
+    module = "Lean.Meta.Tactic.Cbv.ControlFlow",
+    public_deps = ["//src/Lean/Meta/Sym/Simp:SimpM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":CbvEvalExt",
+        ":CbvSimproc",
+        ":Opaque",
+        "//src/Init:CbvSimproc",
+        "//src/Init/Sym:Lemmas",
+        "//src/Lean/Compiler:NoncomputableAttr",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:SynthInstance",
+        "//src/Lean/Meta:WHNF",
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateS",
+        "//src/Lean/Meta/Sym/Simp:App",
+        "//src/Lean/Meta/Sym/Simp:ControlFlow",
+        "//src/Lean/Meta/Sym/Simp:Discharger",
+        "//src/Lean/Meta/Sym/Simp:Forall",
+        "//src/Lean/Meta/Sym/Simp:Result",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Lean/Meta/Sym/Simp:TheoremsLookup",
+    ],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Meta.Tactic.Cbv.Main",
+    public_deps = [
+        ":ControlFlow",
+        ":Opaque",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":CbvEvalExt",
+        ":CbvSimproc",
+        ":Util",
+        "//src/Lean/Meta:Sym",
+        "//src/Lean/Meta/Sym/Simp:TheoremsLookup",
+        "//src/Lean/Meta/Tactic:Assert",
+        "//src/Lean/Meta/Tactic:Refl",
+        "//src/Lean/Meta/Tactic:Replace",
+        "//src/Lean/Meta/Tactic/Cbv/BuiltinCbvSimprocs:Array",
+        "//src/Lean/Meta/Tactic/Cbv/BuiltinCbvSimprocs:Core",
+        "//src/Lean/Meta/Tactic/Cbv/BuiltinCbvSimprocs:String",
+    ],
+)
+
+lean_core_module(
+    name = "Opaque",
+    src = "Opaque.lean",
+    module = "Lean.Meta.Tactic.Cbv.Opaque",
+    public_deps = [
+        "//src/Lean:ReducibilityAttrs",
+        "//src/Lean:ScopedEnvExtension",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Meta.Tactic.Cbv.Util",
+    public_deps = ["//src/Lean/Meta/Sym/Simp:SimpM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:LitValues",
+    ],
+)

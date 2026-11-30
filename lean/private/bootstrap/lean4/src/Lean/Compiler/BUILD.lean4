@@ -1,0 +1,266 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "BorrowedAnnotation",
+    src = "BorrowedAnnotation.lean",
+    module = "Lean.Compiler.BorrowedAnnotation",
+    public_deps = ["//src/Lean:Expr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CSimpAttr",
+    src = "CSimpAttr.lean",
+    module = "Lean.Compiler.CSimpAttr",
+    public_deps = [
+        "//src/Lean/Linter:Init",
+        "//src/Lean/Util:Recognizers",
+        "//src/Lean:ScopedEnvExtension",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":NoncomputableAttr",
+        "//src/Lean:ExtraModUses",
+        "//src/Lean:ProjFns",
+    ],
+)
+
+lean_core_module(
+    name = "ClosedTermCache",
+    src = "ClosedTermCache.lean",
+    module = "Lean.Compiler.ClosedTermCache",
+    public_deps = ["//src/Lean:Environment"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExportAttr",
+    src = "ExportAttr.lean",
+    module = "Lean.Compiler.ExportAttr",
+    public_deps = ["//src/Lean:Attributes"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExternAttr",
+    src = "ExternAttr.lean",
+    module = "Lean.Compiler.ExternAttr",
+    public_deps = [
+        "//src/Lean:Attributes",
+        "//src/Lean:ProjFns",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/Data/String:OrderInstances",
+        "//src/Init/Data/String/Lemmas:Order",
+    ],
+)
+
+lean_core_module(
+    name = "FFI",
+    src = "FFI.lean",
+    module = "Lean.Compiler.FFI",
+    public_deps = ["//src/Init/System:FilePath"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/String:Search"],
+)
+
+lean_core_module(
+    name = "IR",
+    src = "IR.lean",
+    module = "Lean.Compiler.IR",
+    public_deps = [
+        "//src/Lean/Compiler/IR:Basic",
+        "//src/Lean/Compiler/IR:Checker",
+        "//src/Lean/Compiler/IR:CompilerM",
+        "//src/Lean/Compiler/IR:EmitLLVM",
+        "//src/Lean/Compiler/IR:Format",
+        "//src/Lean/Compiler/IR:LLVMBindings",
+        "//src/Lean/Compiler/IR:Meta",
+        "//src/Lean/Compiler/IR:NormIds",
+        "//src/Lean/Compiler/IR:Sorry",
+        "//src/Lean/Compiler/IR:ToIR",
+        "//src/Lean/Compiler/IR:ToIRType",
+        "//src/Lean/Compiler/IR:UnboxResult",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ImplementedByAttr",
+    src = "ImplementedByAttr.lean",
+    module = "Lean.Compiler.ImplementedByAttr",
+    public_deps = ["//src/Lean/Elab:InfoTree"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InitAttr",
+    src = "InitAttr.lean",
+    module = "Lean.Compiler.InitAttr",
+    public_deps = [
+        "//src/Lean/Elab/InfoTree:Main",
+        "//src/Lean:AddDecl",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ModPkgExt",
+        ":NameMangling",
+        "//src/Init/Data/Range/Polymorphic:Stream",
+    ],
+)
+
+lean_core_module(
+    name = "InlineAttrs",
+    src = "InlineAttrs.lean",
+    module = "Lean.Compiler.InlineAttrs",
+    public_deps = ["//src/Lean:Attributes"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta:RecExt"],
+)
+
+lean_core_module(
+    name = "LCNF",
+    src = "LCNF.lean",
+    module = "Lean.Compiler.LCNF",
+    public_deps = [
+        "//src/Lean/Compiler/LCNF:AlphaEqv",
+        "//src/Lean/Compiler/LCNF:Basic",
+        "//src/Lean/Compiler/LCNF:Bind",
+        "//src/Lean/Compiler/LCNF:CSE",
+        "//src/Lean/Compiler/LCNF:Check",
+        "//src/Lean/Compiler/LCNF:Closure",
+        "//src/Lean/Compiler/LCNF:CompilerM",
+        "//src/Lean/Compiler/LCNF:ConfigOptions",
+        "//src/Lean/Compiler/LCNF:DependsOn",
+        "//src/Lean/Compiler/LCNF:ElimDead",
+        "//src/Lean/Compiler/LCNF:FixedParams",
+        "//src/Lean/Compiler/LCNF:InferType",
+        "//src/Lean/Compiler/LCNF:Irrelevant",
+        "//src/Lean/Compiler/LCNF:JoinPoints",
+        "//src/Lean/Compiler/LCNF:LCtx",
+        "//src/Lean/Compiler/LCNF:LambdaLifting",
+        "//src/Lean/Compiler/LCNF:Level",
+        "//src/Lean/Compiler/LCNF:Main",
+        "//src/Lean/Compiler/LCNF:MonadScope",
+        "//src/Lean/Compiler/LCNF:MonoTypes",
+        "//src/Lean/Compiler/LCNF:PassManager",
+        "//src/Lean/Compiler/LCNF:Passes",
+        "//src/Lean/Compiler/LCNF:PhaseExt",
+        "//src/Lean/Compiler/LCNF:PrettyPrinter",
+        "//src/Lean/Compiler/LCNF:Probing",
+        "//src/Lean/Compiler/LCNF:PullFunDecls",
+        "//src/Lean/Compiler/LCNF:PullLetDecls",
+        "//src/Lean/Compiler/LCNF:ReduceArity",
+        "//src/Lean/Compiler/LCNF:ReduceJpArity",
+        "//src/Lean/Compiler/LCNF:Simp",
+        "//src/Lean/Compiler/LCNF:SpecInfo",
+        "//src/Lean/Compiler/LCNF:Specialize",
+        "//src/Lean/Compiler/LCNF:SplitSCC",
+        "//src/Lean/Compiler/LCNF:ToDecl",
+        "//src/Lean/Compiler/LCNF:ToExpr",
+        "//src/Lean/Compiler/LCNF:ToLCNF",
+        "//src/Lean/Compiler/LCNF:ToMono",
+        "//src/Lean/Compiler/LCNF:Types",
+        "//src/Lean/Compiler/LCNF:Util",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Compiler.Main",
+    public_deps = [":LCNF"],
+    visibility = ["//visibility:public"],
+    deps = [":Options"],
+)
+
+lean_core_module(
+    name = "MetaAttr",
+    src = "MetaAttr.lean",
+    module = "Lean.Compiler.MetaAttr",
+    public_deps = ["//src/Lean:EnvExtension"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ModPkgExt",
+    src = "ModPkgExt.lean",
+    module = "Lean.Compiler.ModPkgExt",
+    public_deps = ["//src/Lean:Environment"],
+    visibility = ["//visibility:public"],
+    deps = [":NameMangling"],
+)
+
+lean_core_module(
+    name = "NameDemangling",
+    src = "NameDemangling.lean",
+    module = "Lean.Compiler.NameDemangling",
+    public_deps = [":NameMangling"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Data/String:Iterate",
+        "//src/Init/Data/String:Search",
+        "//src/Init/Data/String:TakeDrop",
+        "//src/Lean/Data:NameTrie",
+    ],
+)
+
+lean_core_module(
+    name = "NameMangling",
+    src = "NameMangling.lean",
+    module = "Lean.Compiler.NameMangling",
+    public_deps = ["//src/Lean:Setup"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/String:TakeDrop",
+        "//src/Init/Data/String/Lemmas:FindPos",
+        "//src/Init/Data/UInt:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "NeverExtractAttr",
+    src = "NeverExtractAttr.lean",
+    module = "Lean.Compiler.NeverExtractAttr",
+    public_deps = ["//src/Lean:Attributes"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "NoncomputableAttr",
+    src = "NoncomputableAttr.lean",
+    module = "Lean.Compiler.NoncomputableAttr",
+    public_deps = ["//src/Lean:EnvExtension"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Old",
+    src = "Old.lean",
+    module = "Lean.Compiler.Old",
+    public_deps = ["//src/Lean:Environment"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/String:TakeDrop"],
+)
+
+lean_core_module(
+    name = "Options",
+    src = "Options.lean",
+    module = "Lean.Compiler.Options",
+    public_deps = ["//src/Lean/Util:Trace"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Specialize",
+    src = "Specialize.lean",
+    module = "Lean.Compiler.Specialize",
+    public_deps = ["//src/Lean/Meta:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)

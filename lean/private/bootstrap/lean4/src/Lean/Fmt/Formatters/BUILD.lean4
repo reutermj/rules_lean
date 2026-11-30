@@ -1,0 +1,69 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Init",
+    src = "Init.lean",
+    module = "Lean.Fmt.Formatters.Init",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init:BinderPredicates",
+        "//src/Lean/Fmt/Formatters/Init:ByCases",
+        "//src/Lean/Fmt/Formatters/Init:CbvSimproc",
+        "//src/Lean/Fmt/Formatters/Init:Conv",
+        "//src/Lean/Fmt/Formatters/Init:Core",
+        "//src/Lean/Fmt/Formatters/Init:Data",
+        "//src/Lean/Fmt/Formatters/Init:Ext",
+        "//src/Lean/Fmt/Formatters/Init:GetElem",
+        "//src/Lean/Fmt/Formatters/Init:Grind",
+        "//src/Lean/Fmt/Formatters/Init:Guard",
+        "//src/Lean/Fmt/Formatters/Init:MacroTrace",
+        "//src/Lean/Fmt/Formatters/Init:Meta",
+        "//src/Lean/Fmt/Formatters/Init:Notation",
+        "//src/Lean/Fmt/Formatters/Init:NotationExtra",
+        "//src/Lean/Fmt/Formatters/Init:RCases",
+        "//src/Lean/Fmt/Formatters/Init:Simproc",
+        "//src/Lean/Fmt/Formatters/Init:Sym",
+        "//src/Lean/Fmt/Formatters/Init:System",
+        "//src/Lean/Fmt/Formatters/Init:Tactics",
+        "//src/Lean/Fmt/Formatters/Init:TacticsExtra",
+        "//src/Lean/Fmt/Formatters/Init:Try",
+        "//src/Lean/Fmt/Formatters/Init:WFTactics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lean",
+    src = "Lean.lean",
+    module = "Lean.Fmt.Formatters.Lean",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean:Data",
+        "//src/Lean/Fmt/Formatters/Lean:Elab",
+        "//src/Lean/Fmt/Formatters/Lean:Exception",
+        "//src/Lean/Fmt/Formatters/Lean:LabelAttribute",
+        "//src/Lean/Fmt/Formatters/Lean:Linter",
+        "//src/Lean/Fmt/Formatters/Lean:Message",
+        "//src/Lean/Fmt/Formatters/Lean:Meta",
+        "//src/Lean/Fmt/Formatters/Lean:Parser",
+        "//src/Lean/Fmt/Formatters/Lean:PostprocessTraces",
+        "//src/Lean/Fmt/Formatters/Lean:PrettyPrinter",
+        "//src/Lean/Fmt/Formatters/Lean:Server",
+        "//src/Lean/Fmt/Formatters/Lean:Util",
+        "//src/Lean/Fmt/Formatters/Lean:Widget",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Std",
+    src = "Std.lean",
+    module = "Lean.Fmt.Formatters.Std",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Std:Data",
+        "//src/Lean/Fmt/Formatters/Std:Do",
+        "//src/Lean/Fmt/Formatters/Std:Internal",
+        "//src/Lean/Fmt/Formatters/Std:Tactic",
+        "//src/Lean/Fmt/Formatters/Std:Time",
+        "//src/Lean/Fmt/Formatters/Std:WP",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,9 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "SimprocDSL",
+    src = "SimprocDSL.lean",
+    module = "Init.Sym.Simp.SimprocDSL",
+    public_deps = ["//src/Init:Tactics"],
+    visibility = ["//visibility:public"],
+)

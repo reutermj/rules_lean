@@ -1,0 +1,77 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AdditionalOperations",
+    src = "AdditionalOperations.lean",
+    module = "Std.Data.DTreeMap.AdditionalOperations",
+    public_deps = [
+        "//src/Std/Data/DTreeMap/Internal/WF:Lemmas",
+        "//src/Std/Data/DTreeMap/Raw:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Data.DTreeMap.Basic",
+    public_deps = ["//src/Std/Data/DTreeMap/Internal/WF:Defs"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DecidableEquiv",
+    src = "DecidableEquiv.lean",
+    module = "Std.Data.DTreeMap.DecidableEquiv",
+    public_deps = [":Raw"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Iterator",
+    src = "Iterator.lean",
+    module = "Std.Data.DTreeMap.Iterator",
+    public_deps = ["//src/Std/Data/DTreeMap/Raw:Iterator"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Std.Data.DTreeMap.Lemmas",
+    public_deps = [
+        ":AdditionalOperations",
+        "//src/Init/Data/Array:Perm",
+        "//src/Std/Internal/ForIn:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Prod",
+        "//src/Init/Data/List:Pairwise",
+        "//src/Std/Data/DTreeMap/Internal:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Raw",
+    src = "Raw.lean",
+    module = "Std.Data.DTreeMap.Raw",
+    public_deps = [
+        "//src/Std/Data/DTreeMap/Raw:AdditionalOperations",
+        "//src/Std/Data/DTreeMap/Raw:Basic",
+        "//src/Std/Data/DTreeMap/Raw:DecidableEquiv",
+        "//src/Std/Data/DTreeMap/Raw:Iterator",
+        "//src/Std/Data/DTreeMap/Raw:Lemmas",
+        "//src/Std/Data/DTreeMap/Raw:Slice",
+        "//src/Std/Data/DTreeMap/Raw:WF",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Slice",
+    src = "Slice.lean",
+    module = "Std.Data.DTreeMap.Slice",
+    public_deps = ["//src/Std/Data/DTreeMap/Raw:Slice"],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,45 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Meta.DiscrTree.Basic",
+    public_deps = [
+        ":Types",
+        "//src/Lean:CoreM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Std/Data/HashMap:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Meta.DiscrTree.Main",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Meta:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta:WHNF"],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.Meta.DiscrTree.Types",
+    public_deps = ["//src/Lean:Expr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Meta.DiscrTree.Util",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)

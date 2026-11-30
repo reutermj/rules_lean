@@ -1,0 +1,549 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Attach",
+    src = "Attach.lean",
+    all_deps = [":Lemmas"],
+    module = "Init.Data.List.Attach",
+    public_deps = [":Lemmas"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Count",
+        "//src/Init/Data/Subtype:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.List.Basic",
+    public_deps = [
+        ":Notation",
+        "//src/Init/Data:Zero",
+        "//src/Init/Grind:Tactics",
+        "//src/Init:SimpLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Nat:Basic"],
+)
+
+lean_core_module(
+    name = "BasicAux",
+    src = "BasicAux.lean",
+    module = "Init.Data.List.BasicAux",
+    public_deps = [
+        "//src/Init:GetElem",
+        "//src/Init:WFTactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Classical",
+        "//src/Init/Data/Array:Basic",
+        "//src/Init/Data/Nat/Internal:Linear",
+    ],
+)
+
+lean_core_module(
+    name = "Control",
+    src = "Control.lean",
+    module = "Init.Data.List.Control",
+    public_deps = ["//src/Init/Control:Lawful"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ControlImpl",
+    src = "ControlImpl.lean",
+    module = "Init.Data.List.ControlImpl",
+    public_deps = [
+        ":Control",
+        ":Impl",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Count",
+    src = "Count.lean",
+    module = "Init.Data.List.Count",
+    public_deps = [
+        "//src/Init:BinderPredicates",
+        "//src/Init:Ext",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        ":Sublist",
+        "//src/Init:ByCases",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Option:Lemmas",
+        "//src/Init/Grind:Util",
+    ],
+)
+
+lean_core_module(
+    name = "Erase",
+    src = "Erase.lean",
+    module = "Init.Data.List.Erase",
+    public_deps = [
+        "//src/Init:BinderPredicates",
+        "//src/Init:Ext",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Find",
+        ":Pairwise",
+        ":Sublist",
+        ":TakeDrop",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "FinRange",
+    src = "FinRange.lean",
+    all_deps = [":OfFn"],
+    module = "Init.Data.List.FinRange",
+    public_deps = [
+        ":Control",
+        ":OfFn",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Monadic"],
+)
+
+lean_core_module(
+    name = "Find",
+    src = "Find.lean",
+    all_deps = [":Attach"],
+    module = "Init.Data.List.Find",
+    public_deps = [":Attach"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Impl",
+        ":Range",
+        ":Sublist",
+        ":TakeDrop",
+        "//src/Init:Omega",
+        "//src/Init/Data:Prod",
+        "//src/Init/Data/Fin:Lemmas",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Impl",
+    src = "Impl.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.List.Impl",
+    public_deps = [
+        ":Lemmas",
+        "//src/Init:Ext",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Array:Bootstrap",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Int",
+    src = "Int.lean",
+    module = "Init.Data.List.Int",
+    public_deps = [
+        "//src/Init/Data/List/Int:Prod",
+        "//src/Init/Data/List/Int:Sum",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [
+        ":BasicAux",
+        ":Control",
+    ],
+    module = "Init.Data.List.Lemmas",
+    public_deps = [
+        ":BasicAux",
+        ":Control",
+        "//src/Init/Data/Option:Instances",
+        "//src/Init/Data:BEq",
+        "//src/Init:BinderPredicates",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Option:Lemmas",
+        "//src/Init/Grind:Annotated",
+    ],
+)
+
+lean_core_module(
+    name = "Lex",
+    src = "Lex.lean",
+    module = "Init.Data.List.Lex",
+    public_deps = [
+        "//src/Init/Data/Ord:Basic",
+        "//src/Init/Data/Order:Classes",
+        "//src/Init/Data:BEq",
+        "//src/Init/Data:Function",
+        "//src/Init:Ext",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Sublist",
+        ":TakeDrop",
+        "//src/Init:ByCases",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/List/Nat:TakeDrop",
+        "//src/Init/Data/Nat:Compare",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/Data/Order:LemmasExtra",
+    ],
+)
+
+lean_core_module(
+    name = "MapIdx",
+    src = "MapIdx.lean",
+    module = "Init.Data.List.MapIdx",
+    public_deps = [
+        ":OfFn",
+        "//src/Init/Data/Option:Attach",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Range",
+        ":TakeDrop",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init/Data:Prod",
+        "//src/Init/Data/Array:Bootstrap",
+        "//src/Init/Data/List/Nat:Range",
+        "//src/Init/Data/List/Nat:TakeDrop",
+        "//src/Init/Data/Subtype:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "MinMax",
+    src = "MinMax.lean",
+    module = "Init.Data.List.MinMax",
+    public_deps = [
+        ":Attach",
+        "//src/Init/Data/Subtype:Order",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Pairwise",
+        ":Sublist",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Option:Lemmas",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/Data/Subtype:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "MinMaxIdx",
+    src = "MinMaxIdx.lean",
+    module = "Init.Data.List.MinMaxIdx",
+    public_deps = [":MinMaxOn"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Sublist",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/List/Nat:TakeDrop",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "MinMaxOn",
+    src = "MinMaxOn.lean",
+    module = "Init.Data.List.MinMaxOn",
+    public_deps = [
+        ":Lemmas",
+        ":TakeDrop",
+        "//src/Init/Data/Option:Lemmas",
+        "//src/Init/Data/Order:MinMaxOn",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":MinMax",
+        ":Sublist",
+        "//src/Init:ByCases",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Order:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Monadic",
+    src = "Monadic.lean",
+    all_deps = [":Control"],
+    module = "Init.Data.List.Monadic",
+    public_deps = [":Attach"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Array:Bootstrap",
+    ],
+)
+
+lean_core_module(
+    name = "Nat",
+    src = "Nat.lean",
+    module = "Init.Data.List.Nat",
+    public_deps = [
+        "//src/Init/Data/List/Nat:BEq",
+        "//src/Init/Data/List/Nat:Basic",
+        "//src/Init/Data/List/Nat:Count",
+        "//src/Init/Data/List/Nat:Erase",
+        "//src/Init/Data/List/Nat:Find",
+        "//src/Init/Data/List/Nat:InsertIdx",
+        "//src/Init/Data/List/Nat:Modify",
+        "//src/Init/Data/List/Nat:Pairwise",
+        "//src/Init/Data/List/Nat:Perm",
+        "//src/Init/Data/List/Nat:Prod",
+        "//src/Init/Data/List/Nat:Range",
+        "//src/Init/Data/List/Nat:Sublist",
+        "//src/Init/Data/List/Nat:Sum",
+        "//src/Init/Data/List/Nat:TakeDrop",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    meta_deps = ["//src/Init/Grind:Tactics"],
+    module = "Init.Data.List.Notation",
+    public_deps = [
+        "//src/Init/Grind:Tactics",
+        "//src/Init:Notation",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "OfFn",
+    src = "OfFn.lean",
+    module = "Init.Data.List.OfFn",
+    public_deps = [
+        "//src/Init/Data/Fin:Fold",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init/Data/Fin:Lemmas",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Package",
+    src = "Package.lean",
+    module = "Init.Data.List.Package",
+    public_deps = ["//src/Init/Data/Order:PackageFactories"],
+    visibility = ["//visibility:public"],
+    deps = [":Lex"],
+)
+
+lean_core_module(
+    name = "Pairwise",
+    src = "Pairwise.lean",
+    module = "Init.Data.List.Pairwise",
+    public_deps = [":Attach"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Count",
+        ":Sublist",
+        ":TakeDrop",
+        "//src/Init:ByCases",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Perm",
+    src = "Perm.lean",
+    all_deps = [":Attach"],
+    module = "Init.Data.List.Perm",
+    public_deps = [
+        ":Attach",
+        ":Impl",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Erase",
+        ":Pairwise",
+        ":Sublist",
+        ":TakeDrop",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Range",
+    src = "Range.lean",
+    module = "Init.Data.List.Range",
+    public_deps = [
+        "//src/Init:BinderPredicates",
+        "//src/Init:Ext",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        ":Sublist",
+        ":Zip",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Scan",
+    src = "Scan.lean",
+    module = "Init.Data.List.Scan",
+    public_deps = [
+        "//src/Init/Data/List/Scan:Basic",
+        "//src/Init/Data/List/Scan:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sort",
+    src = "Sort.lean",
+    module = "Init.Data.List.Sort",
+    public_deps = [
+        "//src/Init/Data/List/Sort:Basic",
+        "//src/Init/Data/List/Sort:Impl",
+        "//src/Init/Data/List/Sort:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SplitOn",
+    src = "SplitOn.lean",
+    module = "Init.Data.List.SplitOn",
+    public_deps = [
+        "//src/Init/Data/List/SplitOn:Basic",
+        "//src/Init/Data/List/SplitOn:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sublist",
+    src = "Sublist.lean",
+    module = "Init.Data.List.Sublist",
+    public_deps = [
+        "//src/Init:BinderPredicates",
+        "//src/Init:Ext",
+        "//src/Init:PropLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        ":TakeDrop",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:Bool",
+    ],
+)
+
+lean_core_module(
+    name = "TakeDrop",
+    src = "TakeDrop.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.List.TakeDrop",
+    public_deps = [
+        "//src/Init:BinderPredicates",
+        "//src/Init:Ext",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init:ByCases",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Nat/Div:Basic",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "ToArray",
+    src = "ToArray.lean",
+    all_deps = [
+        ":Control",
+        "//src/Init/Data/Array:Basic",
+        "//src/Init/Data/Array:Set",
+    ],
+    module = "Init.Data.List.ToArray",
+    public_deps = [":Monadic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Erase",
+        ":Find",
+        ":Sublist",
+        ":TakeDrop",
+        ":Zip",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Array:Bootstrap",
+        "//src/Init/Data/List/Nat:Erase",
+        "//src/Init/Data/List/Nat:InsertIdx",
+        "//src/Init/Data/List/Nat:TakeDrop",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "ToArrayImpl",
+    src = "ToArrayImpl.lean",
+    module = "Init.Data.List.ToArrayImpl",
+    public_deps = ["//src/Init:Prelude"],
+    visibility = ["//visibility:public"],
+    deps = [":Basic"],
+)
+
+lean_core_module(
+    name = "Zip",
+    src = "Zip.lean",
+    module = "Init.Data.List.Zip",
+    public_deps = [
+        "//src/Init/Data:Function",
+        "//src/Init:Ext",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        ":TakeDrop",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)

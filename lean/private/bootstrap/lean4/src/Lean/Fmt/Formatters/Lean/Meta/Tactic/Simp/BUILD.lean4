@@ -1,0 +1,28 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "BuiltinSimprocs",
+    src = "BuiltinSimprocs.lean",
+    module = "Lean.Fmt.Formatters.Lean.Meta.Tactic.Simp.BuiltinSimprocs",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Simp/BuiltinSimprocs:SInt",
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Simp/BuiltinSimprocs:UInt",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RegisterCommand",
+    src = "RegisterCommand.lean",
+    meta_deps = [
+        "//src/Lean/Meta/Tactic/Simp:RegisterCommand",
+        "//src/Lean/Parser:Command",
+    ],
+    module = "Lean.Fmt.Formatters.Lean.Meta.Tactic.Simp.RegisterCommand",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)

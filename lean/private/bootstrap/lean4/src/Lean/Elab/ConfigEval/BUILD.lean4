@@ -1,0 +1,130 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Elab.ConfigEval.Basic",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Elab:SyntheticMVars",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Util"],
+)
+
+lean_core_module(
+    name = "Builtins",
+    src = "Builtins.lean",
+    module = "Lean.Elab.ConfigEval.Builtins",
+    public_deps = [
+        ":Commands",
+        ":DeriveEvalConfigItem",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Linter:MissingDocs"],
+)
+
+lean_core_module(
+    name = "Commands",
+    src = "Commands.lean",
+    module = "Lean.Elab.ConfigEval.Commands",
+    public_deps = ["//src/Init:Notation"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DeriveEvalConfigItem",
+    src = "DeriveEvalConfigItem.lean",
+    module = "Lean.Elab.ConfigEval.DeriveEvalConfigItem",
+    public_deps = [
+        ":Basic",
+        ":DeriveEvalExpr",
+        ":DeriveEvalTerm",
+        ":Instances",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Util"],
+)
+
+lean_core_module(
+    name = "DeriveEvalExpr",
+    src = "DeriveEvalExpr.lean",
+    module = "Lean.Elab.ConfigEval.DeriveEvalExpr",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta:Eval",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Lean/Elab:DeclNameGen",
+        "//src/Lean/Elab:ErrorUtils",
+    ],
+)
+
+lean_core_module(
+    name = "DeriveEvalTerm",
+    src = "DeriveEvalTerm.lean",
+    module = "Lean.Elab.ConfigEval.DeriveEvalTerm",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Lean/Elab:DeclNameGen",
+        "//src/Lean/Elab:ErrorUtils",
+    ],
+)
+
+lean_core_module(
+    name = "Extra",
+    src = "Extra.lean",
+    module = "Lean.Elab.ConfigEval.Extra",
+    public_deps = [":Instances"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Instances",
+    src = "Instances.lean",
+    module = "Lean.Elab.ConfigEval.Instances",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MetaInstances",
+    src = "MetaInstances.lean",
+    module = "Lean.Elab.ConfigEval.MetaInstances",
+    public_deps = [
+        ":Commands",
+        ":Instances",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":DeriveEvalExpr",
+        ":DeriveEvalTerm",
+    ],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.Elab.ConfigEval.Types",
+    public_deps = [
+        "//src/Lean/Elab/Term:TermElabM",
+        "//src/Lean/Parser:Term",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Elab.ConfigEval.Util",
+    public_deps = ["//src/Lean/Elab:Command"],
+    visibility = ["//visibility:public"],
+)

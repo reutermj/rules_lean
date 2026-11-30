@@ -1,0 +1,82 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Data.Json.Basic",
+    public_deps = [
+        "//src/Init/Data/Ord:String",
+        "//src/Init/Data:Hashable",
+        "//src/Init/Data:OfScientific",
+        "//src/Init/Data:Range",
+        "//src/Std/Data/TreeMap/Raw:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+        "//src/Init/Data/String:Substring",
+        "//src/Init/Data/ToString:Macro",
+    ],
+)
+
+lean_core_module(
+    name = "Elab",
+    src = "Elab.lean",
+    meta_deps = ["//src/Lean:Syntax"],
+    module = "Lean.Data.Json.Elab",
+    public_deps = [
+        ":FromToJson",
+        "//src/Lean:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "FromToJson",
+    src = "FromToJson.lean",
+    module = "Lean.Data.Json.FromToJson",
+    public_deps = [
+        "//src/Lean/Data/Json/FromToJson:Basic",
+        "//src/Lean/Data/Json/FromToJson:Extra",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Parser",
+    src = "Parser.lean",
+    module = "Lean.Data.Json.Parser",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Internal:Parsec",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Printer",
+    src = "Printer.lean",
+    module = "Lean.Data.Json.Printer",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Data:Format",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/String:Search",
+        "//src/Init/Data/UInt:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Stream",
+    src = "Stream.lean",
+    module = "Lean.Data.Json.Stream",
+    public_deps = [
+        ":Parser",
+        ":Printer",
+    ],
+    visibility = ["//visibility:public"],
+)

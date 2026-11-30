@@ -1,0 +1,87 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.String.Pattern.Basic",
+    public_deps = [
+        "//src/Init/Data/Iterators/Consumers/Monadic:Loop",
+        "//src/Init/Data/String:Basic",
+        "//src/Init/Data/String:Defs",
+        "//src/Init/Data/String:FindPos",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Iterators/Consumers:Loop",
+        "//src/Init/Data/String:OrderInstances",
+        "//src/Init/Data/String:Termination",
+        "//src/Init/Data/String/Lemmas:FindPos",
+        "//src/Init/Data/String/Lemmas:IsEmpty",
+        "//src/Init/Data/String/Lemmas:Order",
+    ],
+)
+
+lean_core_module(
+    name = "Char",
+    src = "Char.lean",
+    module = "Init.Data.String.Pattern.Char",
+    public_deps = [":Pred"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Memcmp",
+    src = "Memcmp.lean",
+    module = "Init.Data.String.Pattern.Memcmp",
+    public_deps = [
+        "//src/Init/Data/Ord:Basic",
+        "//src/Init/Data/String:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Ord:UInt",
+        "//src/Init/Data/String/Lemmas:Order",
+    ],
+)
+
+lean_core_module(
+    name = "Pred",
+    src = "Pred.lean",
+    module = "Init.Data.String.Pattern.Pred",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/String/Lemmas:IsEmpty",
+        "//src/Init/Data/String:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Option:Lemmas",
+        "//src/Init/Data/String:Termination",
+        "//src/Init/Data/String/Lemmas:FindPos",
+        "//src/Init/Data/String/Lemmas:Order",
+    ],
+)
+
+lean_core_module(
+    name = "String",
+    src = "String.lean",
+    module = "Init.Data.String.Pattern.String",
+    public_deps = [
+        ":Basic",
+        ":Memcmp",
+        "//src/Init/Data/String:FindPos",
+        "//src/Init/Data/Vector:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/Option:Lemmas",
+        "//src/Init/Data/String:Termination",
+        "//src/Init/Data/String/Lemmas:FindPos",
+    ],
+)

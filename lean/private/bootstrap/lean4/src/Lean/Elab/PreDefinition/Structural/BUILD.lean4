@@ -1,0 +1,129 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "BRecOn",
+    src = "BRecOn.lean",
+    module = "Lean.Elab.PreDefinition.Structural.BRecOn",
+    public_deps = [
+        ":Basic",
+        ":RecArgInfo",
+        "//src/Lean/Meta/Match/MatcherApp:Transform",
+        "//src/Lean/Meta:PProdN",
+        "//src/Lean/Util:HasConstCache",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Elab.PreDefinition.Structural.Basic",
+    public_deps = ["//src/Lean/Meta:ForEachExpr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Eqns",
+    src = "Eqns.lean",
+    module = "Lean.Elab.PreDefinition.Structural.Eqns",
+    public_deps = ["//src/Lean/Elab/PreDefinition:FixedParams"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab/PreDefinition:EqnsUtils",
+        "//src/Lean/Meta/Tactic:CasesOnStuckLHS",
+        "//src/Lean/Meta/Tactic:Delta",
+        "//src/Lean/Meta/Tactic:Split",
+        "//src/Lean/Meta/Tactic/Simp:Main",
+    ],
+)
+
+lean_core_module(
+    name = "FindRecArg",
+    src = "FindRecArg.lean",
+    module = "Lean.Elab.PreDefinition.Structural.FindRecArg",
+    public_deps = [
+        ":Basic",
+        ":RecArgInfo",
+        "//src/Lean/Elab/PreDefinition:TerminationMeasure",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "IndGroupInfo",
+    src = "IndGroupInfo.lean",
+    module = "Lean.Elab.PreDefinition.Structural.IndGroupInfo",
+    public_deps = ["//src/Lean/Meta:InferType"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "IndPred",
+    src = "IndPred.lean",
+    module = "Lean.Elab.PreDefinition.Structural.IndPred",
+    public_deps = [
+        ":Basic",
+        ":RecArgInfo",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean/Meta:IndPredBelow",
+        "//src/Lean/Util:HasConstCache",
+    ],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Elab.PreDefinition.Structural.Main",
+    public_deps = [
+        ":BRecOn",
+        ":Eqns",
+        ":FindRecArg",
+        ":IndPred",
+        ":Preprocess",
+        ":SmartUnfolding",
+        "//src/Lean/Elab/PreDefinition:Mutual",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Preprocess",
+    src = "Preprocess.lean",
+    module = "Lean.Elab.PreDefinition.Structural.Preprocess",
+    public_deps = [
+        "//src/Lean/Elab:RecAppSyntax",
+        "//src/Lean/Meta:WHNF",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RecArgInfo",
+    src = "RecArgInfo.lean",
+    module = "Lean.Elab.PreDefinition.Structural.RecArgInfo",
+    public_deps = [
+        ":IndGroupInfo",
+        "//src/Lean/Elab/PreDefinition:FixedParams",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SmartUnfolding",
+    src = "SmartUnfolding.lean",
+    module = "Lean.Elab.PreDefinition.Structural.SmartUnfolding",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/PreDefinition:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)

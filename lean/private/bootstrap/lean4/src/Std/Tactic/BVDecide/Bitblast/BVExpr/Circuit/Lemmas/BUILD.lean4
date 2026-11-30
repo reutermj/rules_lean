@@ -1,0 +1,91 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Basic",
+    public_deps = [
+        "//src/Std/Internal/Sat/AIG:Basic",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Carry",
+    src = "Carry.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Carry",
+    public_deps = [
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Impl:Carry",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Add",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Const",
+    src = "Const.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Const",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Impl:Const",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Expr",
+    src = "Expr.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Expr",
+    public_deps = [
+        ":Var",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Impl:Expr",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Append",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Clz",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Cpop",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Extract",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Mul",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Replicate",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Reverse",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:RotateLeft",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:RotateRight",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:ShiftRight",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas/Operations:Umod",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init/Data/Nat/Internal:Linear",
+    ],
+)
+
+lean_core_module(
+    name = "Pred",
+    src = "Pred.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Pred",
+    public_deps = [
+        ":Expr",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Impl:Pred",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Var",
+    src = "Var.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas.Var",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Impl:Var",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/BitVec:Bootstrap",
+        "//src/Init/Data/BitVec:Lemmas",
+    ],
+)

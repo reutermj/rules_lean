@@ -1,0 +1,164 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Attr",
+    src = "Attr.lean",
+    meta_deps = ["//src/Lean/Parser:Attr"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Attr",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    meta_deps = ["//src/Lean/Parser:Basic"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Basic",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Command",
+    src = "Command.lean",
+    meta_deps = ["//src/Lean/Parser:Command"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Command",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Term",
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Do",
+    src = "Do.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Do",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Term",
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+        "//src/Lean/Fmt/Formatters/Lean/Parser/Term:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Extra",
+    src = "Extra.lean",
+    meta_deps = [
+        "//src/Lean/Parser:Extra",
+        "//src/Lean/Parser:Term",
+    ],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Extra",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Parser:Extra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Level",
+    src = "Level.lean",
+    meta_deps = ["//src/Lean/Parser:Level"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Level",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Lean/Parser/Term:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Module",
+    src = "Module.lean",
+    meta_deps = ["//src/Lean/Parser:Module"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Module",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Init:While",
+        "//src/Lean/Fmt/FmtM:Comments",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "StrInterpolation",
+    src = "StrInterpolation.lean",
+    meta_deps = ["//src/Lean/Parser:StrInterpolation"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.StrInterpolation",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Term",
+        "//src/Init:Data",
+    ],
+)
+
+lean_core_module(
+    name = "Syntax",
+    src = "Syntax.lean",
+    meta_deps = ["//src/Lean/Parser:Syntax"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Syntax",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Tactic",
+    src = "Tactic.lean",
+    meta_deps = ["//src/Lean/Parser:Tactic"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Tactic",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Lean/Parser/Term:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Term",
+    src = "Term.lean",
+    meta_deps = ["//src/Lean/Parser:Term"],
+    module = "Lean.Fmt.Formatters.Lean.Parser.Term",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+        "//src/Lean/Fmt/Formatters/Lean/Parser/Term:Basic",
+        "//src/Lean/Parser:Term",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Init:While",
+        "//src/Lean/Fmt/FmtM:Comments",
+    ],
+)

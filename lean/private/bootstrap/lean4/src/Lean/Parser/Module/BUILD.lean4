@@ -1,0 +1,9 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Syntax",
+    src = "Syntax.lean",
+    module = "Lean.Parser.Module.Syntax",
+    public_deps = ["//src/Lean/Parser:Command"],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,51 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AuxDef",
+    src = "AuxDef.lean",
+    meta_deps = [
+        "//src/Lean/Elab:AuxDef",
+        "//src/Lean/Parser:Command",
+    ],
+    module = "Lean.Fmt.Formatters.Lean.Elab.AuxDef",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "ConfigEval",
+    src = "ConfigEval.lean",
+    module = "Lean.Fmt.Formatters.Lean.Elab.ConfigEval",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Elab/ConfigEval:Commands"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Quotation",
+    src = "Quotation.lean",
+    meta_deps = ["//src/Lean/Elab:Quotation"],
+    module = "Lean.Fmt.Formatters.Lean.Elab.Quotation",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Tactic",
+    src = "Tactic.lean",
+    module = "Lean.Fmt.Formatters.Lean.Elab.Tactic",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Elab/Tactic:Config"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Term",
+    src = "Term.lean",
+    module = "Lean.Fmt.Formatters.Lean.Elab.Term",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Elab/Term:TermElabM"],
+    visibility = ["//visibility:public"],
+)

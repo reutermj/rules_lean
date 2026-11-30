@@ -1,0 +1,50 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Elab.Tactic.Do.VCGen.Basic",
+    public_deps = [
+        "//src/Lean/Elab/Tactic/Do:Attr",
+        "//src/Lean/Elab/Tactic:Simp",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean/Elab:ConfigEval",
+    ],
+)
+
+lean_core_module(
+    name = "Split",
+    src = "Split.lean",
+    module = "Lean.Elab.Tactic.Do.VCGen.Split",
+    public_deps = [
+        "//src/Lean/Data:Array",
+        "//src/Lean/Meta/Match/MatcherApp:Transform",
+        "//src/Lean/Meta/Tactic/Simp:Types",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Match:Rewrite",
+        "//src/Lean/Meta/Tactic:Assumption",
+        "//src/Lean/Meta/Tactic/Simp:Rewrite",
+    ],
+)
+
+lean_core_module(
+    name = "SuggestInvariant",
+    src = "SuggestInvariant.lean",
+    module = "Lean.Elab.Tactic.Do.VCGen.SuggestInvariant",
+    public_deps = [
+        "//src/Lean/Elab/Tactic:Basic",
+        "//src/Lean/Meta/Tactic/Simp:Types",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Array:Mem",
+        "//src/Lean/Elab/Tactic/Do/ProofMode:MGoal",
+        "//src/Lean/Meta/Tactic/Simp:Main",
+        "//src/Std/Tactic:Do",
+    ],
+)

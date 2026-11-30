@@ -1,0 +1,51 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "DupNamespace",
+    src = "DupNamespace.lean",
+    module = "Lean.Linter.Extra.DupNamespace",
+    public_deps = [
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Linter:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UnnecessarySeqFocus",
+    src = "UnnecessarySeqFocus.lean",
+    module = "Lean.Linter.Extra.UnnecessarySeqFocus",
+    public_deps = [
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Linter:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UnreachableTactic",
+    src = "UnreachableTactic.lean",
+    module = "Lean.Linter.Extra.UnreachableTactic",
+    public_deps = [
+        "//src/Init:Try",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Linter:Basic",
+        "//src/Lean/Parser:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UnusedDecidableInType",
+    src = "UnusedDecidableInType.lean",
+    module = "Lean.Linter.Extra.UnusedDecidableInType",
+    public_deps = [
+        "//src/Lean/Elab/InfoTree:Util",
+        "//src/Lean/Linter:Basic",
+        "//src/Lean/Linter:Util",
+        "//src/Lean/Meta:ForEachExpr",
+        "//src/Lean/Meta:Sorry",
+        "//src/Lean:PrivateName",
+    ],
+    visibility = ["//visibility:public"],
+)

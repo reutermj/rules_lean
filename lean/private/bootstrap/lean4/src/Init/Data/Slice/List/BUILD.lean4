@@ -1,0 +1,50 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Slice.List.Basic",
+    public_deps = [
+        "//src/Init/Data/Slice:Basic",
+        "//src/Init/Data/Slice:Notation",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Iterator",
+    src = "Iterator.lean",
+    all_deps = ["//src/Init/Data/Range/Polymorphic:Basic"],
+    module = "Init.Data.Slice.List.Iterator",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Iterators/Combinators:Take",
+        "//src/Init/Data/Iterators/Producers:List",
+        "//src/Init/Data/Slice:Operations",
+        "//src/Init/Data/ToString:Extra",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [
+        ":Basic",
+        ":Iterator",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Lemmas",
+        "//src/Init/Data/Slice:Operations",
+    ],
+    module = "Init.Data.Slice.List.Lemmas",
+    public_deps = [":Iterator"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Lemmas/Combinators:Take",
+        "//src/Init/Data/Iterators/Lemmas/Producers:List",
+        "//src/Init/Data/List:TakeDrop",
+        "//src/Init/Data/List/Nat:TakeDrop",
+        "//src/Init/Data/Nat:Simproc",
+        "//src/Init/Data/Slice:Lemmas",
+    ],
+)

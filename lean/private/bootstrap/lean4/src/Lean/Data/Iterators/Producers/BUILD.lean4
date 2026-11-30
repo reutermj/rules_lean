@@ -1,0 +1,21 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "PersistentHashMap",
+    src = "PersistentHashMap.lean",
+    module = "Lean.Data.Iterators.Producers.PersistentHashMap",
+    public_deps = [
+        "//src/Init/Data/Array/Subarray:Split",
+        "//src/Init/Data/Array:Subarray",
+        "//src/Lean/Data:PersistentHashMap",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Array:Mem",
+        "//src/Init/Data/Iterators:Consumers",
+        "//src/Init/Data/List:Impl",
+        "//src/Init/Data/List:TakeDrop",
+        "//src/Init/Data/Slice/Array:Lemmas",
+    ],
+)

@@ -1,0 +1,35 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Language.Basic",
+    public_deps = [
+        "//src/Lean/Parser:Types",
+        "//src/Lean/Util:Trace",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab/InfoTree:Basic"],
+)
+
+lean_core_module(
+    name = "Lean",
+    src = "Lean.lean",
+    module = "Lean.Language.Lean",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab:Import",
+        "//src/Lean/Language/Lean:Types",
+        "//src/Lean/Language/Lean:Util",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Language.Util",
+    public_deps = ["//src/Lean/Elab:InfoTree"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Format:Macro"],
+)

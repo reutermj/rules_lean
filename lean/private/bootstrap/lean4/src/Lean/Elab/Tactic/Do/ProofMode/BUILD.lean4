@@ -1,0 +1,208 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Assumption",
+    src = "Assumption.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Assumption",
+    public_deps = [":Exact"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Tactic:Assumption"],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Basic",
+    public_deps = [
+        ":MGoal",
+        "//src/Std/Tactic/Do:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Cases",
+    src = "Cases.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Cases",
+    public_deps = [
+        ":MGoal",
+        "//src/Std/Tactic/Do:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        ":Focus",
+        ":Pure",
+    ],
+)
+
+lean_core_module(
+    name = "Clear",
+    src = "Clear.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Clear",
+    public_deps = [
+        ":Focus",
+        "//src/Std/Tactic/Do:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Constructor",
+    src = "Constructor.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Constructor",
+    public_deps = [
+        ":MGoal",
+        "//src/Std/Tactic/Do:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Delab",
+    src = "Delab.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Delab",
+    public_deps = [":MGoal"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Exact",
+    src = "Exact.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Exact",
+    public_deps = [
+        ":Basic",
+        ":Focus",
+        "//src/Lean/Elab/Tactic:ElabTerm",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Exfalso",
+    src = "Exfalso.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Exfalso",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Focus",
+    src = "Focus.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Focus",
+    public_deps = [":MGoal"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Frame",
+    src = "Frame.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Frame",
+    public_deps = [
+        ":Focus",
+        "//src/Std/Tactic/Do:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Have",
+    src = "Have.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Have",
+    public_deps = [
+        "//src/Lean/Elab/Tactic:Basic",
+        "//src/Std/Tactic/Do:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Focus",
+        "//src/Lean/Elab/Tactic:ElabTerm",
+    ],
+)
+
+lean_core_module(
+    name = "Intro",
+    src = "Intro.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Intro",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "LeftRight",
+    src = "LeftRight.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.LeftRight",
+    public_deps = [
+        ":MGoal",
+        "//src/Std/Tactic/Do:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MGoal",
+    src = "MGoal.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.MGoal",
+    public_deps = [
+        "//src/Lean/Elab/Tactic:Basic",
+        "//src/Std/Do/SPred:DerivedLaws",
+        "//src/Std/Tactic/Do:ProofMode",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Pure",
+    src = "Pure.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Pure",
+    public_deps = [":MGoal"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        ":Focus",
+        "//src/Lean/Elab/Tactic:Meta",
+        "//src/Lean/Meta/Tactic:Rfl",
+    ],
+)
+
+lean_core_module(
+    name = "Refine",
+    src = "Refine.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Refine",
+    public_deps = [":Assumption"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RenameI",
+    src = "RenameI.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.RenameI",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Revert",
+    src = "Revert.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Revert",
+    public_deps = [
+        ":Basic",
+        ":Focus",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Specialize",
+    src = "Specialize.lean",
+    module = "Lean.Elab.Tactic.Do.ProofMode.Specialize",
+    public_deps = [
+        ":MGoal",
+        "//src/Lean/Elab/Tactic:ElabTerm",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        ":Focus",
+    ],
+)

@@ -1,0 +1,140 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.Basic",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "For",
+    src = "For.lean",
+    meta_deps = [
+        "//src/Init/Data:Erased",
+        "//src/Lean/Parser:Do",
+        "//src/Std/WP/Gadget:ForIn",
+    ],
+    module = "Lean.Elab.BuiltinDo.For",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Control:Do",
+        "//src/Lean/Meta:ProdN",
+    ],
+)
+
+lean_core_module(
+    name = "Forward",
+    src = "Forward.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.Forward",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:Binders",
+        "//src/Lean/Elab/Do:Control",
+        "//src/Lean/Elab/Do:InferControlInfo",
+    ],
+)
+
+lean_core_module(
+    name = "If",
+    src = "If.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.If",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [":Basic"],
+)
+
+lean_core_module(
+    name = "Jump",
+    src = "Jump.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.Jump",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Let",
+    src = "Let.lean",
+    meta_deps = [
+        "//src/Init/Data:Erased",
+        "//src/Lean/Parser:Do",
+    ],
+    module = "Lean.Elab.BuiltinDo.Let",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Lean/Elab/Do:PatternVar",
+    ],
+)
+
+lean_core_module(
+    name = "Match",
+    src = "Match.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.Match",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Init:Omega",
+        "//src/Lean/Data:Array",
+        "//src/Lean/Elab:Match",
+        "//src/Lean/Elab:MatchAltView",
+        "//src/Lean/Elab/Do:PatternVar",
+    ],
+)
+
+lean_core_module(
+    name = "MatchExpr",
+    src = "MatchExpr.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.MatchExpr",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Init:Omega",
+        "//src/Lean/Elab/Do:PatternVar",
+    ],
+)
+
+lean_core_module(
+    name = "Misc",
+    src = "Misc.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.Misc",
+    public_deps = [
+        ":Forward",
+        "//src/Lean/Elab/Do:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Repeat",
+    src = "Repeat.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.Repeat",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [":For"],
+)
+
+lean_core_module(
+    name = "TryCatch",
+    src = "TryCatch.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinDo.TryCatch",
+    public_deps = ["//src/Lean/Elab/Do:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab/Do:Control"],
+)

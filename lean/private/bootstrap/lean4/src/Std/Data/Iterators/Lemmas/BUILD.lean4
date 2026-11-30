@@ -1,0 +1,65 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Combinators",
+    src = "Combinators.lean",
+    module = "Std.Data.Iterators.Lemmas.Combinators",
+    public_deps = [
+        "//src/Std/Data/Iterators/Lemmas/Combinators:Drop",
+        "//src/Std/Data/Iterators/Lemmas/Combinators:DropWhile",
+        "//src/Std/Data/Iterators/Lemmas/Combinators:Monadic",
+        "//src/Std/Data/Iterators/Lemmas/Combinators:TakeWhile",
+        "//src/Std/Data/Iterators/Lemmas/Combinators:Zip",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Consumers",
+    src = "Consumers.lean",
+    module = "Std.Data.Iterators.Lemmas.Consumers",
+    public_deps = [
+        "//src/Init/Data/Iterators/Lemmas:Consumers",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Collect",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Loop",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Monadic",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Set",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Equivalence",
+    src = "Equivalence.lean",
+    module = "Std.Data.Iterators.Lemmas.Equivalence",
+    public_deps = [
+        "//src/Std/Data/Iterators/Lemmas/Equivalence:Basic",
+        "//src/Std/Data/Iterators/Lemmas/Equivalence:HetT",
+        "//src/Std/Data/Iterators/Lemmas/Equivalence:StepCongr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Monadic",
+    src = "Monadic.lean",
+    module = "Std.Data.Iterators.Lemmas.Monadic",
+    public_deps = ["//src/Init/Data/Iterators/Lemmas/Monadic:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Producers",
+    src = "Producers.lean",
+    module = "Std.Data.Iterators.Lemmas.Producers",
+    public_deps = [
+        "//src/Std/Data/Iterators/Lemmas/Producers:Array",
+        "//src/Std/Data/Iterators/Lemmas/Producers:Empty",
+        "//src/Std/Data/Iterators/Lemmas/Producers:Monadic",
+        "//src/Std/Data/Iterators/Lemmas/Producers:Range",
+        "//src/Std/Data/Iterators/Lemmas/Producers:Repeat",
+        "//src/Std/Data/Iterators/Lemmas/Producers:Slice",
+        "//src/Std/Data/Iterators/Lemmas/Producers:Vector",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,773 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AsAuxLemma",
+    src = "AsAuxLemma.lean",
+    module = "Lean.Elab.Tactic.AsAuxLemma",
+    public_deps = [":Meta"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "AutoTry",
+    src = "AutoTry.lean",
+    module = "Lean.Elab.Tactic.AutoTry",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Meta",
+        ":Try",
+        "//src/Init:Try",
+        "//src/Lean/Elab:BuiltinTerm",
+        "//src/Lean/Elab/InfoTree:Util",
+        "//src/Lean/Linter:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "BVDecide",
+    src = "BVDecide.lean",
+    module = "Lean.Elab.Tactic.BVDecide",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/BVDecide:Main",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Tactic/BVDecide:Normalize",
+        "//src/Lean/Meta/Tactic/BVDecide:TacticContext",
+        "//src/Lean/Meta/Tactic/BVDecide/LRAT:Trim",
+        "//src/Lean/Meta/Tactic/Grind:Main",
+    ],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Elab.Tactic.Basic",
+    public_deps = [
+        "//src/Lean/Elab:Term",
+        "//src/Lean/Meta/Tactic:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean/Elab/DeprecatedSyntax:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "BoolToPropSimps",
+    src = "BoolToPropSimps.lean",
+    module = "Lean.Elab.Tactic.BoolToPropSimps",
+    public_deps = ["//src/Lean/Meta/Tactic/Simp:Attr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BuiltinTactic",
+    src = "BuiltinTactic.lean",
+    module = "Lean.Elab.Tactic.BuiltinTactic",
+    public_deps = [
+        ":ElabTerm",
+        "//src/Lean/Elab:Do",
+        "//src/Lean/Elab:Eval",
+        "//src/Lean/Elab:Open",
+        "//src/Lean/Elab:SetOption",
+        "//src/Lean/Meta/Tactic:Refl",
+        "//src/Lean/Meta:Diagnostics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":RenameInaccessibles",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+)
+
+lean_core_module(
+    name = "Calc",
+    src = "Calc.lean",
+    module = "Lean.Elab.Tactic.Calc",
+    public_deps = [
+        ":ElabTerm",
+        "//src/Lean/Elab:Calc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Cbv",
+    src = "Cbv.lean",
+    module = "Lean.Elab.Tactic.Cbv",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Cbv",
+        "//src/Lean/Meta:Tactic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CbvSimproc",
+    src = "CbvSimproc.lean",
+    module = "Lean.Elab.Tactic.CbvSimproc",
+    public_deps = [
+        "//src/Init:CbvSimproc",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta/Tactic/Cbv:CbvSimproc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Change",
+    src = "Change.lean",
+    module = "Lean.Elab.Tactic.Change",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Classical",
+    src = "Classical.lean",
+    module = "Lean.Elab.Tactic.Classical",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Config",
+    src = "Config.lean",
+    module = "Lean.Elab.Tactic.Config",
+    public_deps = ["//src/Lean/Elab:ConfigEval"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Linter:MissingDocs"],
+)
+
+lean_core_module(
+    name = "Congr",
+    src = "Congr.lean",
+    module = "Lean.Elab.Tactic.Congr",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic:Congr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Conv",
+    src = "Conv.lean",
+    module = "Lean.Elab.Tactic.Conv",
+    public_deps = [
+        "//src/Lean/Elab/Tactic/Conv:Basic",
+        "//src/Lean/Elab/Tactic/Conv:Cbv",
+        "//src/Lean/Elab/Tactic/Conv:Change",
+        "//src/Lean/Elab/Tactic/Conv:Congr",
+        "//src/Lean/Elab/Tactic/Conv:Delta",
+        "//src/Lean/Elab/Tactic/Conv:Lets",
+        "//src/Lean/Elab/Tactic/Conv:Pattern",
+        "//src/Lean/Elab/Tactic/Conv:Rewrite",
+        "//src/Lean/Elab/Tactic/Conv:Simp",
+        "//src/Lean/Elab/Tactic/Conv:Unfold",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Decide",
+    src = "Decide.lean",
+    module = "Lean.Elab.Tactic.Decide",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic:Cleanup",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ElabTerm",
+        "//src/Lean/Elab:ConfigEval",
+        "//src/Lean/Meta:Native",
+    ],
+)
+
+lean_core_module(
+    name = "Delta",
+    src = "Delta.lean",
+    module = "Lean.Elab.Tactic.Delta",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Delta",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DiscrTreeKey",
+    src = "DiscrTreeKey.lean",
+    module = "Lean.Elab.Tactic.DiscrTreeKey",
+    public_deps = [
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta/Tactic/Simp:SimpTheorems",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Do",
+    src = "Do.lean",
+    module = "Lean.Elab.Tactic.Do",
+    public_deps = [
+        "//src/Lean/Elab/Tactic/Do:Attr",
+        "//src/Lean/Elab/Tactic/Do:Contract",
+        "//src/Lean/Elab/Tactic/Do:LetElim",
+        "//src/Lean/Elab/Tactic/Do:ProofMode",
+        "//src/Lean/Elab/Tactic/Do:Spec",
+        "//src/Lean/Elab/Tactic/Do:Syntax",
+        "//src/Lean/Elab/Tactic/Do:VCGen",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Doc",
+    src = "Doc.lean",
+    module = "Lean.Elab.Tactic.Doc",
+    public_deps = [
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Parser/Tactic:Doc",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean:DocString",
+        "//src/Lean/DocString:Add",
+        "//src/Lean/Elab:DocString",
+    ],
+)
+
+lean_core_module(
+    name = "ElabTerm",
+    src = "ElabTerm.lean",
+    module = "Lean.Elab.Tactic.ElabTerm",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:SyntheticMVars",
+        "//src/Lean/Meta/Tactic:Constructor",
+        "//src/Lean/Meta/Tactic:Rename",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:ConfigEval",
+        "//src/Lean/Meta:Hint",
+    ],
+)
+
+lean_core_module(
+    name = "Epr",
+    src = "Epr.lean",
+    module = "Lean.Elab.Tactic.Epr",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":BVDecide",
+        "//src/Init:Tactics",
+        "//src/Lean/Meta/Tactic:Epr",
+        "//src/Lean/Meta/Tactic/BVDecide:Attr",
+    ],
+)
+
+lean_core_module(
+    name = "ExposeNames",
+    src = "ExposeNames.lean",
+    module = "Lean.Elab.Tactic.ExposeNames",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic:ExposeNames",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Ext",
+    src = "Ext.lean",
+    module = "Lean.Elab.Tactic.Ext",
+    public_deps = ["//src/Lean/Elab/Term:TermElabM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":RCases",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Linter:Init",
+        "//src/Lean/Meta/Tactic:Ext",
+    ],
+)
+
+lean_core_module(
+    name = "FalseOrByContra",
+    src = "FalseOrByContra.lean",
+    module = "Lean.Elab.Tactic.FalseOrByContra",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic:Apply",
+        "//src/Lean/Meta/Tactic:Intro",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Generalize",
+    src = "Generalize.lean",
+    module = "Lean.Elab.Tactic.Generalize",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Elab:Binders",
+        "//src/Lean/Meta/Tactic:Generalize",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Grind",
+    src = "Grind.lean",
+    module = "Lean.Elab.Tactic.Grind",
+    public_deps = [
+        "//src/Lean/Elab/Tactic/Grind:Annotated",
+        "//src/Lean/Elab/Tactic/Grind:BVDecide",
+        "//src/Lean/Elab/Tactic/Grind:Basic",
+        "//src/Lean/Elab/Tactic/Grind:BuiltinTactic",
+        "//src/Lean/Elab/Tactic/Grind:Cbv",
+        "//src/Lean/Elab/Tactic/Grind:Config",
+        "//src/Lean/Elab/Tactic/Grind:DSimp",
+        "//src/Lean/Elab/Tactic/Grind:DSimprocDSL",
+        "//src/Lean/Elab/Tactic/Grind:DSimprocDSLBuiltin",
+        "//src/Lean/Elab/Tactic/Grind:Have",
+        "//src/Lean/Elab/Tactic/Grind:LetToHave",
+        "//src/Lean/Elab/Tactic/Grind:LiftLet",
+        "//src/Lean/Elab/Tactic/Grind:Lint",
+        "//src/Lean/Elab/Tactic/Grind:LintExceptions",
+        "//src/Lean/Elab/Tactic/Grind:Main",
+        "//src/Lean/Elab/Tactic/Grind:Norm",
+        "//src/Lean/Elab/Tactic/Grind:RegisterSymDSimp",
+        "//src/Lean/Elab/Tactic/Grind:RegisterSymSimp",
+        "//src/Lean/Elab/Tactic/Grind:Rewrite",
+        "//src/Lean/Elab/Tactic/Grind:ShowState",
+        "//src/Lean/Elab/Tactic/Grind:SimprocDSL",
+        "//src/Lean/Elab/Tactic/Grind:SimprocDSLBuiltin",
+        "//src/Lean/Elab/Tactic/Grind:Sym",
+        "//src/Lean/Elab/Tactic/Grind:Trace",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Guard",
+    src = "Guard.lean",
+    module = "Lean.Elab.Tactic.Guard",
+    public_deps = [
+        "//src/Init:Guard",
+        "//src/Lean/Elab/Tactic/Conv:Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Impossible",
+    src = "Impossible.lean",
+    module = "Lean.Elab.Tactic.Impossible",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:ConfigEval",
+        "//src/Lean/Meta/Tactic:Cleanup",
+        "//src/Lean/Meta/Tactic:Intro",
+        "//src/Lean/Meta/Tactic:Revert",
+        "//src/Lean/Meta:Closure",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Induction",
+    src = "Induction.lean",
+    module = "Lean.Elab.Tactic.Induction",
+    public_deps = [
+        ":ElabTerm",
+        "//src/Lean/Meta/Tactic:ElimInfo",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Lean/Elab:Binders",
+        "//src/Lean/Meta/Tactic:FunIndCollect",
+        "//src/Lean/Meta/Tactic:Generalize",
+        "//src/Lean/Parser:Tactic",
+    ],
+)
+
+lean_core_module(
+    name = "Injection",
+    src = "Injection.lean",
+    module = "Lean.Elab.Tactic.Injection",
+    public_deps = [
+        ":ElabTerm",
+        "//src/Lean/Meta/Tactic:Assumption",
+        "//src/Lean/Meta/Tactic:Injection",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lets",
+    src = "Lets.lean",
+    module = "Lean.Elab.Tactic.Lets",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Lets",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:Binders",
+        "//src/Lean/Elab:ConfigEval",
+        "//src/Lean/Linter:Init",
+    ],
+)
+
+lean_core_module(
+    name = "LibrarySearch",
+    src = "LibrarySearch.lean",
+    module = "Lean.Elab.Tactic.LibrarySearch",
+    public_deps = [
+        ":ElabTerm",
+        "//src/Lean/Meta/Tactic:LibrarySearch",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab:ConfigEval"],
+)
+
+lean_core_module(
+    name = "Location",
+    src = "Location.lean",
+    module = "Lean.Elab.Tactic.Location",
+    public_deps = [":ElabTerm"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Match",
+    src = "Match.lean",
+    module = "Lean.Elab.Tactic.Match",
+    public_deps = [
+        ":Induction",
+        "//src/Lean/Elab:Match",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Meta",
+    src = "Meta.lean",
+    module = "Lean.Elab.Tactic.Meta",
+    public_deps = ["//src/Lean/Elab:SyntheticMVars"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Monotonicity",
+    src = "Monotonicity.lean",
+    module = "Lean.Elab.Tactic.Monotonicity",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Internal:Order",
+        "//src/Lean/Elab:RecAppSyntax",
+        "//src/Lean/Meta/Tactic:Split",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "NormCast",
+    src = "NormCast.lean",
+    module = "Lean.Elab.Tactic.NormCast",
+    public_deps = [
+        "//src/Lean/Elab/Tactic/Conv:Simp",
+        "//src/Lean/Meta/Tactic:NormCast",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab:ConfigEval"],
+)
+
+lean_core_module(
+    name = "Omega",
+    src = "Omega.lean",
+    module = "Lean.Elab.Tactic.Omega",
+    public_deps = ["//src/Lean/Elab/Tactic/Omega:Frontend"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RCases",
+    src = "RCases.lean",
+    module = "Lean.Elab.Tactic.RCases",
+    public_deps = [":ElabTerm"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Induction",
+        "//src/Init:Omega",
+        "//src/Lean/Elab:Binders",
+        "//src/Lean/Meta/Tactic:Generalize",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+)
+
+lean_core_module(
+    name = "RenameInaccessibles",
+    src = "RenameInaccessibles.lean",
+    module = "Lean.Elab.Tactic.RenameInaccessibles",
+    public_deps = ["//src/Lean/Elab:Term"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab:Binders"],
+)
+
+lean_core_module(
+    name = "Repeat",
+    src = "Repeat.lean",
+    module = "Lean.Elab.Tactic.Repeat",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic:Repeat",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Rewrite",
+    src = "Rewrite.lean",
+    module = "Lean.Elab.Tactic.Rewrite",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Replace",
+        "//src/Lean/Meta/Tactic:Rewrite",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:ConfigEval",
+        "//src/Lean/Meta:Eqns",
+    ],
+)
+
+lean_core_module(
+    name = "Rewrites",
+    src = "Rewrites.lean",
+    module = "Lean.Elab.Tactic.Rewrites",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Replace",
+        "//src/Lean/Meta/Tactic:Rewrites",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Rfl",
+    src = "Rfl.lean",
+    module = "Lean.Elab.Tactic.Rfl",
+    public_deps = ["//src/Lean/Meta/Tactic:Rfl"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Rwa",
+    src = "Rwa.lean",
+    module = "Lean.Elab.Tactic.Rwa",
+    public_deps = [":Rewrite"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Linter:Init",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+)
+
+lean_core_module(
+    name = "Show",
+    src = "Show.lean",
+    module = "Lean.Elab.Tactic.Show",
+    public_deps = [":Change"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ShowTerm",
+    src = "ShowTerm.lean",
+    module = "Lean.Elab.Tactic.ShowTerm",
+    public_deps = [
+        "//src/Lean/Elab:ElabRules",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simp",
+    src = "Simp.lean",
+    module = "Lean.Elab.Tactic.Simp",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Elab:BuiltinNotation",
+        "//src/Lean/Meta/Tactic/Simp:LoopProtection",
+        "//src/Lean/Meta/Tactic:Simp",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:ConfigEval",
+        "//src/Lean/Meta:Check",
+    ],
+)
+
+lean_core_module(
+    name = "SimpArith",
+    src = "SimpArith.lean",
+    module = "Lean.Elab.Tactic.SimpArith",
+    public_deps = [
+        ":Simp",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SimpTrace",
+    src = "SimpTrace.lean",
+    module = "Lean.Elab.Tactic.SimpTrace",
+    public_deps = [
+        ":Simp",
+        "//src/Lean/Elab:ElabRules",
+        "//src/Lean/LibrarySuggestions:Basic",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simpa",
+    src = "Simpa.lean",
+    module = "Lean.Elab.Tactic.Simpa",
+    public_deps = [
+        ":Simp",
+        "//src/Lean/Elab:App",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simproc",
+    src = "Simproc.lean",
+    module = "Lean.Elab.Tactic.Simproc",
+    public_deps = [
+        "//src/Init:Simproc",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta/Tactic/Simp:Simproc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SolveByElim",
+    src = "SolveByElim.lean",
+    module = "Lean.Elab.Tactic.SolveByElim",
+    public_deps = [
+        "//src/Lean/LibrarySuggestions:Basic",
+        "//src/Lean/Meta/Tactic:SolveByElim",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab:ConfigEval"],
+)
+
+lean_core_module(
+    name = "Split",
+    src = "Split.lean",
+    module = "Lean.Elab.Tactic.Split",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Split",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Symm",
+    src = "Symm.lean",
+    module = "Lean.Elab.Tactic.Symm",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Symm",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TreeTacAttr",
+    src = "TreeTacAttr.lean",
+    module = "Lean.Elab.Tactic.TreeTacAttr",
+    public_deps = ["//src/Lean/Meta/Tactic:Simp"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Try",
+    src = "Try.lean",
+    meta_deps = ["//src/Lean/Elab:Command"],
+    module = "Lean.Elab.Tactic.Try",
+    public_deps = [
+        ":LibrarySearch",
+        ":SimpTrace",
+        "//src/Lean/Elab/InfoTree:Util",
+        "//src/Lean/Elab/Tactic/Grind:Main",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Elab:Parallel",
+        "//src/Lean/Meta/Tactic:ExposeNames",
+        "//src/Lean/Meta/Tactic:Try",
+        "//src/Lean/Meta:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean/Elab:BuiltinTerm",
+        "//src/Lean/Elab:ConfigEval",
+    ],
+)
+
+lean_core_module(
+    name = "Unfold",
+    src = "Unfold.lean",
+    module = "Lean.Elab.Tactic.Unfold",
+    public_deps = [
+        ":Location",
+        "//src/Lean/Meta/Tactic:Unfold",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "VCGen",
+    src = "VCGen.lean",
+    module = "Lean.Elab.Tactic.VCGen",
+    public_deps = [
+        "//src/Lean/Elab/Tactic/VCGen:Context",
+        "//src/Lean/Elab/Tactic/VCGen:Driver",
+        "//src/Lean/Elab/Tactic/VCGen:Entails",
+        "//src/Lean/Elab/Tactic/VCGen:Frontend",
+        "//src/Lean/Elab/Tactic/VCGen:RIntroAttr",
+        "//src/Lean/Elab/Tactic/VCGen:Reduce",
+        "//src/Lean/Elab/Tactic/VCGen:RuleCache",
+        "//src/Lean/Elab/Tactic/VCGen:RuleConstruction",
+        "//src/Lean/Elab/Tactic/VCGen:SimpAttr",
+        "//src/Lean/Elab/Tactic/VCGen:Solve",
+        "//src/Lean/Elab/Tactic/VCGen:SpecDB",
+        "//src/Lean/Elab/Tactic/VCGen:Util",
+    ],
+    visibility = ["//visibility:public"],
+)

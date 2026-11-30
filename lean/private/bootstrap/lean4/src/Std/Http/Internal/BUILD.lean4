@@ -1,0 +1,91 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Char",
+    src = "Char.lean",
+    module = "Std.Http.Internal.Char",
+    public_deps = [
+        "//src/Init/Data/Int:Basic",
+        "//src/Init/Data/String:Basic",
+        "//src/Init/Data:Char",
+        "//src/Init:Grind",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ChunkedBuffer",
+    src = "ChunkedBuffer.lean",
+    module = "Std.Http.Internal.ChunkedBuffer",
+    public_deps = [
+        "//src/Init/Data/ByteArray:Basic",
+        "//src/Init/Data/String:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:ToString",
+        "//src/Init/Data/Array:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Encode",
+    src = "Encode.lean",
+    module = "Std.Http.Internal.Encode",
+    public_deps = [
+        "//src/Init/Data/ByteArray:Basic",
+        "//src/Std/Http/Data:Version",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "LowerCase",
+    src = "LowerCase.lean",
+    module = "Std.Http.Internal.LowerCase",
+    public_deps = [
+        "//src/Init/Data/String:Csimp",
+        "//src/Init/Data/String:Modify",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Grind",
+        "//src/Init/Data/Int:OfNat",
+        "//src/Init/Data/String/Lemmas:Modify",
+        "//src/Init/Data/UInt:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "MultiMap",
+    src = "MultiMap.lean",
+    module = "Std.Http.Internal.MultiMap",
+    public_deps = [
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/Option:BasicAux",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "String",
+    src = "String.lean",
+    module = "Std.Http.Internal.String",
+    public_deps = [
+        ":Char",
+        "//src/Init/Data/String:TakeDrop",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Grind",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/ByteArray:Lemmas",
+        "//src/Init/Data/List:ToArray",
+        "//src/Init/Data/String:Csimp",
+        "//src/Init/Data/String/Lemmas:Search",
+        "//src/Init/Data/String/Lemmas/Pattern/TakeDrop:Pred",
+        "//src/Init/Data/UInt:Lemmas",
+    ],
+)

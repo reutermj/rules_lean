@@ -1,0 +1,106 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Array",
+    src = "Array.lean",
+    module = "Std.Data.Iterators.Lemmas.Producers.Array",
+    public_deps = [
+        "//src/Init/Data/Iterators/Producers:List",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Collect",
+        "//src/Std/Data/Iterators/Lemmas/Producers/Monadic:Array",
+        "//src/Std/Data/Iterators/Producers:Array",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/List:TakeDrop",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Loop",
+    ],
+)
+
+lean_core_module(
+    name = "Empty",
+    src = "Empty.lean",
+    module = "Std.Data.Iterators.Lemmas.Producers.Empty",
+    public_deps = [
+        "//src/Init/Data/Iterators/Lemmas:Consumers",
+        "//src/Std/Data/Iterators/Lemmas/Producers/Monadic:Empty",
+        "//src/Std/Data/Iterators/Producers:Empty",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Monadic",
+    src = "Monadic.lean",
+    module = "Std.Data.Iterators.Lemmas.Producers.Monadic",
+    public_deps = [
+        "//src/Std/Data/Iterators/Lemmas/Producers/Monadic:Array",
+        "//src/Std/Data/Iterators/Lemmas/Producers/Monadic:Empty",
+        "//src/Std/Data/Iterators/Lemmas/Producers/Monadic:List",
+        "//src/Std/Data/Iterators/Lemmas/Producers/Monadic:Vector",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Range",
+    src = "Range.lean",
+    module = "Std.Data.Iterators.Lemmas.Producers.Range",
+    public_deps = [
+        "//src/Init/Data/Iterators/Consumers:Loop",
+        "//src/Std/Data/Iterators/Producers:Range",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Loop",
+        "//src/Init/Data/Range/Polymorphic:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Repeat",
+    src = "Repeat.lean",
+    module = "Std.Data.Iterators.Lemmas.Producers.Repeat",
+    public_deps = [
+        "//src/Init/Data/Iterators/Lemmas/Combinators:Take",
+        "//src/Std/Data/Iterators/Producers:Repeat",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Access",
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Collect",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Slice",
+    src = "Slice.lean",
+    all_deps = ["//src/Std/Data/Iterators/Producers:Slice"],
+    module = "Std.Data.Iterators.Lemmas.Producers.Slice",
+    public_deps = [
+        "//src/Init/Data/Slice:Lemmas",
+        "//src/Std/Data/Iterators/Producers:Slice",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Slice:InternalLemmas"],
+)
+
+lean_core_module(
+    name = "Vector",
+    src = "Vector.lean",
+    module = "Std.Data.Iterators.Lemmas.Producers.Vector",
+    public_deps = [
+        ":Array",
+        "//src/Std/Data/Iterators/Producers/Monadic:Vector",
+        "//src/Std/Data/Iterators/Producers:Vector",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/List:TakeDrop",
+        "//src/Init/Data/Vector:Lemmas",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Collect",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Loop",
+        "//src/Std/Data/Iterators/Lemmas/Producers/Monadic:Vector",
+    ],
+)

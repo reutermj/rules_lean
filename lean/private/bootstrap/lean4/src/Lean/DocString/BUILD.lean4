@@ -1,0 +1,150 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Add",
+    src = "Add.lean",
+    module = "Lean.DocString.Add",
+    public_deps = [
+        ":DeferredCheck",
+        ":Types",
+        "//src/Lean/Elab/Term:TermElabM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Parser",
+        "//src/Lean/Elab:DocString",
+    ],
+)
+
+lean_core_module(
+    name = "DeferredCheck",
+    src = "DeferredCheck.lean",
+    module = "Lean.DocString.DeferredCheck",
+    public_deps = [
+        "//src/Init:Dynamic",
+        "//src/Lean/Data:OpenDecl",
+        "//src/Lean/Data:Options",
+        "//src/Lean:Environment",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Extension",
+    src = "Extension.lean",
+    module = "Lean.DocString.Extension",
+    public_deps = [
+        ":DeferredCheck",
+        ":Types",
+        "//src/Init/Data/String:Extra",
+        "//src/Init/Data/String:Length",
+        "//src/Init/Data/String:Search",
+        "//src/Init/Data/String:TakeDrop",
+        "//src/Lean:DeclarationRange",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean:PrivateName",
+    ],
+)
+
+lean_core_module(
+    name = "Formatter",
+    src = "Formatter.lean",
+    meta_deps = ["//src/Init/Data/Range/Polymorphic:GetElemTactic"],
+    module = "Lean.DocString.Formatter",
+    public_deps = [
+        ":Syntax",
+        "//src/Lean/PrettyPrinter:Formatter",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":View",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+    ],
+)
+
+lean_core_module(
+    name = "Links",
+    src = "Links.lean",
+    module = "Lean.DocString.Links",
+    public_deps = ["//src/Lean:Syntax"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Data/String:Length",
+        "//src/Init/Data/String:Search",
+        "//src/Init/Data/String:TakeDrop",
+        "//src/Init/Data/ToString:Macro",
+    ],
+)
+
+lean_core_module(
+    name = "Markdown",
+    src = "Markdown.lean",
+    module = "Lean.DocString.Markdown",
+    public_deps = [
+        ":Extension",
+        ":Types",
+        "//src/Init/Data/String:Length",
+        "//src/Init/Data/String:Search",
+        "//src/Init/Data/String:TakeDrop",
+        "//src/Lean:CoreM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Data/ToString:Macro",
+    ],
+)
+
+lean_core_module(
+    name = "Parser",
+    src = "Parser.lean",
+    module = "Lean.DocString.Parser",
+    public_deps = [":Syntax"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/String:Csimp",
+    ],
+)
+
+lean_core_module(
+    name = "Syntax",
+    src = "Syntax.lean",
+    meta_deps = ["//src/Lean/Parser/Term:Basic"],
+    module = "Lean.DocString.Syntax",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Parser/Term:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.DocString.Types",
+    public_deps = [
+        "//src/Init/Data/Array:GetLit",
+        "//src/Init/Data:Ord",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Nat:Compare"],
+)
+
+lean_core_module(
+    name = "View",
+    src = "View.lean",
+    meta_deps = [":Syntax"],
+    module = "Lean.DocString.View",
+    public_deps = [
+        ":Syntax",
+        ":Types",
+        "//src/Lean/Parser/Term:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)

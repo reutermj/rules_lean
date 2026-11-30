@@ -1,0 +1,18 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "CaseFolding",
+    src = "CaseFolding.lean",
+    module = "Lean.Data.Markdown.Unicode.CaseFolding",
+    public_deps = ["//src/Init/Data/String:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Char:Basic"],
+)
+
+lean_core_module(
+    name = "CharacterClasses",
+    src = "CharacterClasses.lean",
+    module = "Lean.Data.Markdown.Unicode.CharacterClasses",
+    public_deps = ["//src/Init/Data/Char:Basic"],
+    visibility = ["//visibility:public"],
+)

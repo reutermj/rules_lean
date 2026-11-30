@@ -1,0 +1,26 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Cadical.Basic",
+    public_deps = [
+        "//src/Init/Data/SInt:Basic",
+        "//src/Init/System:IO",
+        "//src/Std/Internal/Sat/CNF:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Internal"],
+)
+
+lean_core_module(
+    name = "Internal",
+    src = "Internal.lean",
+    module = "Lean.Cadical.Internal",
+    public_deps = [
+        "//src/Init/Data/SInt:Basic",
+        "//src/Init/Data/String:Bootstrap",
+        "//src/Init/System:IO",
+    ],
+    visibility = ["//visibility:public"],
+)

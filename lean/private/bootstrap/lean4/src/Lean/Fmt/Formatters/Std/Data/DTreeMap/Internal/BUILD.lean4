@@ -1,0 +1,14 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    meta_deps = ["//src/Std/Data/DTreeMap/Internal:Lemmas"],
+    module = "Lean.Fmt.Formatters.Std.Data.DTreeMap.Internal.Lemmas",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Std/Data/DHashMap/Internal:RawLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

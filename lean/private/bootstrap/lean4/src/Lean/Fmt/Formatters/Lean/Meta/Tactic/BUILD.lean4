@@ -1,0 +1,25 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Grind",
+    src = "Grind.lean",
+    module = "Lean.Fmt.Formatters.Lean.Meta.Tactic.Grind",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Grind:EMatch",
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Grind:Parser",
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Grind:RegisterCommand",
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Grind:Types",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simp",
+    src = "Simp.lean",
+    module = "Lean.Fmt.Formatters.Lean.Meta.Tactic.Simp",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Simp:BuiltinSimprocs",
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Tactic/Simp:RegisterCommand",
+    ],
+    visibility = ["//visibility:public"],
+)

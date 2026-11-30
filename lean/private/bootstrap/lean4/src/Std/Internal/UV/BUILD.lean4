@@ -1,0 +1,76 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "DNS",
+    src = "DNS.lean",
+    module = "Std.Internal.UV.DNS",
+    public_deps = [
+        "//src/Init/Data/SInt:Basic",
+        "//src/Init/System:Promise",
+        "//src/Std:Net",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Loop",
+    src = "Loop.lean",
+    module = "Std.Internal.UV.Loop",
+    public_deps = ["//src/Init/System:Promise"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Signal",
+    src = "Signal.lean",
+    module = "Std.Internal.UV.Signal",
+    public_deps = [
+        "//src/Init/Data/SInt:Basic",
+        "//src/Init/System:Promise",
+        "//src/Std:Net",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "System",
+    src = "System.lean",
+    module = "Std.Internal.UV.System",
+    public_deps = [
+        "//src/Init/Data/SInt:Basic",
+        "//src/Init/System:Promise",
+        "//src/Std:Net",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TCP",
+    src = "TCP.lean",
+    module = "Std.Internal.UV.TCP",
+    public_deps = [
+        "//src/Init/Data/SInt:Basic",
+        "//src/Init/System:Promise",
+        "//src/Std:Net",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Timer",
+    src = "Timer.lean",
+    module = "Std.Internal.UV.Timer",
+    public_deps = ["//src/Init/System:Promise"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UDP",
+    src = "UDP.lean",
+    module = "Std.Internal.UV.UDP",
+    public_deps = [
+        "//src/Init/System:Promise",
+        "//src/Std:Net",
+    ],
+    visibility = ["//visibility:public"],
+)

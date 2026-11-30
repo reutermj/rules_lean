@@ -1,0 +1,54 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Core",
+    src = "Core.lean",
+    module = "Lean.Fmt.Core",
+    public_deps = [
+        "//src/Lean/Fmt/Core:Basic",
+        "//src/Lean/Fmt/Core:Formatter",
+        "//src/Lean/Fmt/Core:LawfulCost",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "FmtM",
+    src = "FmtM.lean",
+    module = "Lean.Fmt.FmtM",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Attribute",
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/FmtM:Comments",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+        "//src/Lean/Fmt/FmtM:Error",
+        "//src/Lean/Fmt/FmtM:Layouts",
+        "//src/Lean/Fmt/FmtM:LineInfo",
+        "//src/Lean/Fmt/FmtM:Main",
+        "//src/Lean/Fmt/FmtM:Primitives",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Formatters",
+    src = "Formatters.lean",
+    module = "Lean.Fmt.Formatters",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters:Init",
+        "//src/Lean/Fmt/Formatters:Lean",
+        "//src/Lean/Fmt/Formatters:Std",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Fmt.Util",
+    public_deps = [
+        "//src/Lean/Fmt/Util:Module",
+        "//src/Lean/Fmt/Util:RangeTree",
+    ],
+    visibility = ["//visibility:public"],
+)

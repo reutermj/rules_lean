@@ -1,0 +1,23 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "ProofMode",
+    src = "ProofMode.lean",
+    module = "Std.Tactic.Do.ProofMode",
+    public_deps = ["//src/Std/Do/SPred"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Syntax",
+    src = "Syntax.lean",
+    module = "Std.Tactic.Do.Syntax",
+    public_deps = [
+        ":ProofMode",
+        "//src/Init/Data/Array:GetLit",
+        "//src/Init/Grind:Interactive",
+        "//src/Std/WP:Tactic",
+        "//src/Std:Do",
+    ],
+    visibility = ["//visibility:public"],
+)

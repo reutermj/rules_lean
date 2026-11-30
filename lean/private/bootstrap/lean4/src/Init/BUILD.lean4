@@ -1,0 +1,589 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "BinderNameHint",
+    src = "BinderNameHint.lean",
+    module = "Init.BinderNameHint",
+    public_deps = [":Prelude"],
+    visibility = ["//visibility:public"],
+    deps = [":Tactics"],
+)
+
+lean_core_module(
+    name = "BinderPredicates",
+    src = "BinderPredicates.lean",
+    meta_deps = ["//src/Init/Grind:Tactics"],
+    module = "Init.BinderPredicates",
+    public_deps = [
+        ":Notation",
+        "//src/Init/Grind:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":NotationExtra",
+        "//src/Init/Meta:Defs",
+    ],
+)
+
+lean_core_module(
+    name = "ByCases",
+    src = "ByCases.lean",
+    meta_deps = ["//src/Init/Grind:Tactics"],
+    module = "Init.ByCases",
+    public_deps = [
+        ":SimpLemmas",
+        "//src/Init/Grind:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CbvSimproc",
+    src = "CbvSimproc.lean",
+    meta_deps = ["//src/Init/Data/ToString:Name"],
+    module = "Init.CbvSimproc",
+    public_deps = [
+        ":Tactics",
+        "//src/Init/Data/ToString:Name",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Meta:Defs"],
+)
+
+lean_core_module(
+    name = "Classical",
+    src = "Classical.lean",
+    module = "Init.Classical",
+    public_deps = [":PropLemmas"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Coe",
+    src = "Coe.lean",
+    meta_deps = [":Prelude"],
+    module = "Init.Coe",
+    public_deps = [":Prelude"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Control",
+    src = "Control.lean",
+    module = "Init.Control",
+    public_deps = [
+        "//src/Init/Control:Basic",
+        "//src/Init/Control:Do",
+        "//src/Init/Control:EState",
+        "//src/Init/Control:Except",
+        "//src/Init/Control:ExceptCps",
+        "//src/Init/Control:Id",
+        "//src/Init/Control:Lawful",
+        "//src/Init/Control:MonadAttach",
+        "//src/Init/Control:Option",
+        "//src/Init/Control:Reader",
+        "//src/Init/Control:State",
+        "//src/Init/Control:StateCps",
+        "//src/Init/Control:StateRef",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Conv",
+    src = "Conv.lean",
+    meta_deps = [":Meta"],
+    module = "Init.Conv",
+    public_deps = [
+        ":Meta",
+        ":Tactics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Core",
+    src = "Core.lean",
+    module = "Init.Core",
+    public_deps = [
+        ":SizeOf",
+        ":Tactics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Data",
+    src = "Data.lean",
+    module = "Init.Data",
+    public_deps = [
+        "//src/Init/Data/Array/Subarray:Split",
+        "//src/Init/Data/Range:Polymorphic",
+        "//src/Init/Data:AC",
+        "//src/Init/Data:Array",
+        "//src/Init/Data:BEq",
+        "//src/Init/Data:BitVec",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data:ByteArray",
+        "//src/Init/Data:Cast",
+        "//src/Init/Data:Char",
+        "//src/Init/Data:Dyadic",
+        "//src/Init/Data:Erased",
+        "//src/Init/Data:Fin",
+        "//src/Init/Data:Float",
+        "//src/Init/Data:FloatArray",
+        "//src/Init/Data:Format",
+        "//src/Init/Data:Function",
+        "//src/Init/Data:Hashable",
+        "//src/Init/Data:Int",
+        "//src/Init/Data:Iterators",
+        "//src/Init/Data:LawfulHashable",
+        "//src/Init/Data:List",
+        "//src/Init/Data:Nat",
+        "//src/Init/Data:NeZero",
+        "//src/Init/Data:OfScientific",
+        "//src/Init/Data:Option",
+        "//src/Init/Data:Ord",
+        "//src/Init/Data:Order",
+        "//src/Init/Data:PLift",
+        "//src/Init/Data:Prod",
+        "//src/Init/Data:Queue",
+        "//src/Init/Data:RArray",
+        "//src/Init/Data:Random",
+        "//src/Init/Data:Range",
+        "//src/Init/Data:Rat",
+        "//src/Init/Data:SInt",
+        "//src/Init/Data:Slice",
+        "//src/Init/Data:Stream",
+        "//src/Init/Data:String",
+        "//src/Init/Data:Subtype",
+        "//src/Init/Data:Sum",
+        "//src/Init/Data:ToString",
+        "//src/Init/Data:UInt",
+        "//src/Init/Data:ULift",
+        "//src/Init/Data:Vector",
+        "//src/Init/Data:Zero",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Dynamic",
+    src = "Dynamic.lean",
+    module = "Init.Dynamic",
+    public_deps = [":Prelude"],
+    visibility = ["//visibility:public"],
+    deps = [":Core"],
+)
+
+lean_core_module(
+    name = "Ext",
+    src = "Ext.lean",
+    module = "Init.Ext",
+    public_deps = [":RCases"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "GetElem",
+    src = "GetElem.lean",
+    module = "Init.GetElem",
+    public_deps = [
+        ":Util",
+        "//src/Init/Data/Option:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Grind",
+    src = "Grind.lean",
+    module = "Init.Grind",
+    public_deps = [
+        "//src/Init/Grind:AC",
+        "//src/Init/Grind:Annotated",
+        "//src/Init/Grind:Attr",
+        "//src/Init/Grind:Cases",
+        "//src/Init/Grind:Config",
+        "//src/Init/Grind:Ext",
+        "//src/Init/Grind:FieldNormNum",
+        "//src/Init/Grind:Homo",
+        "//src/Init/Grind:Injective",
+        "//src/Init/Grind:Interactive",
+        "//src/Init/Grind:Lemmas",
+        "//src/Init/Grind:Lint",
+        "//src/Init/Grind:Module",
+        "//src/Init/Grind:Norm",
+        "//src/Init/Grind:Order",
+        "//src/Init/Grind:Ordered",
+        "//src/Init/Grind:PP",
+        "//src/Init/Grind:Propagator",
+        "//src/Init/Grind:Ring",
+        "//src/Init/Grind:Tactics",
+        "//src/Init/Grind:ToInt",
+        "//src/Init/Grind:Util",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "GrindInstances",
+    src = "GrindInstances.lean",
+    module = "Init.GrindInstances",
+    public_deps = [
+        "//src/Init/GrindInstances:Nat",
+        "//src/Init/GrindInstances:Ring",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Guard",
+    src = "Guard.lean",
+    module = "Init.Guard",
+    public_deps = [":Conv"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Hints",
+    src = "Hints.lean",
+    module = "Init.Hints",
+    public_deps = ["//src/Init/Grind:Tactics"],
+    visibility = ["//visibility:public"],
+    deps = [":NotationExtra"],
+)
+
+lean_core_module(
+    name = "Internal",
+    src = "Internal.lean",
+    module = "Init.Internal",
+    public_deps = ["//src/Init/Internal:Order"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "LawfulBEqTactics",
+    src = "LawfulBEqTactics.lean",
+    module = "Init.LawfulBEqTactics",
+    public_deps = [":Core"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ByCases",
+        ":Classical",
+        "//src/Init/Data:Bool",
+    ],
+)
+
+lean_core_module(
+    name = "LetFun",
+    src = "LetFun.lean",
+    module = "Init.LetFun",
+    visibility = ["//visibility:public"],
+    deps = [":Notation"],
+)
+
+lean_core_module(
+    name = "MacroTrace",
+    src = "MacroTrace.lean",
+    meta_deps = [":Meta"],
+    module = "Init.MacroTrace",
+    public_deps = [
+        ":Meta",
+        ":Notation",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/ToString:Macro"],
+)
+
+lean_core_module(
+    name = "Meta",
+    src = "Meta.lean",
+    meta_deps = [
+        ":Syntax",
+        "//src/Init/Meta:Defs",
+    ],
+    module = "Init.Meta",
+    public_deps = [
+        ":Syntax",
+        "//src/Init/Meta:Defs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MetaTypes",
+    src = "MetaTypes.lean",
+    module = "Init.MetaTypes",
+    public_deps = [":Core"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MethodSpecsSimp",
+    src = "MethodSpecsSimp.lean",
+    module = "Init.MethodSpecsSimp",
+    public_deps = [":Prelude"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    module = "Init.Notation",
+    public_deps = [":Coe"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "NotationExtra",
+    src = "NotationExtra.lean",
+    module = "Init.NotationExtra",
+    public_deps = [
+        ":Conv",
+        ":GetElem",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Meta:Defs"],
+)
+
+lean_core_module(
+    name = "Omega",
+    src = "Omega.lean",
+    module = "Init.Omega",
+    public_deps = [
+        "//src/Init/Data/Int:Lemmas",
+        "//src/Init/Data/Int:Order",
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/Omega:Constraint",
+        "//src/Init/Omega:Int",
+        "//src/Init/Omega:IntList",
+        "//src/Init/Omega:LinearCombo",
+        "//src/Init/Omega:Logic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Prelude",
+    src = "Prelude.lean",
+    module = "Init.Prelude",
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PropLemmas",
+    src = "PropLemmas.lean",
+    module = "Init.PropLemmas",
+    public_deps = [":NotationExtra"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RCases",
+    src = "RCases.lean",
+    module = "Init.RCases",
+    public_deps = [":Meta"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ShareCommon",
+    src = "ShareCommon.lean",
+    module = "Init.ShareCommon",
+    public_deps = [
+        "//src/Init/Control:State",
+        "//src/Init/Data/UInt:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SimpLemmas",
+    src = "SimpLemmas.lean",
+    module = "Init.SimpLemmas",
+    public_deps = [":Core"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simproc",
+    src = "Simproc.lean",
+    meta_deps = ["//src/Init/Data/ToString:Name"],
+    module = "Init.Simproc",
+    public_deps = [
+        ":Tactics",
+        "//src/Init/Data/ToString:Name",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Meta:Defs"],
+)
+
+lean_core_module(
+    name = "SizeOf",
+    src = "SizeOf.lean",
+    module = "Init.SizeOf",
+    public_deps = [":Notation"],
+    visibility = ["//visibility:public"],
+    deps = [":Tactics"],
+)
+
+lean_core_module(
+    name = "SizeOfLemmas",
+    src = "SizeOfLemmas.lean",
+    all_deps = [
+        ":SizeOf",
+        "//src/Init/Data/Char:Basic",
+    ],
+    meta_deps = [":MetaTypes"],
+    module = "Init.SizeOfLemmas",
+    public_deps = ["//src/Init/Data/Char:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Nat/Internal:Linear"],
+)
+
+lean_core_module(
+    name = "Sym",
+    src = "Sym.lean",
+    module = "Init.Sym",
+    public_deps = [
+        "//src/Init/Sym/DSimp:DSimprocDSL",
+        "//src/Init/Sym/Simp:SimprocDSL",
+        "//src/Init/Sym:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Syntax",
+    src = "Syntax.lean",
+    module = "Init.Syntax",
+    public_deps = [":Prelude"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Array:Set"],
+)
+
+lean_core_module(
+    name = "System",
+    src = "System.lean",
+    module = "Init.System",
+    public_deps = [
+        "//src/Init/System:CancelToken",
+        "//src/Init/System:IO",
+        "//src/Init/System:Platform",
+        "//src/Init/System:Promise",
+        "//src/Init/System:Uri",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Tactics",
+    src = "Tactics.lean",
+    module = "Init.Tactics",
+    public_deps = [":Notation"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TacticsExtra",
+    src = "TacticsExtra.lean",
+    meta_deps = [":Meta"],
+    module = "Init.TacticsExtra",
+    public_deps = [
+        ":Meta",
+        ":Tactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Array:Basic"],
+)
+
+lean_core_module(
+    name = "Task",
+    src = "Task.lean",
+    module = "Init.Task",
+    public_deps = [":Core"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/List:Basic",
+        "//src/Init/Data/Nat/Bitwise:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Try",
+    src = "Try.lean",
+    module = "Init.Try",
+    public_deps = [":Tactics"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Init.Util",
+    public_deps = ["//src/Init/Data/ToString:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "WF",
+    src = "WF.lean",
+    module = "Init.WF",
+    public_deps = [
+        ":BinderNameHint",
+        "//src/Init/Grind:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Nat:Basic"],
+)
+
+lean_core_module(
+    name = "WFComputable",
+    src = "WFComputable.lean",
+    module = "Init.WFComputable",
+    public_deps = [":WF"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":NotationExtra",
+        ":WFTactics",
+    ],
+)
+
+lean_core_module(
+    name = "WFExtrinsicFix",
+    src = "WFExtrinsicFix.lean",
+    module = "Init.WFExtrinsicFix",
+    public_deps = [
+        ":NotationExtra",
+        ":WF",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Classical",
+        ":Ext",
+    ],
+)
+
+lean_core_module(
+    name = "WFTactics",
+    src = "WFTactics.lean",
+    module = "Init.WFTactics",
+    public_deps = [
+        ":WF",
+        "//src/Init/Data/Nat:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "While",
+    src = "While.lean",
+    module = "Init.While",
+    public_deps = [
+        ":Classical",
+        ":Core",
+    ],
+    visibility = ["//visibility:public"],
+)

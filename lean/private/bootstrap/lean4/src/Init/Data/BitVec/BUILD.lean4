@@ -1,0 +1,160 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.BitVec.Basic",
+    public_deps = [
+        "//src/Init/Data/Int/Bitwise:Basic",
+        "//src/Init/Data/Int/DivMod:Basic",
+        "//src/Init/Data/Nat:Log2",
+        "//src/Init/Data:Bool",
+        "//src/Init:WF",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:WFTactics",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Nat/Bitwise:Lemmas",
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Init/Meta:Defs",
+    ],
+)
+
+lean_core_module(
+    name = "BasicAux",
+    src = "BasicAux.lean",
+    module = "Init.Data.BitVec.BasicAux",
+    public_deps = ["//src/Init/Grind:Tactics"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Nat:Basic"],
+)
+
+lean_core_module(
+    name = "Bitblast",
+    src = "Bitblast.lean",
+    all_deps = [
+        ":Basic",
+        "//src/Init/Data/Int:DivMod",
+        "//src/Init/Data/Nat/Bitwise:Basic",
+    ],
+    module = "Init.Data.BitVec.Bitblast",
+    public_deps = [
+        ":Folds",
+        ":Lemmas",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init:BinderPredicates",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Bootstrap",
+        ":Decidable",
+        "//src/Init:ByCases",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data/Int:Pow",
+        "//src/Init/Data/Nat:Mod",
+        "//src/Init/Data/Nat:Simproc",
+        "//src/Init/Data/Nat/Div:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Bootstrap",
+    src = "Bootstrap.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.BitVec.Bootstrap",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Ext",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data/Nat/Div:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Decidable",
+    src = "Decidable.lean",
+    module = "Init.Data.BitVec.Decidable",
+    public_deps = [
+        ":Basic",
+        "//src/Init:PropLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Bootstrap",
+        "//src/Init:Classical",
+        "//src/Init:Ext",
+    ],
+)
+
+lean_core_module(
+    name = "Folds",
+    src = "Folds.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.BitVec.Folds",
+    public_deps = [
+        ":Basic",
+        "//src/Init:Ext",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init/Data/Fin:Iterate",
+    ],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [
+        ":Basic",
+        ":BasicAux",
+    ],
+    module = "Init.Data.BitVec.Lemmas",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Fin:Lemmas",
+        "//src/Init/Data/List:BasicAux",
+        "//src/Init:PropLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Bootstrap",
+        "//src/Init:ByCases",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data/Int:LemmasAux",
+        "//src/Init/Data/Int:Pow",
+        "//src/Init/Data/Int/Bitwise:Lemmas",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/Data/List:Impl",
+        "//src/Init/Data/List:Lemmas",
+        "//src/Init/Data/List:TakeDrop",
+        "//src/Init/Data/List/Nat:TakeDrop",
+        "//src/Init/Data/Nat:MinMax",
+        "//src/Init/Data/Nat:Mod",
+        "//src/Init/Data/Nat:Simproc",
+        "//src/Init/Data/Nat/Bitwise:Lemmas",
+        "//src/Init/Data/Nat/Div:Lemmas",
+        "//src/Init/Grind:Norm",
+    ],
+)
+
+lean_core_module(
+    name = "Package",
+    src = "Package.lean",
+    module = "Init.Data.BitVec.Package",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Order:PackageFactories",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init/Data/Nat:Compare",
+        "//src/Init/Data/Nat:Order",
+    ],
+)

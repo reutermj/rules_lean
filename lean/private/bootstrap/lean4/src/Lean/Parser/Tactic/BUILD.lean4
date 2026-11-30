@@ -1,0 +1,15 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Doc",
+    src = "Doc.lean",
+    meta_deps = ["//src/Lean/Parser:Attr"],
+    module = "Lean.Parser.Tactic.Doc",
+    public_deps = ["//src/Lean:Environment"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean:ExtraModUses",
+        "//src/Lean/Elab/InfoTree:Main",
+        "//src/Lean/Parser:Extension",
+    ],
+)

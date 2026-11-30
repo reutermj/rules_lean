@@ -1,0 +1,91 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Meta.Tactic.BVDecide.EPR.Basic",
+    public_deps = [
+        "//src/Lean/Meta/Sym:SymM",
+        "//src/Lean/Meta/Tactic/BVDecide/Normalize:Hyp",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Std/Tactic/BVDecide/EPR:BitVec"],
+)
+
+lean_core_module(
+    name = "BitVec",
+    src = "BitVec.lean",
+    module = "Lean.Meta.Tactic.BVDecide.EPR.BitVec",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Tactic/BVDecide:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta/Sym:AbstractS",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Std/Tactic/BVDecide/EPR:BitVec",
+        "//src/Std/Tactic/BVDecide/Normalize:Prop",
+    ],
+)
+
+lean_core_module(
+    name = "InstSets",
+    src = "InstSets.lean",
+    module = "Lean.Meta.Tactic.BVDecide.EPR.InstSets",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":PolarityVisitor",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+        "//src/Lean/Data:UnionFind",
+        "//src/Lean/Util:ForEachExprWhere",
+        "//src/Std/Tactic/BVDecide/EPR:BitVec",
+    ],
+)
+
+lean_core_module(
+    name = "Pass",
+    src = "Pass.lean",
+    module = "Lean.Meta.Tactic.BVDecide.EPR.Pass",
+    public_deps = [
+        ":BitVec",
+        "//src/Lean/Meta/Tactic/BVDecide/Normalize:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":SortInference",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:SynthInstance",
+    ],
+)
+
+lean_core_module(
+    name = "PolarityVisitor",
+    src = "PolarityVisitor.lean",
+    module = "Lean.Meta.Tactic.BVDecide.EPR.PolarityVisitor",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SortInference",
+    src = "SortInference.lean",
+    module = "Lean.Meta.Tactic.BVDecide.EPR.SortInference",
+    public_deps = [
+        ":Basic",
+        ":PolarityVisitor",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Range",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+        "//src/Init/Data/Range/Polymorphic:PRange",
+        "//src/Lean/Data:UnionFind",
+    ],
+)

@@ -1,0 +1,25 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Module",
+    src = "Module.lean",
+    module = "Lean.Fmt.Util.Module",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Error",
+        "//src/Lean/Parser/Module:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Parser:Module"],
+)
+
+lean_core_module(
+    name = "RangeTree",
+    src = "RangeTree.lean",
+    module = "Lean.Fmt.Util.RangeTree",
+    public_deps = [
+        "//src/Init/Data/Array/QSort:Basic",
+        "//src/Init:While",
+        "//src/Lean:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)

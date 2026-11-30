@@ -1,0 +1,16 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Core",
+    src = "Core.lean",
+    module = "Init.Core",
+    public_deps = [":Prelude"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Prelude",
+    src = "Prelude.lean",
+    module = "Init.Prelude",
+    visibility = ["//visibility:public"],
+)

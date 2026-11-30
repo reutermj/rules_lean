@@ -1,0 +1,30 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Meta.Tactic.Simp.Arith.Nat.Basic",
+    public_deps = [
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Lean/Meta:KExprMap",
+        "//src/Lean/Util:SortExprs",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Data:RArray",
+        "//src/Lean/Meta:NatInstTesters",
+        "//src/Lean/Meta:Offset",
+    ],
+)
+
+lean_core_module(
+    name = "Simp",
+    src = "Simp.lean",
+    module = "Lean.Meta.Tactic.Simp.Arith.Nat.Simp",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic/Simp/Arith:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta:AppBuilder"],
+)

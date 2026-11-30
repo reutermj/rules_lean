@@ -1,0 +1,198 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "CommRing",
+    src = "CommRing.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.CommRing",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Action",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:DenoteExpr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:EqCnstr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Internalize",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Inv",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:NonCommRingM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:NonCommSemiringM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:PP",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Power",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Proof",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Reify",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:RingId",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:RingM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:SemiringM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Types",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Tactic/Grind:Relevance"],
+)
+
+lean_core_module(
+    name = "Cutsat",
+    src = "Cutsat.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Cutsat",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Action",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:CommRing",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:DvdCnstr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:EqCnstr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Inv",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:LeCnstr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:MBTC",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Model",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Nat",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Proof",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Search",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:SearchM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Types",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Util",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Var",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:VarRename",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Tactic/Grind:Relevance"],
+)
+
+lean_core_module(
+    name = "FieldNormNum",
+    src = "FieldNormNum.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.FieldNormNum",
+    public_deps = ["//src/Lean/Meta:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:FieldNormNum",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:LitValues",
+        "//src/Lean/Meta/Tactic/Grind:SynthInstance",
+        "//src/Lean/Util:SafeExponentiation",
+    ],
+)
+
+lean_core_module(
+    name = "IsRelevant",
+    src = "IsRelevant.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.IsRelevant",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Util",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:StructId",
+    ],
+)
+
+lean_core_module(
+    name = "Linear",
+    src = "Linear.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Action",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:DenoteExpr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:IneqCnstr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Internalize",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Inv",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:MBTC",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Model",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:OfNatModule",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:PP",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Proof",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:PropagateEq",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Reify",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Search",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:SearchM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:StructId",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:ToExpr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Types",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Util",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Var",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:VarRename",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Tactic/Grind:Relevance"],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Main",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:PropagatorAttr"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:Propagator",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:LeCnstr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:OrHull",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:IneqCnstr",
+    ],
+)
+
+lean_core_module(
+    name = "Model",
+    src = "Model.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Model",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Model"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ModelUtil",
+    src = "ModelUtil.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.ModelUtil",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Init/Grind/Module:Envelope",
+    ],
+)
+
+lean_core_module(
+    name = "Propagate",
+    src = "Propagate.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Propagate",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:PropagatorAttr"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Grind",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:NonCommRingM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:NonCommSemiringM",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:RingId",
+        "//src/Lean/Util:SafeExponentiation",
+    ],
+)
+
+lean_core_module(
+    name = "Simproc",
+    src = "Simproc.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Simproc",
+    public_deps = [
+        "//src/Init/Grind/Ring:Basic",
+        "//src/Init:Simproc",
+        "//src/Lean/Meta/Tactic/Grind:SynthInstance",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":FieldNormNum",
+        "//src/Init/Grind/Ring:Field",
+        "//src/Lean/Meta:DecLevel",
+        "//src/Lean/Meta:LitValues",
+        "//src/Lean/Util:SafeExponentiation",
+    ],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Types",
+    public_deps = ["//src/Init:Core"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Util",
+    public_deps = [
+        "//src/Init/Grind/Ring:Basic",
+        "//src/Lean/Meta:SynthInstance",
+    ],
+    visibility = ["//visibility:public"],
+)

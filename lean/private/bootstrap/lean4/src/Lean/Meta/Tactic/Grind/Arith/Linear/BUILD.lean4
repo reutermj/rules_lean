@@ -1,0 +1,279 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Action",
+    src = "Action.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Action",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Action"],
+    visibility = ["//visibility:public"],
+    deps = [":Search"],
+)
+
+lean_core_module(
+    name = "Den",
+    src = "Den.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Den",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Tactic/Grind/Arith/CommRing:SafePoly"],
+)
+
+lean_core_module(
+    name = "DenoteExpr",
+    src = "DenoteExpr.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.DenoteExpr",
+    public_deps = [":Util"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Tactic/Grind:Simp",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Util",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:DenoteExpr",
+    ],
+)
+
+lean_core_module(
+    name = "IneqCnstr",
+    src = "IneqCnstr.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.IneqCnstr",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Den",
+        ":Proof",
+        ":Reify",
+        ":StructId",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Reify",
+    ],
+)
+
+lean_core_module(
+    name = "Internalize",
+    src = "Internalize.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Internalize",
+    public_deps = [":OfNatModule"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Reify",
+        ":StructId",
+        ":Util",
+        ":Var",
+        "//src/Init/Grind/Module:Envelope",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Util",
+    ],
+)
+
+lean_core_module(
+    name = "Inv",
+    src = "Inv.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Inv",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = [":Util"],
+)
+
+lean_core_module(
+    name = "LinearM",
+    src = "LinearM.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.LinearM",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:RingM",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MBTC",
+    src = "MBTC.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.MBTC",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":LinearM",
+        ":Model",
+        "//src/Lean/Meta/Tactic/Grind:MBTC",
+        "//src/Lean/Meta/Tactic/Grind/Arith:ModelUtil",
+    ],
+)
+
+lean_core_module(
+    name = "Model",
+    src = "Model.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Model",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Reify",
+        "//src/Init/Grind/Module:Envelope",
+        "//src/Lean/Meta/Tactic/Grind/Arith:ModelUtil",
+    ],
+)
+
+lean_core_module(
+    name = "OfNatModule",
+    src = "OfNatModule.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.OfNatModule",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ToExpr",
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/Grind/Module:NatModuleNorm",
+        "//src/Init/Grind/Module:OfNatModule",
+        "//src/Lean/Data:RArray",
+        "//src/Lean/Meta/Tactic/Grind:Diseq",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Util",
+    ],
+)
+
+lean_core_module(
+    name = "PP",
+    src = "PP.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.PP",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Model",
+        "//src/Init:Omega",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Util",
+    ],
+)
+
+lean_core_module(
+    name = "Proof",
+    src = "Proof.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Proof",
+    public_deps = [
+        ":DenoteExpr",
+        ":OfNatModule",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ToExpr",
+        ":VarRename",
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/Grind/Module:OfNatModule",
+        "//src/Lean/Data:RArray",
+        "//src/Lean/Meta/Sym/Arith:ToExpr",
+        "//src/Lean/Meta/Sym/Arith:VarRename",
+        "//src/Lean/Meta/Tactic/Grind:Diseq",
+        "//src/Lean/Meta/Tactic/Grind:ProofUtil",
+    ],
+)
+
+lean_core_module(
+    name = "PropagateEq",
+    src = "PropagateEq.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.PropagateEq",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Den",
+        ":IneqCnstr",
+        ":Proof",
+        ":Reify",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:Reify",
+    ],
+)
+
+lean_core_module(
+    name = "Reify",
+    src = "Reify.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Reify",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = [":Var"],
+)
+
+lean_core_module(
+    name = "Search",
+    src = "Search.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Search",
+    public_deps = [":SearchM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":IneqCnstr",
+        ":Proof",
+    ],
+)
+
+lean_core_module(
+    name = "SearchM",
+    src = "SearchM.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.SearchM",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StructId",
+    src = "StructId.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.StructId",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Var",
+        "//src/Init/Grind/Module:Envelope",
+        "//src/Lean/Meta/Sym/Arith:Insts",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:RingId",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Util",
+    ],
+)
+
+lean_core_module(
+    name = "ToExpr",
+    src = "ToExpr.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.ToExpr",
+    public_deps = [
+        "//src/Init/Grind/Ordered:Linarith",
+        "//src/Lean:ToExpr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Types",
+    public_deps = [
+        "//src/Init/Grind/Ordered:Linarith",
+        "//src/Init/Grind/Ring:CommSolver",
+        "//src/Lean/Meta/Tactic/Grind:Types",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Util",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Int:Gcd",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Util",
+    ],
+)
+
+lean_core_module(
+    name = "Var",
+    src = "Var.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.Var",
+    public_deps = [":LinearM"],
+    visibility = ["//visibility:public"],
+    deps = [":Util"],
+)
+
+lean_core_module(
+    name = "VarRename",
+    src = "VarRename.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith.Linear.VarRename",
+    public_deps = [
+        "//src/Init/Grind/Ordered:Linarith",
+        "//src/Lean/Meta/Tactic/Grind:VarRename",
+    ],
+    visibility = ["//visibility:public"],
+)

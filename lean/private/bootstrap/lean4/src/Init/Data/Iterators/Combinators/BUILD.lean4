@@ -1,0 +1,64 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Append",
+    src = "Append.lean",
+    module = "Init.Data.Iterators.Combinators.Append",
+    public_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:Append"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Attach",
+    src = "Attach.lean",
+    module = "Init.Data.Iterators.Combinators.Attach",
+    public_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:Attach"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "FilterMap",
+    src = "FilterMap.lean",
+    module = "Init.Data.Iterators.Combinators.FilterMap",
+    public_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:FilterMap"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "FlatMap",
+    src = "FlatMap.lean",
+    module = "Init.Data.Iterators.Combinators.FlatMap",
+    public_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:FlatMap"],
+    visibility = ["//visibility:public"],
+    deps = [":FilterMap"],
+)
+
+lean_core_module(
+    name = "Monadic",
+    src = "Monadic.lean",
+    module = "Init.Data.Iterators.Combinators.Monadic",
+    public_deps = [
+        "//src/Init/Data/Iterators/Combinators/Monadic:Append",
+        "//src/Init/Data/Iterators/Combinators/Monadic:FilterMap",
+        "//src/Init/Data/Iterators/Combinators/Monadic:FlatMap",
+        "//src/Init/Data/Iterators/Combinators/Monadic:Take",
+        "//src/Init/Data/Iterators/Combinators/Monadic:ULift",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Take",
+    src = "Take.lean",
+    module = "Init.Data.Iterators.Combinators.Take",
+    public_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:Take"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ULift",
+    src = "ULift.lean",
+    module = "Init.Data.Iterators.Combinators.ULift",
+    public_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:ULift"],
+    visibility = ["//visibility:public"],
+)

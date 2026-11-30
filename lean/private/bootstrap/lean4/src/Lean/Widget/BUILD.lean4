@@ -1,0 +1,100 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Widget.Basic",
+    public_deps = [
+        "//src/Lean/Elab/InfoTree:Util",
+        "//src/Lean/Elab:InfoTree",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Commands",
+    src = "Commands.lean",
+    meta_deps = [":UserWidget"],
+    module = "Lean.Widget.Commands",
+    public_deps = [
+        ":UserWidget",
+        "//src/Init:Notation",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean:Attributes"],
+)
+
+lean_core_module(
+    name = "Diff",
+    src = "Diff.lean",
+    module = "Lean.Widget.Diff",
+    public_deps = [":InteractiveGoal"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InteractiveCode",
+    src = "InteractiveCode.lean",
+    module = "Lean.Widget.InteractiveCode",
+    public_deps = [
+        ":Basic",
+        ":TaggedText",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InteractiveDiagnostic",
+    src = "InteractiveDiagnostic.lean",
+    module = "Lean.Widget.InteractiveDiagnostic",
+    public_deps = [
+        ":InteractiveGoal",
+        "//src/Init/Data/Array/Subarray:Split",
+        "//src/Lean/Server:Utils",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Linter:UnusedVariables"],
+)
+
+lean_core_module(
+    name = "InteractiveGoal",
+    src = "InteractiveGoal.lean",
+    module = "Lean.Widget.InteractiveGoal",
+    public_deps = [
+        ":InteractiveCode",
+        "//src/Lean/Data/Lsp:Extra",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TaggedText",
+    src = "TaggedText.lean",
+    module = "Lean.Widget.TaggedText",
+    public_deps = ["//src/Lean/Server/Rpc:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Array:GetLit",
+        "//src/Init/Data/String:Length",
+    ],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.Widget.Types",
+    public_deps = ["//src/Lean/Server/Rpc:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UserWidget",
+    src = "UserWidget.lean",
+    module = "Lean.Widget.UserWidget",
+    public_deps = [
+        "//src/Lean/Elab:Eval",
+        "//src/Lean/Server/Rpc:RequestHandling",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Language/Lean:Util"],
+)

@@ -1,0 +1,187 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Arith",
+    src = "Arith.lean",
+    module = "Lean.Meta.Tactic.Simp.Arith",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Simp/Arith:Int",
+        "//src/Lean/Meta/Tactic/Simp/Arith:Nat",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Attr",
+    src = "Attr.lean",
+    module = "Lean.Meta.Tactic.Simp.Attr",
+    public_deps = [":Simproc"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BuiltinSimprocs",
+    src = "BuiltinSimprocs.lean",
+    module = "Lean.Meta.Tactic.Simp.BuiltinSimprocs",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Array",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:BitVec",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Char",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Core",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:CtorIdx",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Fin",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Int",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:List",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:MethodSpecs",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Nat",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:SInt",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:String",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:UInt",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Diagnostics",
+    src = "Diagnostics.lean",
+    module = "Lean.Meta.Tactic.Simp.Diagnostics",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Meta:Diagnostics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "LoopProtection",
+    src = "LoopProtection.lean",
+    module = "Lean.Meta.Tactic.Simp.LoopProtection",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Linter:Init",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Meta.Tactic.Simp.Main",
+    public_deps = [
+        ":Diagnostics",
+        ":Rewrite",
+        "//src/Lean/Meta/Match:Value",
+        "//src/Lean/Meta/Tactic:Replace",
+        "//src/Lean/Meta:MonadSimp",
+        "//src/Lean/Util:CollectLooseBVars",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean:ExtraModUses",
+        "//src/Lean:PrettyPrinter",
+        "//src/Lean/Meta:HaveTelescope",
+    ],
+)
+
+lean_core_module(
+    name = "RegisterCommand",
+    src = "RegisterCommand.lean",
+    meta_deps = [":Simproc"],
+    module = "Lean.Meta.Tactic.Simp.RegisterCommand",
+    public_deps = [
+        ":Attr",
+        ":Simproc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Rewrite",
+    src = "Rewrite.lean",
+    module = "Lean.Meta.Tactic.Simp.Rewrite",
+    public_deps = [
+        ":Arith",
+        ":Attr",
+        "//src/Lean/Meta/Match:MatchEqsExt",
+        "//src/Lean/Meta/Tactic:UnifyEq",
+        "//src/Lean/Meta:ACLt",
+        "//src/Lean/Meta:BinderNameHint",
+        "//src/Lean/Meta:HasAssignableMVar",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:WHNF",
+        "//src/Lean/Meta/Match:Value",
+    ],
+)
+
+lean_core_module(
+    name = "SimpAll",
+    src = "SimpAll.lean",
+    module = "Lean.Meta.Tactic.Simp.SimpAll",
+    public_deps = [":Main"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SimpCongrTheorems",
+    src = "SimpCongrTheorems.lean",
+    module = "Lean.Meta.Tactic.Simp.SimpCongrTheorems",
+    public_deps = [
+        "//src/Lean/Meta:Basic",
+        "//src/Lean/Util:CollectMVars",
+        "//src/Lean/Util:Recognizers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SimpTheorems",
+    src = "SimpTheorems.lean",
+    module = "Lean.Meta.Tactic.Simp.SimpTheorems",
+    public_deps = [
+        "//src/Init/Data/Format:Macro",
+        "//src/Lean/Meta/DiscrTree:Main",
+        "//src/Lean/Meta/Tactic:AuxLemma",
+        "//src/Lean:DeclKeyedMap",
+        "//src/Lean:DocString",
+        "//src/Lean:ScopedEnvExtension",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean:ExtraModUses",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:Eqns",
+        "//src/Lean/Meta:ForEachExpr",
+        "//src/Lean/Meta:WHNF",
+    ],
+)
+
+lean_core_module(
+    name = "Simproc",
+    src = "Simproc.lean",
+    module = "Lean.Meta.Tactic.Simp.Simproc",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Compiler:InitAttr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.Meta.Tactic.Simp.Types",
+    public_deps = [
+        ":SimpCongrTheorems",
+        ":SimpTheorems",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:CongrTheorems",
+        "//src/Lean/Meta:Eqns",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+)

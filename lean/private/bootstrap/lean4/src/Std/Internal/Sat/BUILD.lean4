@@ -1,0 +1,43 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AIG",
+    src = "AIG.lean",
+    module = "Std.Internal.Sat.AIG",
+    public_deps = [
+        "//src/Std/Internal/Sat/AIG:Basic",
+        "//src/Std/Internal/Sat/AIG:CNF",
+        "//src/Std/Internal/Sat/AIG:Cached",
+        "//src/Std/Internal/Sat/AIG:CachedGates",
+        "//src/Std/Internal/Sat/AIG:CachedGatesLemmas",
+        "//src/Std/Internal/Sat/AIG:CachedLemmas",
+        "//src/Std/Internal/Sat/AIG:If",
+        "//src/Std/Internal/Sat/AIG:LawfulOperator",
+        "//src/Std/Internal/Sat/AIG:LawfulVecOperator",
+        "//src/Std/Internal/Sat/AIG:Lemmas",
+        "//src/Std/Internal/Sat/AIG:RefVec",
+        "//src/Std/Internal/Sat/AIG:RefVecOperator",
+        "//src/Std/Internal/Sat/AIG:Relabel",
+        "//src/Std/Internal/Sat/AIG:RelabelNat",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CNF",
+    src = "CNF.lean",
+    module = "Std.Internal.Sat.CNF",
+    public_deps = [
+        "//src/Std/Internal/Sat/CNF:Basic",
+        "//src/Std/Internal/Sat/CNF:Dimacs",
+        "//src/Std/Internal/Sat/CNF:Entails",
+        "//src/Std/Internal/Sat/CNF:Literal",
+        "//src/Std/Internal/Sat/CNF:Negation",
+        "//src/Std/Internal/Sat/CNF:Redundancy",
+        "//src/Std/Internal/Sat/CNF:Relabel",
+        "//src/Std/Internal/Sat/CNF:RelabelFin",
+        "//src/Std/Internal/Sat/CNF:Sat",
+        "//src/Std/Internal/Sat/CNF:Unit",
+    ],
+    visibility = ["//visibility:public"],
+)

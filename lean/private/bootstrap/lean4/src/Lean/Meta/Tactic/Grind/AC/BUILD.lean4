@@ -1,0 +1,148 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Action",
+    src = "Action.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Action",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Action"],
+    visibility = ["//visibility:public"],
+    deps = [":Eq"],
+)
+
+lean_core_module(
+    name = "DenoteExpr",
+    src = "DenoteExpr.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.DenoteExpr",
+    public_deps = [":Util"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Eq",
+    src = "Eq.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Eq",
+    public_deps = [":Util"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":DenoteExpr",
+        ":Inv",
+        ":Proof",
+        ":Seq",
+        "//src/Init/Data/Nat/Internal:Linear",
+    ],
+)
+
+lean_core_module(
+    name = "Internalize",
+    src = "Internalize.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Internalize",
+    public_deps = [":Util"],
+    visibility = ["//visibility:public"],
+    deps = [":DenoteExpr"],
+)
+
+lean_core_module(
+    name = "Inv",
+    src = "Inv.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Inv",
+    public_deps = [":Util"],
+    visibility = ["//visibility:public"],
+    deps = [":Seq"],
+)
+
+lean_core_module(
+    name = "PP",
+    src = "PP.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.PP",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":DenoteExpr",
+        "//src/Init:Omega",
+    ],
+)
+
+lean_core_module(
+    name = "Proof",
+    src = "Proof.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Proof",
+    public_deps = [":Util"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ToExpr",
+        ":VarRename",
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Lean/Data:RArray",
+        "//src/Lean/Meta/Tactic/Grind:Diseq",
+        "//src/Lean/Meta/Tactic/Grind:ProofUtil",
+    ],
+)
+
+lean_core_module(
+    name = "Seq",
+    src = "Seq.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Seq",
+    public_deps = [
+        "//src/Init/Data:Ord",
+        "//src/Init/Grind:AC",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Nat/Internal:Linear"],
+)
+
+lean_core_module(
+    name = "ToExpr",
+    src = "ToExpr.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.ToExpr",
+    public_deps = [
+        "//src/Init/Grind:AC",
+        "//src/Lean:ToExpr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Types",
+    public_deps = [
+        "//src/Init/Grind:AC",
+        "//src/Lean/Meta/Tactic/Grind:Types",
+        "//src/Std/Data:HashMap",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Seq"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Util",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:RingId",
+        "//src/Lean/Meta/Tactic/Grind:ProveEq",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Tactic/Grind:Simp"],
+)
+
+lean_core_module(
+    name = "Var",
+    src = "Var.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.Var",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Util"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "VarRename",
+    src = "VarRename.lean",
+    module = "Lean.Meta.Tactic.Grind.AC.VarRename",
+    public_deps = [
+        "//src/Init/Grind:AC",
+        "//src/Lean/Meta/Tactic/Grind:VarRename",
+    ],
+    visibility = ["//visibility:public"],
+)

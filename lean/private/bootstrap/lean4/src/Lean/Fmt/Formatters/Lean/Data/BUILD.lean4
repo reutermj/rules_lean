@@ -1,0 +1,33 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Html",
+    src = "Html.lean",
+    module = "Lean.Fmt.Formatters.Lean.Data.Html",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Data/Html:Elab"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Json",
+    src = "Json.lean",
+    module = "Lean.Fmt.Formatters.Lean.Data.Json",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Data/Json:Elab"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Options",
+    src = "Options.lean",
+    meta_deps = [
+        "//src/Lean/Data:Options",
+        "//src/Lean/Parser:Command",
+    ],
+    module = "Lean.Fmt.Formatters.Lean.Data.Options",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)

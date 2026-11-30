@@ -1,0 +1,133 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Control.Basic",
+    public_deps = [
+        "//src/Init:BinderNameHint",
+        "//src/Init:Core",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Do",
+    src = "Do.lean",
+    module = "Init.Control.Do",
+    public_deps = [
+        ":Except",
+        ":Option",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "EState",
+    src = "EState.lean",
+    module = "Init.Control.EState",
+    public_deps = [
+        ":State",
+        "//src/Init/Data/ToString:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Except",
+    src = "Except.lean",
+    module = "Init.Control.Except",
+    public_deps = [
+        ":Basic",
+        ":Id",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExceptCps",
+    src = "ExceptCps.lean",
+    module = "Init.Control.ExceptCps",
+    public_deps = ["//src/Init/Control/Lawful:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:SimpLemmas"],
+)
+
+lean_core_module(
+    name = "Id",
+    src = "Id.lean",
+    module = "Init.Control.Id",
+    public_deps = [":MonadAttach"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lawful",
+    src = "Lawful.lean",
+    module = "Init.Control.Lawful",
+    public_deps = [
+        "//src/Init/Control/Lawful:Basic",
+        "//src/Init/Control/Lawful:Instances",
+        "//src/Init/Control/Lawful:Lemmas",
+        "//src/Init/Control/Lawful:MonadAttach",
+        "//src/Init/Control/Lawful:MonadLift",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MonadAttach",
+    src = "MonadAttach.lean",
+    module = "Init.Control.MonadAttach",
+    public_deps = ["//src/Init:Core"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Option",
+    src = "Option.lean",
+    module = "Init.Control.Option",
+    public_deps = [
+        ":MonadAttach",
+        "//src/Init/Data/Option:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Reader",
+    src = "Reader.lean",
+    module = "Init.Control.Reader",
+    public_deps = [":Except"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "State",
+    src = "State.lean",
+    module = "Init.Control.State",
+    public_deps = [":Except"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StateCps",
+    src = "StateCps.lean",
+    module = "Init.Control.StateCps",
+    public_deps = [
+        "//src/Init/Control/Lawful:Basic",
+        "//src/Init:Ext",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StateRef",
+    src = "StateRef.lean",
+    module = "Init.Control.StateRef",
+    public_deps = [
+        ":Reader",
+        "//src/Init/System:ST",
+    ],
+    visibility = ["//visibility:public"],
+)

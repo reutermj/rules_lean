@@ -1,0 +1,31 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Reprove",
+    src = "Reprove.lean",
+    meta_deps = ["//src/Lean/Util:Reprove"],
+    module = "Lean.Fmt.Formatters.Lean.Util.Reprove",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "TestExtern",
+    src = "TestExtern.lean",
+    meta_deps = ["//src/Lean/Util:TestExtern"],
+    module = "Lean.Fmt.Formatters.Lean.Util.TestExtern",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Trace",
+    src = "Trace.lean",
+    meta_deps = ["//src/Lean/Util:Trace"],
+    module = "Lean.Fmt.Formatters.Lean.Util.Trace",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

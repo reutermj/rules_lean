@@ -1,0 +1,87 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Array",
+    src = "Array.lean",
+    module = "Init.Data.Slice.Array",
+    public_deps = [
+        "//src/Init/Data/Slice/Array:Basic",
+        "//src/Init/Data/Slice/Array:Iterator",
+        "//src/Init/Data/Slice/Array:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Slice.Basic",
+    public_deps = ["//src/Init:Core"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InternalLemmas",
+    src = "InternalLemmas.lean",
+    all_deps = [":Operations"],
+    module = "Init.Data.Slice.InternalLemmas",
+    public_deps = [
+        ":Operations",
+        "//src/Init/Data/Iterators/Consumers:Collect",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Lemmas:Consumers",
+        "//src/Init/Data/List:Control",
+    ],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [":Operations"],
+    module = "Init.Data.Slice.Lemmas",
+    public_deps = [
+        ":Operations",
+        "//src/Init/Data/Iterators/Consumers:Collect",
+        "//src/Init/Data/List:Control",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":InternalLemmas",
+        "//src/Init/Data/Iterators/Lemmas:Consumers",
+    ],
+)
+
+lean_core_module(
+    name = "List",
+    src = "List.lean",
+    module = "Init.Data.Slice.List",
+    public_deps = [
+        "//src/Init/Data/Slice/List:Basic",
+        "//src/Init/Data/Slice/List:Iterator",
+        "//src/Init/Data/Slice/List:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    module = "Init.Data.Slice.Notation",
+    public_deps = ["//src/Init/Data/Range/Polymorphic:PRange"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Operations",
+    src = "Operations.lean",
+    module = "Init.Data.Slice.Operations",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Iterators/Consumers:Loop",
+        "//src/Init/Data/Iterators:ToIterator",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Iterators/Consumers:Collect"],
+)

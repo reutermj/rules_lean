@@ -1,0 +1,79 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Prover.Cegar.Basic",
+    public_deps = [
+        "//src/Lean/Cadical:Basic",
+        "//src/Lean/Meta/Tactic/BVDecide/EPR:InstSets",
+        "//src/Lean/Meta/Tactic/BVDecide/Prover:Basic",
+        "//src/Lean/Meta/Tactic/BVDecide:TacticContext",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BitVec",
+    src = "BitVec.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Prover.Cegar.BitVec",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Cadical:Internal",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Tactic/BVDecide:External",
+        "//src/Lean/Meta/Tactic/BVDecide/Prover:Bitblast",
+    ],
+)
+
+lean_core_module(
+    name = "Epr",
+    src = "Epr.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Prover.Cegar.Epr",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Function",
+        ":Subsolver",
+        "//src/Lean/Meta/Tactic/BVDecide/EPR:InstSets",
+        "//src/Std/Tactic/BVDecide/Bitblast:Substitute",
+        "//src/Std/Tactic/BVDecide/EPR:BitVec",
+    ],
+)
+
+lean_core_module(
+    name = "Function",
+    src = "Function.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Prover.Cegar.Function",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Sym:InferType"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Prover.Cegar.Lemmas",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Tactic/BVDecide:Normalize",
+        "//src/Lean/Meta/Tactic/Grind:Main",
+    ],
+)
+
+lean_core_module(
+    name = "Subsolver",
+    src = "Subsolver.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Prover.Cegar.Subsolver",
+    public_deps = [
+        ":Basic",
+        ":BitVec",
+        "//src/Lean/Meta/Tactic/BVDecide:Normalize",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Tactic/BVDecide:External"],
+)

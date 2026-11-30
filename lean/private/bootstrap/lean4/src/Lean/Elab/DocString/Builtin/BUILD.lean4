@@ -1,0 +1,58 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Keywords",
+    src = "Keywords.lean",
+    meta_deps = [":Postponed"],
+    module = "Lean.Elab.DocString.Builtin.Keywords",
+    public_deps = [
+        ":Parsing",
+        ":Postponed",
+        ":Scopes",
+        "//src/Lean/DocString:Syntax",
+        "//src/Lean/DocString:View",
+        "//src/Lean/Elab:InfoTree",
+        "//src/Lean:Parser",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Parsing",
+    src = "Parsing.lean",
+    module = "Lean.Elab.DocString.Builtin.Parsing",
+    public_deps = [
+        "//src/Init:While",
+        "//src/Lean/DocString:Syntax",
+        "//src/Lean/DocString:View",
+        "//src/Lean/Parser:Extension",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Array:Attach",
+        "//src/Init/Data/Array:Mem",
+    ],
+)
+
+lean_core_module(
+    name = "Postponed",
+    src = "Postponed.lean",
+    module = "Lean.Elab.DocString.Builtin.Postponed",
+    public_deps = [
+        "//src/Lean/DocString:DeferredCheck",
+        "//src/Lean/Elab/Term:TermElabM",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Scopes",
+    src = "Scopes.lean",
+    module = "Lean.Elab.DocString.Builtin.Scopes",
+    public_deps = [
+        ":Parsing",
+        "//src/Lean/Elab:DocString",
+    ],
+    visibility = ["//visibility:public"],
+)

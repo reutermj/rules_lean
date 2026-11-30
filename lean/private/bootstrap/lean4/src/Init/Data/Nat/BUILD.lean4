@@ -1,0 +1,314 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Nat.Basic",
+    public_deps = [
+        "//src/Init/Data:NeZero",
+        "//src/Init/Grind:Tactics",
+        "//src/Init:SimpLemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Bitwise",
+    src = "Bitwise.lean",
+    module = "Init.Data.Nat.Bitwise",
+    public_deps = [
+        "//src/Init/Data/Nat/Bitwise:Basic",
+        "//src/Init/Data/Nat/Bitwise:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Compare",
+    src = "Compare.lean",
+    all_deps = ["//src/Init/Data/Ord:Basic"],
+    module = "Init.Data.Nat.Compare",
+    public_deps = ["//src/Init/Data/Order:ClassesExtra"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Control",
+    src = "Control.lean",
+    module = "Init.Data.Nat.Control",
+    public_deps = ["//src/Init:Notation"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Coprime",
+    src = "Coprime.lean",
+    module = "Init.Data.Nat.Coprime",
+    public_deps = [":Gcd"],
+    visibility = ["//visibility:public"],
+    deps = [":Dvd"],
+)
+
+lean_core_module(
+    name = "Div",
+    src = "Div.lean",
+    module = "Init.Data.Nat.Div",
+    public_deps = [
+        "//src/Init/Data/Nat/Div:Basic",
+        "//src/Init/Data/Nat/Div:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Dvd",
+    src = "Dvd.lean",
+    meta_deps = ["//src/Init/Meta:Defs"],
+    module = "Init.Data.Nat.Dvd",
+    public_deps = [
+        "//src/Init/Data/Nat/Div:Basic",
+        "//src/Init:SimpLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Init/Data/List:Notation",
+    ],
+)
+
+lean_core_module(
+    name = "ExtendedGcd",
+    src = "ExtendedGcd.lean",
+    module = "Init.Data.Nat.ExtendedGcd",
+    public_deps = [
+        ":Gcd",
+        "//src/Init/Data/Int:Basic",
+        "//src/Init/Data/Int:Repr",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:AC",
+        "//src/Init/Data/Int:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Fold",
+    src = "Fold.lean",
+    module = "Init.Data.Nat.Fold",
+    public_deps = ["//src/Init/Data/List:FinRange"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Fin:Lemmas",
+        "//src/Init/Data/List:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Gcd",
+    src = "Gcd.lean",
+    module = "Init.Data.Nat.Gcd",
+    public_deps = [
+        "//src/Init/Data/Nat/Div:Basic",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Dvd",
+        "//src/Init:RCases",
+        "//src/Init:WFTactics",
+    ],
+)
+
+lean_core_module(
+    name = "Internal",
+    src = "Internal.lean",
+    module = "Init.Data.Nat.Internal",
+    public_deps = [
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Init/Data/Nat/Internal:SOM",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lcm",
+    src = "Lcm.lean",
+    module = "Init.Data.Nat.Lcm",
+    public_deps = [":Gcd"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Dvd",
+        ":Lemmas",
+        "//src/Init:RCases",
+    ],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [
+        ":Log2",
+        "//src/Init/Data/Nat/Bitwise:Basic",
+    ],
+    module = "Init.Data.Nat.Lemmas",
+    public_deps = [
+        ":Log2",
+        "//src/Init/Data/Nat/Div:Basic",
+        "//src/Init:PropLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Dvd",
+        ":MinMax",
+        ":Mod",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data/Nat/Internal:Linear",
+    ],
+)
+
+lean_core_module(
+    name = "Log2",
+    src = "Log2.lean",
+    module = "Init.Data.Nat.Log2",
+    public_deps = ["//src/Init/Grind:Tactics"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:NotationExtra",
+        "//src/Init:WFTactics",
+        "//src/Init/Data/Nat/Div:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "MinMax",
+    src = "MinMax.lean",
+    module = "Init.Data.Nat.MinMax",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:PropLemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Mod",
+    src = "Mod.lean",
+    module = "Init.Data.Nat.Mod",
+    public_deps = ["//src/Init/Grind:Tactics"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Dvd",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+    ],
+)
+
+lean_core_module(
+    name = "Order",
+    src = "Order.lean",
+    module = "Init.Data.Nat.Order",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Order:Classes",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":MinMax",
+        "//src/Init:NotationExtra",
+        "//src/Init/Data/Order:Factories",
+    ],
+)
+
+lean_core_module(
+    name = "Package",
+    src = "Package.lean",
+    module = "Init.Data.Nat.Package",
+    public_deps = ["//src/Init/Data/Order:PackageFactories"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Compare",
+        ":Order",
+    ],
+)
+
+lean_core_module(
+    name = "PowMod",
+    src = "PowMod.lean",
+    module = "Init.Data.Nat.PowMod",
+    public_deps = [":Lemmas"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init:WFTactics",
+    ],
+)
+
+lean_core_module(
+    name = "Power2",
+    src = "Power2.lean",
+    module = "Init.Data.Nat.Power2",
+    public_deps = [
+        "//src/Init/Data/Nat/Power2:Basic",
+        "//src/Init/Data/Nat/Power2:Bitwise",
+        "//src/Init/Data/Nat/Power2:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simproc",
+    src = "Simproc.lean",
+    module = "Init.Data.Nat.Simproc",
+    public_deps = ["//src/Init/Grind:Tactics"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init/Data:Bool",
+    ],
+)
+
+lean_core_module(
+    name = "Sqrt",
+    src = "Sqrt.lean",
+    module = "Init.Data.Nat.Sqrt",
+    public_deps = [
+        "//src/Init/Data/Nat/Sqrt:Basic",
+        "//src/Init/Data/Nat/Sqrt:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ToString",
+    src = "ToString.lean",
+    all_deps = ["//src/Init/Data:Repr"],
+    module = "Init.Data.Nat.ToString",
+    public_deps = [
+        "//src/Init/Data/Char:Basic",
+        "//src/Init/Data/String:Basic",
+        "//src/Init/Data/String:Length",
+        "//src/Init/Data/ToString:Basic",
+        "//src/Init/Data:Repr",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Bitwise",
+        ":Lemmas",
+        ":Simproc",
+        "//src/Init:NotationExtra",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init:WFTactics",
+        "//src/Init/Data/Char:Lemmas",
+        "//src/Init/Data/Nat/Div:Lemmas",
+    ],
+)

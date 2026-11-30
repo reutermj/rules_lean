@@ -1,0 +1,14 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "DSimprocDSL",
+    src = "DSimprocDSL.lean",
+    meta_deps = ["//src/Init/Sym/DSimp:DSimprocDSL"],
+    module = "Lean.Fmt.Formatters.Init.Sym.DSimp.DSimprocDSL",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)

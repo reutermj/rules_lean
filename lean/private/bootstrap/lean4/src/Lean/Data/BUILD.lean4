@@ -1,0 +1,415 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Array",
+    src = "Array.lean",
+    module = "Lean.Data.Array",
+    public_deps = [
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data:Stream"],
+)
+
+lean_core_module(
+    name = "AssocList",
+    src = "AssocList.lean",
+    module = "Lean.Data.AssocList",
+    public_deps = ["//src/Init/Data/List:Impl"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BudgetedCache",
+    src = "BudgetedCache.lean",
+    module = "Lean.Data.BudgetedCache",
+    public_deps = [
+        ":LBool",
+        ":PersistentHashMap",
+        "//src/Init/System:IO",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DeclarationRange",
+    src = "DeclarationRange.lean",
+    module = "Lean.Data.DeclarationRange",
+    public_deps = [":Position"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "EditDistance",
+    src = "EditDistance.lean",
+    module = "Lean.Data.EditDistance",
+    public_deps = ["//src/Init/Data/String:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Data:Range",
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/Data/String:Length",
+        "//src/Init/Data/Vector:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Format",
+    src = "Format.lean",
+    module = "Lean.Data.Format",
+    public_deps = [
+        ":Options",
+        "//src/Init/Data/Format:Instances",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "FuzzyMatching",
+    src = "FuzzyMatching.lean",
+    module = "Lean.Data.FuzzyMatching",
+    public_deps = [
+        "//src/Init/Data/Option:Coe",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+        "//src/Init/Data:OfScientific",
+        "//src/Init/Data:Range",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Server/Completion:CompletionUtils"],
+)
+
+lean_core_module(
+    name = "Html",
+    src = "Html.lean",
+    module = "Lean.Data.Html",
+    public_deps = [
+        "//src/Lean/Data/Html:Basic",
+        "//src/Lean/Data/Html:CharRef",
+        "//src/Lean/Data/Html:Elab",
+        "//src/Lean/Data/Html:Printer",
+        "//src/Lean/Data/Html:Syntax",
+        "//src/Lean/Data/Html:Widget",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Iterators",
+    src = "Iterators.lean",
+    module = "Lean.Data.Iterators",
+    public_deps = ["//src/Lean/Data/Iterators:Producers"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Json",
+    src = "Json.lean",
+    module = "Lean.Data.Json",
+    public_deps = [
+        "//src/Lean/Data/Json:Elab",
+        "//src/Lean/Data/Json:FromToJson",
+        "//src/Lean/Data/Json:Parser",
+        "//src/Lean/Data/Json:Printer",
+        "//src/Lean/Data/Json:Stream",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "JsonRpc",
+    src = "JsonRpc.lean",
+    module = "Lean.Data.JsonRpc",
+    public_deps = [
+        "//src/Lean/Data/Json/FromToJson:Basic",
+        "//src/Lean/Data/Json:Stream",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "KVMap",
+    src = "KVMap.lean",
+    module = "Lean.Data.KVMap",
+    public_deps = [
+        "//src/Init/Data/Format:Syntax",
+        "//src/Init/Data/ToString:Extra",
+        "//src/Init/Data/ToString:Name",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "LBool",
+    src = "LBool.lean",
+    module = "Lean.Data.LBool",
+    public_deps = ["//src/Init/Data/ToString:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "LOption",
+    src = "LOption.lean",
+    module = "Lean.Data.LOption",
+    public_deps = ["//src/Init/Data/String:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lsp",
+    src = "Lsp.lean",
+    module = "Lean.Data.Lsp",
+    public_deps = [
+        "//src/Lean/Data/Lsp:Basic",
+        "//src/Lean/Data/Lsp:CancelParams",
+        "//src/Lean/Data/Lsp:Capabilities",
+        "//src/Lean/Data/Lsp:Client",
+        "//src/Lean/Data/Lsp:CodeActions",
+        "//src/Lean/Data/Lsp:Communication",
+        "//src/Lean/Data/Lsp:Diagnostics",
+        "//src/Lean/Data/Lsp:Extra",
+        "//src/Lean/Data/Lsp:InitShutdown",
+        "//src/Lean/Data/Lsp:Internal",
+        "//src/Lean/Data/Lsp:Ipc",
+        "//src/Lean/Data/Lsp:LanguageFeatures",
+        "//src/Lean/Data/Lsp:TextSync",
+        "//src/Lean/Data/Lsp:Utf16",
+        "//src/Lean/Data/Lsp:Window",
+        "//src/Lean/Data/Lsp:Workspace",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Markdown",
+    src = "Markdown.lean",
+    module = "Lean.Data.Markdown",
+    public_deps = [
+        "//src/Lean/Data/Markdown/Unicode:CaseFolding",
+        "//src/Lean/Data/Markdown/Unicode:CharacterClasses",
+        "//src/Lean/Data/Markdown:Block",
+        "//src/Lean/Data/Markdown:Inline",
+        "//src/Lean/Data/Markdown:Parser",
+        "//src/Lean/Data/Markdown:Text",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Name",
+    src = "Name.lean",
+    module = "Lean.Data.Name",
+    public_deps = [
+        "//src/Init/Data/Iterators/Consumers:Loop",
+        "//src/Init/Data/Ord:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Consumers:Collect",
+        "//src/Init/Data/Ord:String",
+        "//src/Init/Data/Ord:UInt",
+        "//src/Init/Data/String:Length",
+        "//src/Init/Data/String:Search",
+        "//src/Init/Data/String:TakeDrop",
+    ],
+)
+
+lean_core_module(
+    name = "NameMap",
+    src = "NameMap.lean",
+    module = "Lean.Data.NameMap",
+    public_deps = [
+        "//src/Lean/Data/NameMap:AdditionalOperations",
+        "//src/Lean/Data/NameMap:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "NameTrie",
+    src = "NameTrie.lean",
+    module = "Lean.Data.NameTrie",
+    public_deps = [":PrefixTree"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Ord:String"],
+)
+
+lean_core_module(
+    name = "OpenDecl",
+    src = "OpenDecl.lean",
+    module = "Lean.Data.OpenDecl",
+    public_deps = [
+        "//src/Init/Data/ToString:Extra",
+        "//src/Init/Data/ToString:Name",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Options",
+    src = "Options.lean",
+    module = "Lean.Data.Options",
+    public_deps = [
+        ":KVMap",
+        "//src/Lean/Data/NameMap:Basic",
+        "//src/Lean:ImportingFlag",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/ToString:Macro"],
+)
+
+lean_core_module(
+    name = "PPContext",
+    src = "PPContext.lean",
+    module = "Lean.Data.PPContext",
+    public_deps = [
+        ":OpenDecl",
+        "//src/Lean:Environment",
+        "//src/Lean:MetavarContext",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PersistentArray",
+    src = "PersistentArray.lean",
+    module = "Lean.Data.PersistentArray",
+    public_deps = [
+        "//src/Init/Data/Nat:Fold",
+        "//src/Init/Data/UInt:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/String:Defs",
+        "//src/Init/Data/ToString:Macro",
+    ],
+)
+
+lean_core_module(
+    name = "PersistentHashMap",
+    src = "PersistentHashMap.lean",
+    module = "Lean.Data.PersistentHashMap",
+    public_deps = [
+        "//src/Init/Control:Except",
+        "//src/Init/Data/Array:Basic",
+        "//src/Init/Data/Array:BasicAux",
+        "//src/Init/Data/UInt:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/String:Defs",
+        "//src/Init/Data/ToString:Macro",
+    ],
+)
+
+lean_core_module(
+    name = "PersistentHashSet",
+    src = "PersistentHashSet.lean",
+    module = "Lean.Data.PersistentHashSet",
+    public_deps = [":PersistentHashMap"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Position",
+    src = "Position.lean",
+    module = "Lean.Data.Position",
+    public_deps = [
+        "//src/Lean/Data/Json/FromToJson:Basic",
+        "//src/Lean:ToExpr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PrefixTree",
+    src = "PrefixTree.lean",
+    module = "Lean.Data.PrefixTree",
+    public_deps = ["//src/Std/Data/TreeMap/Raw:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RArray",
+    src = "RArray.lean",
+    module = "Lean.Data.RArray",
+    public_deps = [
+        "//src/Init/Data:RArray",
+        "//src/Lean/Meta:DecLevel",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "RBMap",
+    src = "RBMap.lean",
+    module = "Lean.Data.RBMap",
+    public_deps = [
+        "//src/Init/Data/Array:Basic",
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Init/Data/Ord:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:WFTactics"],
+)
+
+lean_core_module(
+    name = "RBTree",
+    src = "RBTree.lean",
+    module = "Lean.Data.RBTree",
+    public_deps = [":RBMap"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SMap",
+    src = "SMap.lean",
+    module = "Lean.Data.SMap",
+    public_deps = [
+        ":PersistentHashMap",
+        "//src/Init/Data/Iterators/Combinators:Append",
+        "//src/Lean/Data/Iterators/Producers:PersistentHashMap",
+        "//src/Std/Data/HashMap:Basic",
+        "//src/Std/Data/HashMap:Iterator",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SSet",
+    src = "SSet.lean",
+    module = "Lean.Data.SSet",
+    public_deps = [":SMap"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Trie",
+    src = "Trie.lean",
+    module = "Lean.Data.Trie",
+    public_deps = [
+        ":Format",
+        "//src/Init/Data/Option:Coe",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "UnionFind",
+    src = "UnionFind.lean",
+    module = "Lean.Data.UnionFind",
+    public_deps = [
+        "//src/Init/Data/Array:Basic",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Loop",
+        "//src/Init/Data/Iterators:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data:Bool"],
+)

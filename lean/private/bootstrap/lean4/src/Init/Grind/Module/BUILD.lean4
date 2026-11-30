@@ -1,0 +1,45 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Grind.Module.Basic",
+    public_deps = ["//src/Init/Data/Int/DivMod:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Int:Lemmas"],
+)
+
+lean_core_module(
+    name = "Envelope",
+    src = "Envelope.lean",
+    all_deps = ["//src/Init/Data:AC"],
+    module = "Init.Grind.Module.Envelope",
+    public_deps = ["//src/Init/Grind/Ordered:Module"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+    ],
+)
+
+lean_core_module(
+    name = "NatModuleNorm",
+    src = "NatModuleNorm.lean",
+    module = "Init.Grind.Module.NatModuleNorm",
+    public_deps = ["//src/Init/Grind/Ordered:Linarith"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data:AC",
+        "//src/Init/Data/Int:LemmasAux",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "OfNatModule",
+    src = "OfNatModule.lean",
+    module = "Init.Grind.Module.OfNatModule",
+    public_deps = [":Envelope"],
+    visibility = ["//visibility:public"],
+)

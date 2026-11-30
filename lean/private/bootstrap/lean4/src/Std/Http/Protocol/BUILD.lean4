@@ -1,0 +1,23 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "H1",
+    src = "H1.lean",
+    module = "Std.Http.Protocol.H1",
+    public_deps = [
+        "//src/Init/Data:Array",
+        "//src/Std/Http/Protocol/H1:Config",
+        "//src/Std/Http/Protocol/H1:Encode",
+        "//src/Std/Http/Protocol/H1:Event",
+        "//src/Std/Http/Protocol/H1:Message",
+        "//src/Std/Http/Protocol/H1:Parser",
+        "//src/Std/Http/Protocol/H1:Reader",
+        "//src/Std/Http/Protocol/H1:Redirect",
+        "//src/Std/Http/Protocol/H1:Rules",
+        "//src/Std/Http/Protocol/H1:Writer",
+        "//src/Std/Http:Data",
+        "//src/Std/Http:Internal",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,92 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Data.HashSet.Basic",
+    public_deps = ["//src/Std/Data/HashMap:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DecidableEquiv",
+    src = "DecidableEquiv.lean",
+    module = "Std.Data.HashSet.DecidableEquiv",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Data/HashMap:DecidableEquiv",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Iterator",
+    src = "Iterator.lean",
+    module = "Std.Data.HashSet.Iterator",
+    public_deps = [
+        ":Basic",
+        ":Raw",
+        "//src/Std/Data/HashMap:Iterator",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Iterators/Combinators:FilterMap"],
+)
+
+lean_core_module(
+    name = "IteratorLemmas",
+    src = "IteratorLemmas.lean",
+    all_deps = [
+        ":Iterator",
+        "//src/Std/Data/DHashMap:Basic",
+        "//src/Std/Data/HashMap:IteratorLemmas",
+    ],
+    module = "Std.Data.HashSet.IteratorLemmas",
+    public_deps = [":Iterator"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":RawLemmas",
+        "//src/Std/Data/DHashMap:IteratorLemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Std.Data.HashSet.Lemmas",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Data/HashMap:Lemmas",
+        "//src/Std/Internal/ForIn:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Raw",
+    src = "Raw.lean",
+    module = "Std.Data.HashSet.Raw",
+    public_deps = ["//src/Std/Data/HashMap:Raw"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RawDecidableEquiv",
+    src = "RawDecidableEquiv.lean",
+    module = "Std.Data.HashSet.RawDecidableEquiv",
+    public_deps = [
+        ":Raw",
+        "//src/Std/Data/HashMap:RawDecidableEquiv",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RawLemmas",
+    src = "RawLemmas.lean",
+    module = "Std.Data.HashSet.RawLemmas",
+    public_deps = [
+        ":Raw",
+        "//src/Std/Data/HashMap:RawLemmas",
+    ],
+    visibility = ["//visibility:public"],
+)

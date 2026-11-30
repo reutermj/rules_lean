@@ -1,0 +1,32 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Cert",
+    src = "Cert.lean",
+    module = "Lean.Meta.Tactic.BVDecide.LRAT.Cert",
+    public_deps = [
+        "//src/Lean:CoreM",
+        "//src/Std/Tactic/BVDecide/LRAT:Checker",
+        "//src/Std/Tactic/BVDecide:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Trim",
+        "//src/Lean/Meta/Tactic/BVDecide:External",
+        "//src/Std/Tactic/BVDecide/LRAT:Parser",
+    ],
+)
+
+lean_core_module(
+    name = "Trim",
+    src = "Trim.lean",
+    module = "Lean.Meta.Tactic.BVDecide.LRAT.Trim",
+    public_deps = ["//src/Std/Tactic/BVDecide/LRAT:Actions"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Nat:Fold",
+        "//src/Init/Data/Range:Polymorphic",
+        "//src/Std/Data:HashMap",
+    ],
+)

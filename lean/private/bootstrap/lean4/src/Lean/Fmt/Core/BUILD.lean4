@@ -1,0 +1,46 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Fmt.Core.Basic",
+    public_deps = [
+        "//src/Init/Data/Ord:Basic",
+        "//src/Init/Data:Hashable",
+        "//src/Std/Data/HashMap:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Formatter",
+    src = "Formatter.lean",
+    module = "Lean.Fmt.Core.Formatter",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/String:Hashable",
+        "//src/Init:ShareCommon",
+        "//src/Lean:Syntax",
+        "//src/Std/Data/HashSet:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Combinators:FilterMap",
+        "//src/Init/Data/String:Search",
+        "//src/Std/Data/HashSet:Iterator",
+        "//src/Std/Data/Iterators/Consumers:Set",
+    ],
+)
+
+lean_core_module(
+    name = "LawfulCost",
+    src = "LawfulCost.lean",
+    module = "Lean.Fmt.Core.LawfulCost",
+    public_deps = [
+        ":Formatter",
+        "//src/Init/Grind/Module:Basic",
+        "//src:Init",
+    ],
+    visibility = ["//visibility:public"],
+)

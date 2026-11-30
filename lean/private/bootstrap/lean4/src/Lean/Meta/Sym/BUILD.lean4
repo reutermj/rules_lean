@@ -1,0 +1,432 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AbstractS",
+    src = "AbstractS.lean",
+    module = "Lean.Meta.Sym.AbstractS",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ReplaceS",
+        "//src/Init:Omega",
+    ],
+)
+
+lean_core_module(
+    name = "AlphaShareBuilder",
+    src = "AlphaShareBuilder.lean",
+    module = "Lean.Meta.Sym.AlphaShareBuilder",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "AlphaShareCommon",
+    src = "AlphaShareCommon.lean",
+    module = "Lean.Meta.Sym.AlphaShareCommon",
+    public_deps = [
+        ":ExprPtr",
+        "//src/Lean:Environment",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:Util",
+        "//src/Lean:ProjFns",
+        "//src/Lean:ReducibilityAttrs",
+    ],
+)
+
+lean_core_module(
+    name = "Apply",
+    src = "Apply.lean",
+    module = "Lean.Meta.Sym.Apply",
+    public_deps = [":Pattern"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Lean/Util:CollectFVars",
+    ],
+)
+
+lean_core_module(
+    name = "Arith",
+    src = "Arith.lean",
+    module = "Lean.Meta.Sym.Arith",
+    public_deps = [
+        "//src/Lean/Meta/Sym/Arith:Classify",
+        "//src/Lean/Meta/Sym/Arith:DenoteExpr",
+        "//src/Lean/Meta/Sym/Arith:EvalNum",
+        "//src/Lean/Meta/Sym/Arith:Functions",
+        "//src/Lean/Meta/Sym/Arith:Insts",
+        "//src/Lean/Meta/Sym/Arith:MonadCanon",
+        "//src/Lean/Meta/Sym/Arith:MonadRing",
+        "//src/Lean/Meta/Sym/Arith:MonadSemiring",
+        "//src/Lean/Meta/Sym/Arith:MonadVar",
+        "//src/Lean/Meta/Sym/Arith:Norm",
+        "//src/Lean/Meta/Sym/Arith:Poly",
+        "//src/Lean/Meta/Sym/Arith:Reify",
+        "//src/Lean/Meta/Sym/Arith:SafePoly",
+        "//src/Lean/Meta/Sym/Arith:ToExpr",
+        "//src/Lean/Meta/Sym/Arith:Types",
+        "//src/Lean/Meta/Sym/Arith:VarRename",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Canon",
+    src = "Canon.lean",
+    module = "Lean.Meta.Sym.Canon",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Eta",
+        ":ExprPtr",
+        ":SynthInstance",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:IntInstTesters",
+        "//src/Lean/Meta:LitValues",
+        "//src/Lean/Meta:NatInstTesters",
+        "//src/Lean/Meta:SynthInstance",
+        "//src/Lean/Meta:WHNF",
+        "//src/Lean/Meta/Sym/Arith:EvalNum",
+    ],
+)
+
+lean_core_module(
+    name = "DSimp",
+    src = "DSimp.lean",
+    module = "Lean.Meta.Sym.DSimp",
+    public_deps = [
+        "//src/Lean/Meta/Sym/DSimp:App",
+        "//src/Lean/Meta/Sym/DSimp:DSimpM",
+        "//src/Lean/Meta/Sym/DSimp:DSimproc",
+        "//src/Lean/Meta/Sym/DSimp:EvalGround",
+        "//src/Lean/Meta/Sym/DSimp:Forall",
+        "//src/Lean/Meta/Sym/DSimp:Lambda",
+        "//src/Lean/Meta/Sym/DSimp:Let",
+        "//src/Lean/Meta/Sym/DSimp:Main",
+        "//src/Lean/Meta/Sym/DSimp:Reduce",
+        "//src/Lean/Meta/Sym/DSimp:Result",
+        "//src/Lean/Meta/Sym/DSimp:Rewrite",
+        "//src/Lean/Meta/Sym/DSimp:Variant",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Eta",
+    src = "Eta.lean",
+    module = "Lean.Meta.Sym.Eta",
+    public_deps = [
+        ":ExprPtr",
+        "//src/Lean/Meta:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta:Transform"],
+)
+
+lean_core_module(
+    name = "ExprPtr",
+    src = "ExprPtr.lean",
+    module = "Lean.Meta.Sym.ExprPtr",
+    public_deps = ["//src/Lean:Expr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Grind",
+    src = "Grind.lean",
+    module = "Lean.Meta.Sym.Grind",
+    public_deps = [
+        ":Apply",
+        "//src/Lean/Meta/Sym/Simp:Discharger",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Tactic/Grind:Types",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":InstantiateMVarsS",
+        ":Intro",
+        ":Util",
+        "//src/Lean/Meta/Sym/Simp:Goal",
+        "//src/Lean/Meta/Tactic:Assumption",
+        "//src/Lean/Meta/Tactic/Grind:Main",
+        "//src/Lean/Meta/Tactic/Grind:Solve",
+    ],
+)
+
+lean_core_module(
+    name = "InferType",
+    src = "InferType.lean",
+    module = "Lean.Meta.Sym.InferType",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InstantiateMVarsS",
+    src = "InstantiateMVarsS.lean",
+    module = "Lean.Meta.Sym.InstantiateMVarsS",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [":InstantiateS"],
+)
+
+lean_core_module(
+    name = "InstantiateS",
+    src = "InstantiateS.lean",
+    module = "Lean.Meta.Sym.InstantiateS",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":LooseBVarsS",
+        "//src/Init:Grind",
+    ],
+)
+
+lean_core_module(
+    name = "Intro",
+    src = "Intro.lean",
+    module = "Lean.Meta.Sym.Intro",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":AlphaShareBuilder",
+        ":InstantiateMVarsS",
+        ":InstantiateS",
+        ":IsClass",
+        "//src/Lean/Meta/Tactic:Intro",
+    ],
+)
+
+lean_core_module(
+    name = "IsClass",
+    src = "IsClass.lean",
+    module = "Lean.Meta.Sym.IsClass",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "LetToHave",
+    src = "LetToHave.lean",
+    module = "Lean.Meta.Sym.LetToHave",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":AlphaShareBuilder",
+        ":InferType",
+        ":ReplaceS",
+    ],
+)
+
+lean_core_module(
+    name = "LiftLet",
+    src = "LiftLet.lean",
+    module = "Lean.Meta.Sym.LiftLet",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":AlphaShareBuilder",
+        ":ReplaceS",
+    ],
+)
+
+lean_core_module(
+    name = "LitValues",
+    src = "LitValues.lean",
+    module = "Lean.Meta.Sym.LitValues",
+    public_deps = [
+        "//src/Init/Data:Rat",
+        "//src/Lean:Expr",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Util:SafeExponentiation"],
+)
+
+lean_core_module(
+    name = "LooseBVarsS",
+    src = "LooseBVarsS.lean",
+    module = "Lean.Meta.Sym.LooseBVarsS",
+    public_deps = [":ReplaceS"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MaxFVar",
+    src = "MaxFVar.lean",
+    module = "Lean.Meta.Sym.MaxFVar",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ObjectPtr",
+    src = "ObjectPtr.lean",
+    module = "Lean.Meta.Sym.ObjectPtr",
+    public_deps = ["//src/Init/Data:Hashable"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "OccursCheck",
+    src = "OccursCheck.lean",
+    module = "Lean.Meta.Sym.OccursCheck",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Offset",
+    src = "Offset.lean",
+    module = "Lean.Meta.Sym.Offset",
+    public_deps = [":LitValues"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Pattern",
+    src = "Pattern.lean",
+    module = "Lean.Meta.Sym.Pattern",
+    public_deps = [
+        ":SymM",
+        "//src/Lean/Data:AssocList",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":AbstractS",
+        ":AlphaShareBuilder",
+        ":Eta",
+        ":InstantiateMVarsS",
+        ":InstantiateS",
+        ":IsClass",
+        ":MaxFVar",
+        ":OccursCheck",
+        ":Offset",
+        ":ProofInstInfo",
+        ":Util",
+        "//src/Init/Data/List:MapIdx",
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Lean/Meta:HasAssignableMVar",
+        "//src/Lean/Meta:SynthInstance",
+        "//src/Std/Do/Triple:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "ProofInstInfo",
+    src = "ProofInstInfo.lean",
+    module = "Lean.Meta.Sym.ProofInstInfo",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Eta",
+        ":IsClass",
+        ":Util",
+        "//src/Lean/Meta:LetToHave",
+    ],
+)
+
+lean_core_module(
+    name = "Reduce",
+    src = "Reduce.lean",
+    module = "Lean.Meta.Sym.Reduce",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":AlphaShareBuilder",
+        ":InstantiateS",
+        "//src/Lean:ProjFns",
+        "//src/Lean/Meta:WHNF",
+    ],
+)
+
+lean_core_module(
+    name = "ReplaceS",
+    src = "ReplaceS.lean",
+    module = "Lean.Meta.Sym.ReplaceS",
+    public_deps = [":AlphaShareBuilder"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Simp",
+    src = "Simp.lean",
+    module = "Lean.Meta.Sym.Simp",
+    public_deps = [
+        "//src/Lean/Meta/Sym/Simp:App",
+        "//src/Lean/Meta/Sym/Simp:Arith",
+        "//src/Lean/Meta/Sym/Simp:Attr",
+        "//src/Lean/Meta/Sym/Simp:CongrInfo",
+        "//src/Lean/Meta/Sym/Simp:ControlFlow",
+        "//src/Lean/Meta/Sym/Simp:Debug",
+        "//src/Lean/Meta/Sym/Simp:Discharger",
+        "//src/Lean/Meta/Sym/Simp:DiscrTree",
+        "//src/Lean/Meta/Sym/Simp:EvalGround",
+        "//src/Lean/Meta/Sym/Simp:Forall",
+        "//src/Lean/Meta/Sym/Simp:Goal",
+        "//src/Lean/Meta/Sym/Simp:Have",
+        "//src/Lean/Meta/Sym/Simp:Lambda",
+        "//src/Lean/Meta/Sym/Simp:Main",
+        "//src/Lean/Meta/Sym/Simp:NNF",
+        "//src/Lean/Meta/Sym/Simp:Prenex",
+        "//src/Lean/Meta/Sym/Simp:Reduce",
+        "//src/Lean/Meta/Sym/Simp:RegisterCommand",
+        "//src/Lean/Meta/Sym/Simp:Result",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Sym/Simp:Simproc",
+        "//src/Lean/Meta/Sym/Simp:Telescope",
+        "//src/Lean/Meta/Sym/Simp:Theorems",
+        "//src/Lean/Meta/Sym/Simp:Variant",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SymM",
+    src = "SymM.lean",
+    module = "Lean.Meta.Sym.SymM",
+    public_deps = [
+        ":AlphaShareCommon",
+        "//src/Lean/Meta:CongrTheorems",
+        "//src/Lean/Meta:Transform",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:WHNF",
+    ],
+)
+
+lean_core_module(
+    name = "SynthInstance",
+    src = "SynthInstance.lean",
+    module = "Lean.Meta.Sym.SynthInstance",
+    public_deps = [":SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:GrindInstances",
+        "//src/Init/Data/Int:Package",
+        "//src/Init/Grind:Ring",
+        "//src/Init/Grind/Ordered:Int",
+        "//src/Init/Grind/Ordered:Ring",
+        "//src/Lean/Meta:SynthInstance",
+    ],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Meta.Sym.Util",
+    public_deps = [
+        ":AlphaShareBuilder",
+        ":SymM",
+        "//src/Lean/Meta:Transform",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Util:ForEachExpr"],
+)

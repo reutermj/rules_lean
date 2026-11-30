@@ -1,0 +1,15 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Order",
+    src = "Order.lean",
+    module = "Init.Internal.Order",
+    public_deps = [
+        "//src/Init/Internal/Order:Basic",
+        "//src/Init/Internal/Order:Lemmas",
+        "//src/Init/Internal/Order:MonadTail",
+        "//src/Init/Internal/Order:Tactic",
+        "//src/Init/Internal/Order:While",
+    ],
+    visibility = ["//visibility:public"],
+)

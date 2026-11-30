@@ -1,0 +1,20 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "DHashMap",
+    src = "DHashMap.lean",
+    module = "Lean.Fmt.Formatters.Std.Data.DHashMap",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Std/Data/DHashMap:Internal",
+        "//src/Lean/Fmt/Formatters/Std/Data/DHashMap:RawLemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DTreeMap",
+    src = "DTreeMap.lean",
+    module = "Lean.Fmt.Formatters.Std.Data.DTreeMap",
+    public_deps = ["//src/Lean/Fmt/Formatters/Std/Data/DTreeMap:Internal"],
+    visibility = ["//visibility:public"],
+)

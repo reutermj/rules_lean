@@ -1,0 +1,6 @@
+# Building Lean itself: the standard library resolves to its own modules, which get core-only
+# options through a mapped kind.
+# gazelle:lean_module_root src
+# gazelle:lean_stdlib off
+# gazelle:lean_visibility //visibility:public
+# gazelle:map_kind lean_module lean_core_module @rules_lean//lean/private/bootstrap:core_module.bzl

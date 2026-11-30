@@ -1,5 +1,4 @@
 exports_files([
-    "lean4.BUILD.bazel",
-    "lean4_stdlib.BUILD.bazel",
+    "lean4/BUILD.lean4",
     "mimalloc_bcr.cpp",
 ])

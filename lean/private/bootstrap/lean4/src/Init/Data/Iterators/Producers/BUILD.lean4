@@ -1,0 +1,17 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "List",
+    src = "List.lean",
+    module = "Init.Data.Iterators.Producers.List",
+    public_deps = ["//src/Init/Data/Iterators/Producers/Monadic:List"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Monadic",
+    src = "Monadic.lean",
+    module = "Init.Data.Iterators.Producers.Monadic",
+    public_deps = ["//src/Init/Data/Iterators/Producers/Monadic:List"],
+    visibility = ["//visibility:public"],
+)

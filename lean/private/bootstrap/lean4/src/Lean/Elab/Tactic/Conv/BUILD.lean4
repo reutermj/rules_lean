@@ -1,0 +1,113 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Elab.Tactic.Conv.Basic",
+    public_deps = [
+        "//src/Lean/Elab/Tactic:BuiltinTactic",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Cbv",
+    src = "Cbv.lean",
+    module = "Lean.Elab.Tactic.Conv.Cbv",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic:Cbv",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Change",
+    src = "Change.lean",
+    module = "Lean.Elab.Tactic.Conv.Change",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/Tactic:Change",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Congr",
+    src = "Congr.lean",
+    module = "Lean.Elab.Tactic.Conv.Congr",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic/Simp:Main",
+        "//src/Lean/Meta/Tactic:Congr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Delta",
+    src = "Delta.lean",
+    module = "Lean.Elab.Tactic.Conv.Delta",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/Tactic:Delta",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lets",
+    src = "Lets.lean",
+    module = "Lean.Elab.Tactic.Conv.Lets",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/Tactic:Lets",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Pattern",
+    src = "Pattern.lean",
+    module = "Lean.Elab.Tactic.Conv.Pattern",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/Tactic:Simp",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Rewrite",
+    src = "Rewrite.lean",
+    module = "Lean.Elab.Tactic.Conv.Rewrite",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/Tactic:Rewrite",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simp",
+    src = "Simp.lean",
+    module = "Lean.Elab.Tactic.Conv.Simp",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/Tactic:SimpTrace",
+        "//src/Lean/Elab/Tactic:Split",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Unfold",
+    src = "Unfold.lean",
+    module = "Lean.Elab.Tactic.Conv.Unfold",
+    public_deps = [
+        ":Simp",
+        "//src/Lean/Elab/Tactic:Unfold",
+    ],
+    visibility = ["//visibility:public"],
+)

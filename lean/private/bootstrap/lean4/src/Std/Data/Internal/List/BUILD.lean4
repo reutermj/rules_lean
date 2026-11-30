@@ -1,0 +1,38 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Associative",
+    src = "Associative.lean",
+    all_deps = [":Defs"],
+    module = "Std.Data.Internal.List.Associative",
+    public_deps = [
+        ":Defs",
+        "//src/Init/Data/List:Perm",
+        "//src/Init/Data/Option:Attach",
+        "//src/Init/Data/Order:LemmasExtra",
+        "//src/Init/Data:Bool",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init/Data:Prod",
+        "//src/Init/Data/List:Count",
+        "//src/Init/Data/List:Erase",
+        "//src/Init/Data/List:Find",
+        "//src/Init/Data/List:MinMax",
+        "//src/Init/Data/List:Pairwise",
+        "//src/Init/Data/List:Sublist",
+    ],
+)
+
+lean_core_module(
+    name = "Defs",
+    src = "Defs.lean",
+    module = "Std.Data.Internal.List.Defs",
+    public_deps = [
+        "//src/Init:BinderPredicates",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+)

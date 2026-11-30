@@ -1,0 +1,1028 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AC",
+    src = "AC.lean",
+    module = "Lean.Meta.Tactic.Grind.AC",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Grind/AC:Action",
+        "//src/Lean/Meta/Tactic/Grind/AC:DenoteExpr",
+        "//src/Lean/Meta/Tactic/Grind/AC:Eq",
+        "//src/Lean/Meta/Tactic/Grind/AC:Internalize",
+        "//src/Lean/Meta/Tactic/Grind/AC:Inv",
+        "//src/Lean/Meta/Tactic/Grind/AC:PP",
+        "//src/Lean/Meta/Tactic/Grind/AC:Proof",
+        "//src/Lean/Meta/Tactic/Grind/AC:Seq",
+        "//src/Lean/Meta/Tactic/Grind/AC:ToExpr",
+        "//src/Lean/Meta/Tactic/Grind/AC:Types",
+        "//src/Lean/Meta/Tactic/Grind/AC:Util",
+        "//src/Lean/Meta/Tactic/Grind/AC:Var",
+        "//src/Lean/Meta/Tactic/Grind/AC:VarRename",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Action",
+    src = "Action.lean",
+    module = "Lean.Meta.Tactic.Grind.Action",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Anchor",
+    src = "Anchor.lean",
+    module = "Lean.Meta.Tactic.Grind.Anchor",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":MarkNestedSubsingletons",
+        "//src/Init:Omega",
+    ],
+)
+
+lean_core_module(
+    name = "Arith",
+    src = "Arith.lean",
+    module = "Lean.Meta.Tactic.Grind.Arith",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Grind/Arith:CommRing",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Cutsat",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Linear",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Main",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Model",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Propagate",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Simproc",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Types",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Util",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Attr",
+    src = "Attr.lean",
+    module = "Lean.Meta.Tactic.Grind.Attr",
+    public_deps = [
+        ":Cases",
+        ":ExtAttr",
+        ":Homo",
+        ":Injective",
+        "//src/Lean/Meta/Sym/DSimp:Rewrite",
+        "//src/Lean/Meta/Tactic/Simp:Attr",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean:ExtraModUses",
+        "//src/Lean/Meta/Sym/Simp:Attr",
+    ],
+)
+
+lean_core_module(
+    name = "BVDecide",
+    src = "BVDecide.lean",
+    module = "Lean.Meta.Tactic.Grind.BVDecide",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind/BVDecide:Types"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Beta",
+    src = "Beta.lean",
+    module = "Lean.Meta.Tactic.Grind.Beta",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BitVec",
+    src = "BitVec.lean",
+    module = "Lean.Meta.Tactic.Grind.BitVec",
+    public_deps = [":PropagatorAttr"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Simp",
+        "//src/Init:Grind",
+        "//src/Init/Data/BitVec:Basic",
+        "//src/Lean:ToExpr",
+        "//src/Lean/Meta:LitValues",
+        "//src/Lean/Util:SafeExponentiation",
+    ],
+)
+
+lean_core_module(
+    name = "Cases",
+    src = "Cases.lean",
+    module = "Lean.Meta.Tactic.Grind.Cases",
+    public_deps = [
+        ":Extension",
+        "//src/Lean/Meta/Tactic:Cases",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CasesMatch",
+    src = "CasesMatch.lean",
+    module = "Lean.Meta.Tactic.Grind.CasesMatch",
+    public_deps = ["//src/Lean/Meta/Tactic:Util"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Lean/Meta/Match:MatcherApp",
+        "//src/Lean/Meta/Tactic:Cases",
+    ],
+)
+
+lean_core_module(
+    name = "CastLike",
+    src = "CastLike.lean",
+    module = "Lean.Meta.Tactic.Grind.CastLike",
+    public_deps = ["//src/Lean:Expr"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind/Module:Envelope",
+        "//src/Init/Grind/Ring:Envelope",
+    ],
+)
+
+lean_core_module(
+    name = "CheckResult",
+    src = "CheckResult.lean",
+    meta_deps = ["//src/Init:MetaTypes"],
+    module = "Lean.Meta.Tactic.Grind.CheckResult",
+    public_deps = ["//src/Init/Data:Repr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CollectParams",
+    src = "CollectParams.lean",
+    module = "Lean.Meta.Tactic.Grind.CollectParams",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Syntax"],
+)
+
+lean_core_module(
+    name = "Core",
+    src = "Core.lean",
+    module = "Lean.Meta.Tactic.Grind.Core",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Beta",
+        ":Ctor",
+        ":Internalize",
+        ":Inv",
+        ":PP",
+        ":Simp",
+        ":Util",
+        "//src/Init:Omega",
+    ],
+)
+
+lean_core_module(
+    name = "Ctor",
+    src = "Ctor.lean",
+    module = "Lean.Meta.Tactic.Grind.Ctor",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Simp",
+        "//src/Lean/Meta:Injective",
+    ],
+)
+
+lean_core_module(
+    name = "CtorIdx",
+    src = "CtorIdx.lean",
+    module = "Lean.Meta.Tactic.Grind.CtorIdx",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:CtorIdxHInj",
+        "//src/Lean/Meta/Constructions:CtorIdx",
+    ],
+)
+
+lean_core_module(
+    name = "Diseq",
+    src = "Diseq.lean",
+    module = "Lean.Meta.Tactic.Grind.Diseq",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Grind:Lemmas"],
+)
+
+lean_core_module(
+    name = "EMatch",
+    src = "EMatch.lean",
+    module = "Lean.Meta.Tactic.Grind.EMatch",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Meta:HasAssignableMVar",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":CasesMatch",
+        ":MatchDiscrOnly",
+        ":ProveEq",
+        ":Simp",
+        ":SynthInstance",
+        ":Util",
+        "//src/Init:Omega",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta/Sym/Arith:EvalNum",
+        "//src/Lean/Util:CollectLevelMVars",
+    ],
+)
+
+lean_core_module(
+    name = "EMatchAction",
+    src = "EMatchAction.lean",
+    module = "Lean.Meta.Tactic.Grind.EMatchAction",
+    public_deps = [":Intro"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":EMatch",
+        ":EMatchTheoremParam",
+        ":EMatchTheoremPtr",
+        ":MarkNestedSubsingletons",
+        "//src/Lean/Util:ParamMinimizer",
+    ],
+)
+
+lean_core_module(
+    name = "EMatchDiagnostics",
+    src = "EMatchDiagnostics.lean",
+    module = "Lean.Meta.Tactic.Grind.EMatchDiagnostics",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/List:Sort"],
+)
+
+lean_core_module(
+    name = "EMatchTheorem",
+    src = "EMatchTheorem.lean",
+    module = "Lean.Meta.Tactic.Grind.EMatchTheorem",
+    public_deps = [":Extension"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Lean/Meta/Sym:Eta",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+)
+
+lean_core_module(
+    name = "EMatchTheoremParam",
+    src = "EMatchTheoremParam.lean",
+    module = "Lean.Meta.Tactic.Grind.EMatchTheoremParam",
+    public_deps = [":Anchor"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "EMatchTheoremPtr",
+    src = "EMatchTheoremPtr.lean",
+    module = "Lean.Meta.Tactic.Grind.EMatchTheoremPtr",
+    public_deps = [":EMatchTheorem"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "EqResolution",
+    src = "EqResolution.lean",
+    module = "Lean.Meta.Tactic.Grind.EqResolution",
+    public_deps = ["//src/Lean/Meta:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:MatchUtil",
+        "//src/Lean/Util:ForEachExpr",
+    ],
+)
+
+lean_core_module(
+    name = "Ext",
+    src = "Ext.lean",
+    module = "Lean.Meta.Tactic.Grind.Ext",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [":SynthInstance"],
+)
+
+lean_core_module(
+    name = "ExtAttr",
+    src = "ExtAttr.lean",
+    module = "Lean.Meta.Tactic.Grind.ExtAttr",
+    public_deps = [
+        ":Extension",
+        "//src/Lean/Meta/Tactic:Ext",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Extension",
+    src = "Extension.lean",
+    module = "Lean.Meta.Tactic.Grind.Extension",
+    public_deps = [":Theorems"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Filter",
+    src = "Filter.lean",
+    module = "Lean.Meta.Tactic.Grind.Filter",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Finish",
+    src = "Finish.lean",
+    module = "Lean.Meta.Tactic.Grind.Finish",
+    public_deps = [":Action"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":EMatchAction",
+        ":Split",
+    ],
+)
+
+lean_core_module(
+    name = "ForallAnd",
+    src = "ForallAnd.lean",
+    module = "Lean.Meta.Tactic.Grind.ForallAnd",
+    public_deps = ["//src/Lean/Meta:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:Norm",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:InferType",
+    ],
+)
+
+lean_core_module(
+    name = "ForallProp",
+    src = "ForallProp.lean",
+    module = "Lean.Meta.Tactic.Grind.ForallProp",
+    public_deps = [
+        ":PropagatorAttr",
+        "//src/Init/Grind:Propagator",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Anchor",
+        ":EqResolution",
+        ":ForallAnd",
+        ":Internalize",
+        ":SynthInstance",
+        "//src/Init:Simproc",
+        "//src/Init/Grind:Lemmas",
+        "//src/Init/Grind:Norm",
+    ],
+)
+
+lean_core_module(
+    name = "Formula",
+    src = "Formula.lean",
+    module = "Lean.Meta.Tactic.Grind.Formula",
+    public_deps = [
+        "//src/Lean/Meta:Basic",
+        "//src/Lean/Util:MonadCache",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:Lemmas",
+        "//src/Lean/Data:LBool",
+    ],
+)
+
+lean_core_module(
+    name = "Homo",
+    src = "Homo.lean",
+    module = "Lean.Meta.Tactic.Grind.Homo",
+    public_deps = ["//src/Lean/Meta/Sym/Simp:Theorems"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta/Sym/Simp:Attr",
+    ],
+)
+
+lean_core_module(
+    name = "Homomorphism",
+    src = "Homomorphism.lean",
+    module = "Lean.Meta.Tactic.Grind.Homomorphism",
+    public_deps = [
+        ":Homo",
+        ":Types",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Diseq",
+        ":Relevance",
+        "//src/Init/Grind/Homo:Extra",
+        "//src/Lean/Meta:NatInstTesters",
+        "//src/Lean/Meta/Sym:LitValues",
+        "//src/Lean/Meta/Sym/Simp:EvalGround",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+    ],
+)
+
+lean_core_module(
+    name = "Injection",
+    src = "Injection.lean",
+    module = "Lean.Meta.Tactic.Grind.Injection",
+    public_deps = ["//src/Lean/Meta:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:CtorRecognizer",
+        "//src/Lean/Meta/Tactic:Clear",
+    ],
+)
+
+lean_core_module(
+    name = "Injective",
+    src = "Injective.lean",
+    module = "Lean.Meta.Tactic.Grind.Injective",
+    public_deps = [":EMatchTheorem"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Function",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+    ],
+)
+
+lean_core_module(
+    name = "Internalize",
+    src = "Internalize.lean",
+    module = "Lean.Meta.Tactic.Grind.Internalize",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Beta",
+        ":EMatchTheorem",
+        ":MarkNestedSubsingletons",
+        ":MatchCond",
+        ":PropagateInj",
+        ":Simp",
+        ":Util",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta/Tactic/Grind/Arith:IsRelevant",
+        "//src/Lean/Util:CollectLevelParams",
+        "//src/Lean/Util:ForEachExpr",
+    ],
+)
+
+lean_core_module(
+    name = "Intro",
+    src = "Intro.lean",
+    module = "Lean.Meta.Tactic.Grind.Intro",
+    public_deps = [
+        ":Action",
+        "//src/Init/Grind:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Anchor",
+        ":CasesMatch",
+        ":Core",
+        ":Injection",
+        ":MarkAccessible",
+        ":Relevance",
+        ":Simp",
+        ":Util",
+        "//src/Init/Data/List:MapIdx",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta/Tactic:Apply",
+    ],
+)
+
+lean_core_module(
+    name = "Inv",
+    src = "Inv.lean",
+    module = "Lean.Meta.Tactic.Grind.Inv",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta/Sym:Canon",
+    ],
+)
+
+lean_core_module(
+    name = "LawfulEqCmp",
+    src = "LawfulEqCmp.lean",
+    module = "Lean.Meta.Tactic.Grind.LawfulEqCmp",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":SynthInstance",
+        ":Util",
+    ],
+)
+
+lean_core_module(
+    name = "Lookahead",
+    src = "Lookahead.lean",
+    module = "Lean.Meta.Tactic.Grind.Lookahead",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":EMatchAction",
+        ":Split",
+    ],
+)
+
+lean_core_module(
+    name = "MBTC",
+    src = "MBTC.lean",
+    module = "Lean.Meta.Tactic.Grind.MBTC",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [":CastLike"],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Meta.Tactic.Grind.Main",
+    public_deps = [
+        ":Types",
+        ":Util",
+        "//src/Lean/Meta/Sym/Arith:Types",
+        "//src/Lean/Meta:Closure",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Core",
+        ":CtorIdx",
+        ":EMatch",
+        ":EMatchDiagnostics",
+        ":ForallProp",
+        ":Internalize",
+        ":Intro",
+        ":LawfulEqCmp",
+        ":MarkAccessible",
+        ":MarkNestedSubsingletons",
+        ":Normalizer",
+        ":PP",
+        ":Proj",
+        ":ReflCmp",
+        ":Relevance",
+        ":SimpUtil",
+        ":Solve",
+        "//src/Lean:PrettyPrinter",
+        "//src/Lean/Meta/Tactic:ExposeNames",
+        "//src/Lean/Meta/Tactic/Simp:Diagnostics",
+        "//src/Lean/Meta/Tactic/Simp:Rewrite",
+    ],
+)
+
+lean_core_module(
+    name = "MarkAccessible",
+    src = "MarkAccessible.lean",
+    module = "Lean.Meta.Tactic.Grind.MarkAccessible",
+    public_deps = ["//src/Lean/Meta/Tactic:Revert"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Range/Polymorphic:Iterators"],
+)
+
+lean_core_module(
+    name = "MarkNestedSubsingletons",
+    src = "MarkNestedSubsingletons.lean",
+    module = "Lean.Meta.Tactic.Grind.MarkNestedSubsingletons",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta/Sym:Util",
+    ],
+)
+
+lean_core_module(
+    name = "MatchCond",
+    src = "MatchCond.lean",
+    module = "Lean.Meta.Tactic.Grind.MatchCond",
+    public_deps = [":PropagatorAttr"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ProveEq",
+        "//src/Init:Grind",
+        "//src/Lean/Meta/Tactic:Contradiction",
+    ],
+)
+
+lean_core_module(
+    name = "MatchDiscrOnly",
+    src = "MatchDiscrOnly.lean",
+    module = "Lean.Meta.Tactic.Grind.MatchDiscrOnly",
+    public_deps = ["//src/Lean/Meta/Tactic/Simp:Simproc"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Simproc",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta/Tactic/Simp:Rewrite",
+    ],
+)
+
+lean_core_module(
+    name = "NormSym",
+    src = "NormSym.lean",
+    module = "Lean.Meta.Tactic.Grind.NormSym",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Sym/Simp:Theorems",
+        "//src/Lean/Meta/Sym:DSimp",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":NormSymProcs",
+        ":Simp",
+        ":SimpUtil",
+        ":Util",
+        "//src/Lean/Meta:DiscrTree",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Sym/Simp:Arith",
+        "//src/Lean/Meta/Sym/Simp:ControlFlow",
+        "//src/Lean/Meta/Sym/Simp:Discharger",
+        "//src/Lean/Meta/Sym/Simp:EvalGround",
+        "//src/Lean/Meta/Sym/Simp:Forall",
+        "//src/Lean/Meta/Sym/Simp:Main",
+        "//src/Lean/Meta/Sym/Simp:Reduce",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Lean/Meta/Sym/Simp:Simproc",
+    ],
+)
+
+lean_core_module(
+    name = "NormSymProcs",
+    src = "NormSymProcs.lean",
+    module = "Lean.Meta.Tactic.Grind.NormSymProcs",
+    public_deps = ["//src/Lean/Meta/Sym/Simp:SimpM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ForallAnd",
+        "//src/Init:ByCases",
+        "//src/Init/Grind:Lemmas",
+        "//src/Init/Grind:Norm",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta:CtorRecognizer",
+        "//src/Lean/Meta/Match:MatcherInfo",
+        "//src/Lean/Meta/Sym:AbstractS",
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:Eta",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateS",
+        "//src/Lean/Meta/Sym:SynthInstance",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Sym/Simp:App",
+        "//src/Lean/Meta/Sym/Simp:Forall",
+        "//src/Lean/Meta/Sym/Simp:Result",
+    ],
+)
+
+lean_core_module(
+    name = "Normalizer",
+    src = "Normalizer.lean",
+    module = "Lean.Meta.Tactic.Grind.Normalizer",
+    public_deps = [
+        ":NormSym",
+        ":SimpUtil",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Sym/Simp:Main",
+        "//src/Lean/Meta/Tactic/Simp:Main",
+    ],
+)
+
+lean_core_module(
+    name = "Order",
+    src = "Order.lean",
+    module = "Lean.Meta.Tactic.Grind.Order",
+    public_deps = [
+        "//src/Lean/Meta/Tactic/Grind/Order:Assert",
+        "//src/Lean/Meta/Tactic/Grind/Order:Internalize",
+        "//src/Lean/Meta/Tactic/Grind/Order:OrderM",
+        "//src/Lean/Meta/Tactic/Grind/Order:StructId",
+        "//src/Lean/Meta/Tactic/Grind/Order:Types",
+        "//src/Lean/Meta/Tactic/Grind/Order:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Relevance"],
+)
+
+lean_core_module(
+    name = "PP",
+    src = "PP.lean",
+    module = "Lean.Meta.Tactic.Grind.PP",
+    public_deps = [
+        ":Types",
+        "//src/Lean/Meta/Sym/Arith:Types",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":CastLike",
+        "//src/Init/Grind:Injective",
+        "//src/Init/Grind:PP",
+        "//src/Init/Grind:Util",
+        "//src/Lean/Meta/Tactic/Grind/AC:PP",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:PP",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Model",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:PP",
+    ],
+)
+
+lean_core_module(
+    name = "Parser",
+    src = "Parser.lean",
+    module = "Lean.Meta.Tactic.Grind.Parser",
+    public_deps = ["//src/Lean/Parser:Command"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Proj",
+    src = "Proj.lean",
+    module = "Lean.Meta.Tactic.Grind.Proj",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Proof",
+    src = "Proof.lean",
+    module = "Lean.Meta.Tactic.Grind.Proof",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:Lemmas",
+        "//src/Init/Grind:Util",
+    ],
+)
+
+lean_core_module(
+    name = "ProofUtil",
+    src = "ProofUtil.lean",
+    module = "Lean.Meta.Tactic.Grind.ProofUtil",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Propagate",
+    src = "Propagate.lean",
+    module = "Lean.Meta.Tactic.Grind.Propagate",
+    public_deps = [":PropagatorAttr"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Diseq",
+        ":Ext",
+        ":Simp",
+        "//src/Init:Grind",
+    ],
+)
+
+lean_core_module(
+    name = "PropagateChar",
+    src = "PropagateChar.lean",
+    module = "Lean.Meta.Tactic.Grind.PropagateChar",
+    public_deps = [":PropagatorAttr"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:Propagator",
+        "//src/Lean/Meta:LitValues",
+    ],
+)
+
+lean_core_module(
+    name = "PropagateInj",
+    src = "PropagateInj.lean",
+    module = "Lean.Meta.Tactic.Grind.PropagateInj",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":PropagatorAttr",
+        ":Simp",
+        "//src/Init/Grind:Injective",
+        "//src/Init/Grind:Propagator",
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+    ],
+)
+
+lean_core_module(
+    name = "PropagatorAttr",
+    src = "PropagatorAttr.lean",
+    module = "Lean.Meta.Tactic.Grind.PropagatorAttr",
+    public_deps = [":Proof"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Grind"],
+)
+
+lean_core_module(
+    name = "ProveEq",
+    src = "ProveEq.lean",
+    module = "Lean.Meta.Tactic.Grind.ProveEq",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Simp",
+        "//src/Init/Grind:Util",
+    ],
+)
+
+lean_core_module(
+    name = "ReflCmp",
+    src = "ReflCmp.lean",
+    module = "Lean.Meta.Tactic.Grind.ReflCmp",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":SynthInstance",
+        ":Util",
+    ],
+)
+
+lean_core_module(
+    name = "RegisterCommand",
+    src = "RegisterCommand.lean",
+    meta_deps = [":Attr"],
+    module = "Lean.Meta.Tactic.Grind.RegisterCommand",
+    public_deps = [":Attr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Relevance",
+    src = "Relevance.lean",
+    module = "Lean.Meta.Tactic.Grind.Relevance",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Grind:Util"],
+)
+
+lean_core_module(
+    name = "Simp",
+    src = "Simp.lean",
+    module = "Lean.Meta.Tactic.Grind.Simp",
+    public_deps = [
+        ":Types",
+        "//src/Init/Grind:Lemmas",
+        "//src/Lean/Meta/Tactic/Simp:Main",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":MarkNestedSubsingletons",
+        ":MatchDiscrOnly",
+        ":Util",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Sym/DSimp:Main",
+        "//src/Lean/Meta/Sym/Simp:Main",
+    ],
+)
+
+lean_core_module(
+    name = "SimpUtil",
+    src = "SimpUtil.lean",
+    module = "Lean.Meta.Tactic.Grind.SimpUtil",
+    public_deps = [
+        "//src/Init/Grind:Config",
+        "//src/Lean/Meta/Tactic/Simp:Simproc",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ForallProp",
+        ":MatchDiscrOnly",
+        ":Util",
+        "//src/Init:ByCases",
+        "//src/Init/Grind:Norm",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Tactic/Grind/Arith:Simproc",
+        "//src/Lean/Meta/Tactic/Simp:Main",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:Core",
+        "//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:List",
+    ],
+)
+
+lean_core_module(
+    name = "Solve",
+    src = "Solve.lean",
+    module = "Lean.Meta.Tactic.Grind.Solve",
+    public_deps = [":Types"],
+    visibility = ["//visibility:public"],
+    deps = [":Finish"],
+)
+
+lean_core_module(
+    name = "Split",
+    src = "Split.lean",
+    module = "Lean.Meta.Tactic.Grind.Split",
+    public_deps = [
+        ":Action",
+        ":Anchor",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":CasesMatch",
+        ":Internalize",
+        ":Intro",
+        ":Util",
+        "//src/Init:Omega",
+        "//src/Init/Data/List:MapIdx",
+        "//src/Init/Grind:Util",
+    ],
+)
+
+lean_core_module(
+    name = "SynthInstance",
+    src = "SynthInstance.lean",
+    module = "Lean.Meta.Tactic.Grind.SynthInstance",
+    public_deps = ["//src/Lean/Meta/Sym:SynthInstance"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Theorems",
+    src = "Theorems.lean",
+    module = "Lean.Meta.Tactic.Grind.Theorems",
+    public_deps = [
+        "//src/Init/Data/Range/Polymorphic:RangeIterator",
+        "//src/Lean/Meta:Basic",
+        "//src/Lean:HeadIndex",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Lean/Meta:Eqns",
+    ],
+)
+
+lean_core_module(
+    name = "Types",
+    src = "Types.lean",
+    meta_deps = ["//src/Init/Data/String:Basic"],
+    module = "Lean.Meta.Tactic.Grind.Types",
+    public_deps = [
+        ":Attr",
+        ":CheckResult",
+        "//src/Init/Data:Queue",
+        "//src/Init/Grind:Config",
+        "//src/Lean/Meta/Sym/DSimp:DSimpM",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Sym:Canon",
+        "//src/Lean/Meta/Sym:ObjectPtr",
+        "//src/Lean/Meta/Sym:SymM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Lean/Meta:AbstractNestedProofs",
+        "//src/Lean/Meta/Match:MatchEqsExt",
+        "//src/Lean/Util:ShareCommon",
+    ],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Meta.Tactic.Grind.Util",
+    public_deps = [
+        "//src/Init/Grind:Config",
+        "//src/Lean/Meta/Tactic/Simp:Simproc",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Simproc",
+        "//src/Init/Grind:Util",
+        "//src/Lean:Structure",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Tactic:Clear",
+    ],
+)
+
+lean_core_module(
+    name = "VarRename",
+    src = "VarRename.lean",
+    module = "Lean.Meta.Tactic.Grind.VarRename",
+    public_deps = [
+        "//src/Init/Data/Array:QSort",
+        "//src/Init/Data:Hashable",
+        "//src/Std/Data:HashSet",
+    ],
+    visibility = ["//visibility:public"],
+)

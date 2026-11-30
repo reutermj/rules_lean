@@ -1,0 +1,114 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "ExampleHover",
+    src = "ExampleHover.lean",
+    module = "Lean.Server.FileWorker.ExampleHover",
+    public_deps = ["//src/Lean/Elab:Do"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InlayHints",
+    src = "InlayHints.lean",
+    module = "Lean.Server.FileWorker.InlayHints",
+    public_deps = [
+        "//src/Lean/Server:GoTo",
+        "//src/Lean/Server:Requests",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RequestHandling",
+    src = "RequestHandling.lean",
+    module = "Lean.Server.FileWorker.RequestHandling",
+    public_deps = [
+        ":ExampleHover",
+        ":InlayHints",
+        ":SemanticHighlighting",
+        ":SignatureHelp",
+        "//src/Lean/Server/Completion:CompletionItemCompression",
+        "//src/Lean/Server:Completion",
+        "//src/Lean/Server:References",
+        "//src/Lean/Widget:Diff",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean:Fmt",
+        "//src/Lean/Language/Lean:Util",
+    ],
+)
+
+lean_core_module(
+    name = "SemanticHighlighting",
+    src = "SemanticHighlighting.lean",
+    module = "Lean.Server.FileWorker.SemanticHighlighting",
+    public_deps = [
+        "//src/Lean/Data:Markdown",
+        "//src/Lean/Server:Requests",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/List/Sort:Impl",
+        "//src/Lean/DocString:Parser",
+        "//src/Lean/DocString:View",
+    ],
+)
+
+lean_core_module(
+    name = "SetupFile",
+    src = "SetupFile.lean",
+    module = "Lean.Server.FileWorker.SetupFile",
+    public_deps = [
+        "//src/Lean/Server:ServerTask",
+        "//src/Lean/Server:Utils",
+        "//src/Lean/Util:LakePath",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SignatureHelp",
+    src = "SignatureHelp.lean",
+    module = "Lean.Server.FileWorker.SignatureHelp",
+    public_deps = [
+        "//src/Init/Data/List/Sort:Basic",
+        "//src/Lean/Data:Lsp",
+        "//src/Lean/Elab/InfoTree:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/List/Sort:Impl",
+        "//src/Lean/PrettyPrinter:Delaborator",
+    ],
+)
+
+lean_core_module(
+    name = "Utils",
+    src = "Utils.lean",
+    module = "Lean.Server.FileWorker.Utils",
+    public_deps = [
+        "//src/Lean/Language/Lean:Types",
+        "//src/Lean/Server:AsyncList",
+        "//src/Lean/Server:Snapshots",
+        "//src/Std/Sync:Mutex",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/ByteArray:Extra"],
+)
+
+lean_core_module(
+    name = "WidgetRequests",
+    src = "WidgetRequests.lean",
+    module = "Lean.Server.FileWorker.WidgetRequests",
+    public_deps = [
+        ":RequestHandling",
+        "//src/Lean/Server/Rpc:RequestHandling",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean/PrettyPrinter/Delaborator:Builtins",
+    ],
+)

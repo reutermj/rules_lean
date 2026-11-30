@@ -1,0 +1,51 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Nat.Power2.Basic",
+    public_deps = ["//src/Init/Grind:Tactics"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:NotationExtra",
+        "//src/Init:WFTactics",
+        "//src/Init/Data/Nat/Internal:Linear",
+    ],
+)
+
+lean_core_module(
+    name = "Bitwise",
+    src = "Bitwise.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.Nat.Power2.Bitwise",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Nat:Log2",
+        "//src/Init:PropLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init/Data/Int:Pow",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Nat/Bitwise:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.Nat.Power2.Lemmas",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)

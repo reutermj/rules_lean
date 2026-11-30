@@ -1,0 +1,195 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "ByteSlice",
+    src = "ByteSlice.lean",
+    module = "Std.Data.ByteSlice",
+    public_deps = [
+        "//src/Init/Data/ByteArray:Basic",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+        "//src/Init/Data/Slice:Basic",
+        "//src/Init/Data/Slice:Notation",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "DHashMap",
+    src = "DHashMap.lean",
+    module = "Std.Data.DHashMap",
+    public_deps = [
+        "//src/Std/Data/DHashMap:AdditionalOperations",
+        "//src/Std/Data/DHashMap:Basic",
+        "//src/Std/Data/DHashMap:DecidableEquiv",
+        "//src/Std/Data/DHashMap:Iterator",
+        "//src/Std/Data/DHashMap:IteratorLemmas",
+        "//src/Std/Data/DHashMap:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DTreeMap",
+    src = "DTreeMap.lean",
+    module = "Std.Data.DTreeMap",
+    public_deps = [
+        "//src/Std/Data/DTreeMap:AdditionalOperations",
+        "//src/Std/Data/DTreeMap:Basic",
+        "//src/Std/Data/DTreeMap:DecidableEquiv",
+        "//src/Std/Data/DTreeMap:Iterator",
+        "//src/Std/Data/DTreeMap:Lemmas",
+        "//src/Std/Data/DTreeMap:Slice",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExtDHashMap",
+    src = "ExtDHashMap.lean",
+    module = "Std.Data.ExtDHashMap",
+    public_deps = [
+        "//src/Std/Data/ExtDHashMap:Basic",
+        "//src/Std/Data/ExtDHashMap:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExtDTreeMap",
+    src = "ExtDTreeMap.lean",
+    module = "Std.Data.ExtDTreeMap",
+    public_deps = [
+        "//src/Std/Data/ExtDTreeMap:Basic",
+        "//src/Std/Data/ExtDTreeMap:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExtHashMap",
+    src = "ExtHashMap.lean",
+    module = "Std.Data.ExtHashMap",
+    public_deps = [
+        "//src/Std/Data/ExtHashMap:Basic",
+        "//src/Std/Data/ExtHashMap:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExtHashSet",
+    src = "ExtHashSet.lean",
+    module = "Std.Data.ExtHashSet",
+    public_deps = [
+        "//src/Std/Data/ExtHashSet:Basic",
+        "//src/Std/Data/ExtHashSet:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExtTreeMap",
+    src = "ExtTreeMap.lean",
+    module = "Std.Data.ExtTreeMap",
+    public_deps = [
+        "//src/Std/Data/ExtTreeMap:Basic",
+        "//src/Std/Data/ExtTreeMap:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ExtTreeSet",
+    src = "ExtTreeSet.lean",
+    module = "Std.Data.ExtTreeSet",
+    public_deps = [
+        "//src/Std/Data/ExtTreeSet:Basic",
+        "//src/Std/Data/ExtTreeSet:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "HashMap",
+    src = "HashMap.lean",
+    module = "Std.Data.HashMap",
+    public_deps = [
+        "//src/Std/Data/HashMap:AdditionalOperations",
+        "//src/Std/Data/HashMap:Basic",
+        "//src/Std/Data/HashMap:DecidableEquiv",
+        "//src/Std/Data/HashMap:Iterator",
+        "//src/Std/Data/HashMap:IteratorLemmas",
+        "//src/Std/Data/HashMap:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "HashSet",
+    src = "HashSet.lean",
+    module = "Std.Data.HashSet",
+    public_deps = [
+        "//src/Std/Data/HashSet:Basic",
+        "//src/Std/Data/HashSet:DecidableEquiv",
+        "//src/Std/Data/HashSet:Iterator",
+        "//src/Std/Data/HashSet:IteratorLemmas",
+        "//src/Std/Data/HashSet:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Iterators",
+    src = "Iterators.lean",
+    module = "Std.Data.Iterators",
+    public_deps = [
+        "//src/Init/Data/Iterators:Internal",
+        "//src/Std/Data/Iterators:Combinators",
+        "//src/Std/Data/Iterators:Consumers",
+        "//src/Std/Data/Iterators:Lemmas",
+        "//src/Std/Data/Iterators:Producers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "String",
+    src = "String.lean",
+    module = "Std.Data.String",
+    public_deps = [
+        "//src/Std/Data/String:ToInt",
+        "//src/Std/Data/String:ToNat",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TreeMap",
+    src = "TreeMap.lean",
+    module = "Std.Data.TreeMap",
+    public_deps = [
+        "//src/Std/Data/TreeMap:AdditionalOperations",
+        "//src/Std/Data/TreeMap:Basic",
+        "//src/Std/Data/TreeMap:DecidableEquiv",
+        "//src/Std/Data/TreeMap:Iterator",
+        "//src/Std/Data/TreeMap:Lemmas",
+        "//src/Std/Data/TreeMap:Slice",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TreeSet",
+    src = "TreeSet.lean",
+    module = "Std.Data.TreeSet",
+    public_deps = [
+        "//src/Std/Data/TreeSet:AdditionalOperations",
+        "//src/Std/Data/TreeSet:Basic",
+        "//src/Std/Data/TreeSet:DecidableEquiv",
+        "//src/Std/Data/TreeSet:Iterator",
+        "//src/Std/Data/TreeSet:Lemmas",
+        "//src/Std/Data/TreeSet:Slice",
+    ],
+    visibility = ["//visibility:public"],
+)

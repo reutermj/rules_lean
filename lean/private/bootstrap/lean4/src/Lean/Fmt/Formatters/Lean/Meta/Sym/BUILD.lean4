@@ -1,0 +1,33 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "DSimp",
+    src = "DSimp.lean",
+    module = "Lean.Fmt.Formatters.Lean.Meta.Sym.DSimp",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Meta/Sym/DSimp:EvalGround"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Simp",
+    src = "Simp.lean",
+    module = "Lean.Fmt.Formatters.Lean.Meta.Sym.Simp",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Sym/Simp:EvalGround",
+        "//src/Lean/Fmt/Formatters/Lean/Meta/Sym/Simp:RegisterCommand",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SymM",
+    src = "SymM.lean",
+    meta_deps = ["//src/Lean/Meta/Sym:SymM"],
+    module = "Lean.Fmt.Formatters.Lean.Meta.Sym.SymM",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Lean/Util:Trace",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

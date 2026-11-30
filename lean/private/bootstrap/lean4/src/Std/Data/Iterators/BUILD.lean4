@@ -1,0 +1,56 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Combinators",
+    src = "Combinators.lean",
+    module = "Std.Data.Iterators.Combinators",
+    public_deps = [
+        "//src/Std/Data/Iterators/Combinators:Drop",
+        "//src/Std/Data/Iterators/Combinators:DropWhile",
+        "//src/Std/Data/Iterators/Combinators:Monadic",
+        "//src/Std/Data/Iterators/Combinators:StepSize",
+        "//src/Std/Data/Iterators/Combinators:TakeWhile",
+        "//src/Std/Data/Iterators/Combinators:Zip",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Consumers",
+    src = "Consumers.lean",
+    module = "Std.Data.Iterators.Consumers",
+    public_deps = [
+        "//src/Std/Data/Iterators/Consumers:Monadic",
+        "//src/Std/Data/Iterators/Consumers:Set",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Std.Data.Iterators.Lemmas",
+    public_deps = [
+        "//src/Std/Data/Iterators/Lemmas:Combinators",
+        "//src/Std/Data/Iterators/Lemmas:Equivalence",
+        "//src/Std/Data/Iterators/Lemmas:Monadic",
+        "//src/Std/Data/Iterators/Lemmas:Producers",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Producers",
+    src = "Producers.lean",
+    module = "Std.Data.Iterators.Producers",
+    public_deps = [
+        "//src/Std/Data/Iterators/Producers:Array",
+        "//src/Std/Data/Iterators/Producers:Empty",
+        "//src/Std/Data/Iterators/Producers:Monadic",
+        "//src/Std/Data/Iterators/Producers:Range",
+        "//src/Std/Data/Iterators/Producers:Repeat",
+        "//src/Std/Data/Iterators/Producers:Slice",
+        "//src/Std/Data/Iterators/Producers:Vector",
+    ],
+    visibility = ["//visibility:public"],
+)

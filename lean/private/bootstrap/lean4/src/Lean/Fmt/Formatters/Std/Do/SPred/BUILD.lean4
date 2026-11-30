@@ -1,0 +1,14 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    meta_deps = ["//src/Std/Do/SPred:Notation"],
+    module = "Lean.Fmt.Formatters.Std.Do.SPred.Notation",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Std/Do/SPred/Notation:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

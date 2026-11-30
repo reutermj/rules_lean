@@ -1,0 +1,5 @@
+# Hand-written rules in the same file are kept.
+filegroup(
+    name = "runtime_sources",
+    srcs = glob(["runtime/*.cpp"]),
+)

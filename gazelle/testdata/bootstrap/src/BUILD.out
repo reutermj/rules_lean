@@ -1,0 +1,18 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+# Hand-written rules in the same file are kept.
+filegroup(
+    name = "runtime_sources",
+    srcs = glob(["runtime/*.cpp"]),
+)
+
+lean_core_module(
+    name = "Init",
+    src = "Init.lean",
+    module = "Init",
+    public_deps = [
+        "//src/Init:Core",
+        "//src/Init:Prelude",
+    ],
+    visibility = ["//visibility:public"],
+)

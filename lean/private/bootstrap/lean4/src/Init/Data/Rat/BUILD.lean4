@@ -1,0 +1,45 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Rat.Basic",
+    public_deps = [
+        "//src/Init/Data/Int/DivMod:Basic",
+        "//src/Init/Data/Nat:Coprime",
+        "//src/Init/Data/OfScientific:Basic",
+        "//src/Init/Data/String:Defs",
+        "//src/Init/Data/ToString:Extra",
+        "//src/Init/Data/ToString:Macro",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Hashable",
+        "//src/Init/Data/Int:Lemmas",
+        "//src/Init/Data/Int:Order",
+        "//src/Init/Data/Int:Pow",
+        "//src/Init/Data/Int/DivMod:Bootstrap",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/Data/Nat:Dvd",
+    ],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Init.Data.Rat.Lemmas",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Int:Gcd",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Int:Pow",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/Data/Nat:Dvd",
+    ],
+)

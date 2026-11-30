@@ -1,0 +1,9 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Test",
+    src = "Test.lean",
+    module = "Lean.Fmt.Formatters.Lean.Server.Test",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Server/Test:Cancel"],
+    visibility = ["//visibility:public"],
+)

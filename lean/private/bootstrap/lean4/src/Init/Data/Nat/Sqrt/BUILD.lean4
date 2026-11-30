@@ -1,0 +1,29 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Nat.Sqrt.Basic",
+    public_deps = [
+        "//src/Init/Data/Nat/Bitwise:Basic",
+        "//src/Init/Data/Nat:Log2",
+        "//src/Init:Prelude",
+        "//src/Init:WFTactics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.Nat.Sqrt.Lemmas",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Nat:Mod",
+    ],
+)

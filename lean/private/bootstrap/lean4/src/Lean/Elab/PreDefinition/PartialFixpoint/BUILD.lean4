@@ -1,0 +1,41 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Eqns",
+    src = "Eqns.lean",
+    module = "Lean.Elab.PreDefinition.PartialFixpoint.Eqns",
+    public_deps = ["//src/Lean/Elab/PreDefinition:FixedParams"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Internal/Order:Basic",
+        "//src/Lean/Meta/Tactic:Delta",
+        "//src/Lean/Meta/Tactic:Refl",
+    ],
+)
+
+lean_core_module(
+    name = "Induction",
+    src = "Induction.lean",
+    module = "Lean.Elab.PreDefinition.PartialFixpoint.Induction",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Eqns",
+        "//src/Init/Internal/Order:Basic",
+        "//src/Lean/Meta:Injective",
+        "//src/Lean/Meta:PProdN",
+    ],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Elab.PreDefinition.PartialFixpoint.Main",
+    public_deps = [
+        ":Eqns",
+        "//src/Lean/Elab/PreDefinition:MkInhabitant",
+        "//src/Lean/Elab/PreDefinition:Mutual",
+        "//src/Lean/Elab/Tactic:Monotonicity",
+        "//src/Lean/Meta:Order",
+    ],
+    visibility = ["//visibility:public"],
+)

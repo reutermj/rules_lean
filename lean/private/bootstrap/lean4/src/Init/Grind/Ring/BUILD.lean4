@@ -1,0 +1,181 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Grind.Ring.Basic",
+    public_deps = ["//src/Init/Grind/Module:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init/Data/Int:LemmasAux",
+        "//src/Init/Data/Int:Pow",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Nat/Div:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "CommSemiringAdapter",
+    src = "CommSemiringAdapter.lean",
+    module = "Init.Grind.Ring.CommSemiringAdapter",
+    public_deps = [
+        ":CommSolver",
+        ":Envelope",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Int:LemmasAux",
+    ],
+)
+
+lean_core_module(
+    name = "CommSolver",
+    src = "CommSolver.lean",
+    all_deps = ["//src/Init/Data/Ord:Basic"],
+    module = "Init.Grind.Ring.CommSolver",
+    public_deps = [
+        ":Field",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/Data/Int:Kernel",
+        "//src/Init/Data/Nat:Gcd",
+        "//src/Init/Data/Ord:Basic",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data:RArray",
+        "//src/Init/Grind/Ordered:Ring",
+        "//src/Init/GrindInstances/Ring:Int",
+        "//src/Init:Classical",
+        "//src/Init:Ext",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:LawfulBEqTactics",
+        "//src/Init:Omega",
+        "//src/Init:WFTactics",
+        "//src/Init/Data:Hashable",
+        "//src/Init/Data/Int:LemmasAux",
+        "//src/Init/Data/Int:Repr",
+        "//src/Init/Data/Nat/Internal:Linear",
+        "//src/Init/Grind/Ordered:Order",
+    ],
+)
+
+lean_core_module(
+    name = "Envelope",
+    src = "Envelope.lean",
+    all_deps = ["//src/Init/Data:AC"],
+    module = "Init.Grind.Ring.Envelope",
+    public_deps = ["//src/Init/Grind/Ordered:Ring"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+    ],
+)
+
+lean_core_module(
+    name = "Field",
+    src = "Field.lean",
+    module = "Init.Grind.Ring.Field",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Nat/Div:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init:TacticsExtra",
+    ],
+)
+
+lean_core_module(
+    name = "FieldSolver",
+    src = "FieldSolver.lean",
+    module = "Init.Grind.Ring.FieldSolver",
+    public_deps = [
+        ":CommSolver",
+        "//src/Init/Data/Nat:Gcd",
+        "//src/Init/Grind/Ordered:Field",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:LawfulBEqTactics",
+        "//src/Init:Omega",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Nat:MinMax",
+    ],
+)
+
+lean_core_module(
+    name = "IntSolver",
+    src = "IntSolver.lean",
+    module = "Init.Grind.Ring.IntSolver",
+    public_deps = [
+        ":CommSolver",
+        "//src/Init/Data/Int:Linear",
+        "//src/Init/GrindInstances/Ring:Int",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Int:LemmasAux",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Kronecker",
+    src = "Kronecker.lean",
+    module = "Init.Grind.Ring.Kronecker",
+    public_deps = [
+        ":FieldSolver",
+        ":Packed",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init/Data/Int:LemmasAux",
+        "//src/Init/Data/Int:Order",
+        "//src/Init/Data/List:Impl",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Nat/Bitwise:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "OfScientific",
+    src = "OfScientific.lean",
+    module = "Init.Grind.Ring.OfScientific",
+    public_deps = [
+        ":Field",
+        "//src/Init/Data/OfScientific:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Packed",
+    src = "Packed.lean",
+    module = "Init.Grind.Ring.Packed",
+    public_deps = [
+        ":CommSemiringAdapter",
+        ":CommSolver",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:WFTactics",
+        "//src/Init/Data/List:Lemmas",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Grind/Ordered:Order",
+    ],
+)

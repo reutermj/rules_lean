@@ -1,0 +1,57 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    meta_deps = [
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta:Eval",
+    ],
+    module = "Lean.PostprocessTraces.Basic",
+    public_deps = [
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta:Eval",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean:CoreM"],
+)
+
+lean_core_module(
+    name = "PostprocessTracesCommand",
+    src = "PostprocessTracesCommand.lean",
+    meta_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    module = "Lean.PostprocessTraces.PostprocessTracesCommand",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Postprocessors",
+    src = "Postprocessors.lean",
+    module = "Lean.PostprocessTraces.Postprocessors",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean:CoreM"],
+)
+
+lean_core_module(
+    name = "StoredTraces",
+    src = "StoredTraces.lean",
+    meta_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    module = "Lean.PostprocessTraces.StoredTraces",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean:CoreM"],
+)

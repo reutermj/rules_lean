@@ -1,0 +1,19 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Internal",
+    src = "Internal.lean",
+    module = "Lean.Fmt.Formatters.Std.Data.DHashMap.Internal",
+    public_deps = ["//src/Lean/Fmt/Formatters/Std/Data/DHashMap/Internal:RawLemmas"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RawLemmas",
+    src = "RawLemmas.lean",
+    meta_deps = ["//src/Std/Data/DHashMap:RawLemmas"],
+    module = "Lean.Fmt.Formatters.Std.Data.DHashMap.RawLemmas",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

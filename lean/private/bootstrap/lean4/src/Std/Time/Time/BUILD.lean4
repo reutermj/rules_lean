@@ -1,0 +1,25 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Time.Time.Basic",
+    public_deps = ["//src/Std/Time/Time/Unit:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "HourMarker",
+    src = "HourMarker.lean",
+    module = "Std.Time.Time.HourMarker",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PlainTime",
+    src = "PlainTime.lean",
+    module = "Std.Time.Time.PlainTime",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)

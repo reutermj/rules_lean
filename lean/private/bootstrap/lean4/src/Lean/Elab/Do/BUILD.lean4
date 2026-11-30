@@ -1,0 +1,99 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    meta_deps = [
+        "//src/Init/Data:Erased",
+        "//src/Lean/Parser:Do",
+    ],
+    module = "Lean.Elab.Do.Basic",
+    public_deps = [
+        ":InferControlInfo",
+        "//src/Lean/Elab:Binders",
+        "//src/Lean:Parser",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean/Elab/DeprecatedSyntax:Basic",
+        "//src/Lean/Meta:ProdN",
+    ],
+)
+
+lean_core_module(
+    name = "Control",
+    src = "Control.lean",
+    module = "Lean.Elab.Do.Control",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Control:Do",
+        "//src/Lean/Meta:ProdN",
+    ],
+)
+
+lean_core_module(
+    name = "ForwardSyntax",
+    src = "ForwardSyntax.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.Do.ForwardSyntax",
+    public_deps = ["//src/Lean/Parser:Term"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab/Term:TermElabM"],
+)
+
+lean_core_module(
+    name = "InferControlInfo",
+    src = "InferControlInfo.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.Do.InferControlInfo",
+    public_deps = [
+        ":ForwardSyntax",
+        "//src/Lean/Elab:Term",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":PatternVar",
+        "//src/Lean/Util:PtrSet",
+    ],
+)
+
+lean_core_module(
+    name = "Legacy",
+    src = "Legacy.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.Do.Legacy",
+    public_deps = [
+        "//src/Lean/Elab/Quotation:Util",
+        "//src/Lean/Elab:BindersUtil",
+        "//src/Lean/Elab:PatternVar",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "PatternVar",
+    src = "PatternVar.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.Do.PatternVar",
+    public_deps = ["//src/Lean/Elab:Term"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:PatternVar",
+        "//src/Lean/Elab:Quotation",
+    ],
+)
+
+lean_core_module(
+    name = "Switch",
+    src = "Switch.lean",
+    module = "Lean.Elab.Do.Switch",
+    public_deps = ["//src/Lean/Elab/Term:TermElabM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        ":Legacy",
+    ],
+)

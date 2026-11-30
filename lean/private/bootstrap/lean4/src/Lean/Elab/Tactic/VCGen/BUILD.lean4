@@ -1,0 +1,311 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "BinderName",
+    src = "BinderName.lean",
+    module = "Lean.Elab.Tactic.VCGen.BinderName",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:InstantiateS",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:BinderNameHint",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+    ],
+)
+
+lean_core_module(
+    name = "Context",
+    src = "Context.lean",
+    module = "Lean.Elab.Tactic.VCGen.Context",
+    public_deps = [
+        ":FrameProc",
+        ":RIntroAttr",
+        ":SpecDB",
+        "//src/Lean/Elab/Tactic/Do/VCGen:Basic",
+        "//src/Lean/Meta/Sym/Simp:DiscrTree",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Sym:Apply",
+        "//src/Lean/Meta/Tactic/Grind:Types",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Driver",
+    src = "Driver.lean",
+    module = "Lean.Elab.Tactic.VCGen.Driver",
+    public_deps = [
+        ":Context",
+        ":Solve",
+        "//src/Lean/Elab/Tactic:Meta",
+        "//src/Lean/Meta/Sym:Grind",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab/Tactic:RenameInaccessibles"],
+)
+
+lean_core_module(
+    name = "Entails",
+    src = "Entails.lean",
+    module = "Lean.Elab.Tactic.VCGen.Entails",
+    public_deps = [
+        ":Context",
+        ":RuleCache",
+        ":Util",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Tactic:Replace",
+        "//src/Std:WP",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Sym:Lemmas",
+        "//src/Lean/Meta/Sym:AbstractS",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:InstantiateS",
+        "//src/Lean/Meta/Sym:MaxFVar",
+    ],
+)
+
+lean_core_module(
+    name = "ExcessArgsFrame",
+    src = "ExcessArgsFrame.lean",
+    module = "Lean.Elab.Tactic.VCGen.ExcessArgsFrame",
+    public_deps = ["//src/Lean/Meta:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Std/Internal/Order:Heyting",
+    ],
+)
+
+lean_core_module(
+    name = "FrameProc",
+    src = "FrameProc.lean",
+    module = "Lean.Elab.Tactic.VCGen.FrameProc",
+    public_deps = [
+        ":WPApp",
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:Apply",
+        "//src/Lean/Meta/Tactic/Grind:Types",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Tactic:Util",
+        "//src/Std/Internal/Order:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "FrameProcAttr",
+    src = "FrameProcAttr.lean",
+    module = "Lean.Elab.Tactic.VCGen.FrameProcAttr",
+    public_deps = [":Context"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Frontend",
+    src = "Frontend.lean",
+    module = "Lean.Elab.Tactic.VCGen.Frontend",
+    public_deps = [
+        ":Context",
+        ":Driver",
+        ":FrameProcAttr",
+        ":SimpAttr",
+        "//src/Lean/Elab/Tactic/Do:VCGen",
+        "//src/Lean/Elab/Tactic/Grind:Basic",
+        "//src/Lean/Elab/Tactic/Grind:Main",
+        "//src/Lean/Meta/Sym/Simp:ControlFlow",
+        "//src/Lean/Meta/Sym/Simp:EvalGround",
+        "//src/Lean/Meta/Sym/Simp:Reduce",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Lean/Meta/Sym/Simp:Simproc",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Sym:ProofInstInfo"],
+)
+
+lean_core_module(
+    name = "JoinPoint",
+    src = "JoinPoint.lean",
+    module = "Lean.Elab.Tactic.VCGen.JoinPoint",
+    public_deps = [
+        ":Context",
+        ":WPApp",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Reduce",
+        ":Util",
+        "//src/Lean/Meta/Sym:AbstractS",
+        "//src/Lean/Meta/Sym:ExprPtr",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:InstantiateS",
+        "//src/Lean/Meta/Sym:Intro",
+        "//src/Lean/Meta/Sym:MaxFVar",
+        "//src/Lean/Meta/Sym:SynthInstance",
+    ],
+)
+
+lean_core_module(
+    name = "LatticeOp",
+    src = "LatticeOp.lean",
+    module = "Lean.Elab.Tactic.VCGen.LatticeOp",
+    public_deps = [
+        ":ExcessArgsFrame",
+        "//src/Lean/Meta/Sym:Apply",
+        "//src/Std/Internal/Order:Heyting",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:AbstractMVars",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Std/Internal/Order:FrameClosure",
+    ],
+)
+
+lean_core_module(
+    name = "RIntroAttr",
+    src = "RIntroAttr.lean",
+    module = "Lean.Elab.Tactic.VCGen.RIntroAttr",
+    public_deps = [
+        "//src/Lean/Meta/Sym/Simp:DiscrTree",
+        "//src/Lean/Meta/Sym:Apply",
+        "//src/Lean:Attributes",
+        "//src/Lean:ScopedEnvExtension",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Reduce",
+    src = "Reduce.lean",
+    module = "Lean.Elab.Tactic.VCGen.Reduce",
+    public_deps = ["//src/Lean/Meta/Sym:SymM"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:WHNF",
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:InstantiateS",
+        "//src/Lean/Meta/Sym:Util",
+    ],
+)
+
+lean_core_module(
+    name = "RuleCache",
+    src = "RuleCache.lean",
+    module = "Lean.Elab.Tactic.VCGen.RuleCache",
+    public_deps = [
+        ":Context",
+        ":LatticeOp",
+        ":RuleConstruction",
+        ":Util",
+        "//src/Lean/Elab/Tactic/Do/VCGen:Split",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Meta/Sym:InferType"],
+)
+
+lean_core_module(
+    name = "RuleConstruction",
+    src = "RuleConstruction.lean",
+    meta_deps = ["//src/Std/WP:Frame"],
+    module = "Lean.Elab.Tactic.VCGen.RuleConstruction",
+    public_deps = [
+        ":Context",
+        ":Reduce",
+        ":SpecDB",
+        "//src/Lean/Elab/Tactic/Do/VCGen:Split",
+        "//src/Lean/Meta/Sym:Apply",
+        "//src/Lean/Meta/Sym:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ExcessArgsFrame",
+        ":Util",
+    ],
+)
+
+lean_core_module(
+    name = "SimpAttr",
+    src = "SimpAttr.lean",
+    module = "Lean.Elab.Tactic.VCGen.SimpAttr",
+    public_deps = ["//src/Lean/Meta/Sym/Simp:Attr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Solve",
+    src = "Solve.lean",
+    module = "Lean.Elab.Tactic.VCGen.Solve",
+    public_deps = [
+        ":BinderName",
+        ":Context",
+        ":Entails",
+        ":JoinPoint",
+        ":RuleCache",
+        "//src/Lean/Meta/Sym/Simp:App",
+        "//src/Lean/Meta/Sym:InstantiateS",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:LitValues",
+    ],
+)
+
+lean_core_module(
+    name = "SpecDB",
+    src = "SpecDB.lean",
+    module = "Lean.Elab.Tactic.VCGen.SpecDB",
+    public_deps = [
+        "//src/Lean/Elab/Tactic/Do:Attr",
+        "//src/Lean/Meta/DiscrTree:Util",
+        "//src/Lean/Meta/Sym:Pattern",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Sym/Simp:DiscrTree",
+    ],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Elab.Tactic.VCGen.Util",
+    public_deps = [
+        ":Context",
+        ":Reduce",
+        "//src/Lean/Meta/Sym/Simp:Goal",
+        "//src/Lean/Meta/Sym/Simp:Telescope",
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:Intro",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Tactic/Grind:Main",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "WPApp",
+    src = "WPApp.lean",
+    module = "Lean.Elab.Tactic.VCGen.WPApp",
+    public_deps = [
+        "//src/Lean/Meta/Sym:AlphaShareBuilder",
+        "//src/Lean/Meta/Sym:SymM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Std/WP:Basic"],
+)

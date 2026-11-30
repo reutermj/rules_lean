@@ -1,0 +1,24 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Impl",
+    src = "Impl.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Impl",
+    public_deps = ["//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Impl:Substructure"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Std.Tactic.BVDecide.Bitblast.BVExpr.Circuit.Lemmas",
+    public_deps = [
+        ":Impl",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr/Circuit/Lemmas:Pred",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+    ],
+)

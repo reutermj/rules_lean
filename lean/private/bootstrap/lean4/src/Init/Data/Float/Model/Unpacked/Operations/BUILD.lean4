@@ -1,0 +1,118 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Add",
+    src = "Add.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Add",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Round"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Compare",
+    src = "Compare.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Compare",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Div",
+    src = "Div.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Div",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Round"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Fma",
+    src = "Fma.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Fma",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Round"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MinMax",
+    src = "MinMax.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.MinMax",
+    public_deps = [":Compare"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Mul",
+    src = "Mul.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Mul",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Round"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "OfNat",
+    src = "OfNat.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.OfNat",
+    public_deps = [
+        "//src/Init/Data/Float/Model/Unpacked:Round",
+        "//src/Init/Data/SInt:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "OfScientific",
+    src = "OfScientific.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.OfScientific",
+    public_deps = [
+        ":Div",
+        ":Mul",
+        "//src/Init/Data/Nat/Bitwise:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sign",
+    src = "Sign.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Sign",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sqrt",
+    src = "Sqrt.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Sqrt",
+    public_deps = [
+        "//src/Init/Data/Float/Model/Unpacked:Round",
+        "//src/Init/Data/Nat/Sqrt:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Status",
+    src = "Status.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Status",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sub",
+    src = "Sub.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.Sub",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked:Round"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ToNat",
+    src = "ToNat.lean",
+    module = "Init.Data.Float.Model.Unpacked.Operations.ToNat",
+    public_deps = [
+        "//src/Init/Data/Float/Model/Unpacked:Round",
+        "//src/Init/Data/SInt:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)

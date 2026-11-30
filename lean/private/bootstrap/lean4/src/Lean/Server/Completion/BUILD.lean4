@@ -1,0 +1,95 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "CompletionCollectors",
+    src = "CompletionCollectors.lean",
+    module = "Lean.Server.Completion.CompletionCollectors",
+    public_deps = [
+        ":CompletionResolution",
+        ":EligibleHeaderDecls",
+        "//src/Lean/Data:FuzzyMatching",
+        "//src/Lean/Elab/Tactic:Doc",
+        "//src/Lean/Server:RequestCancellation",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CompletionInfoSelection",
+    src = "CompletionInfoSelection.lean",
+    module = "Lean.Server.Completion.CompletionInfoSelection",
+    public_deps = [":SyntheticCompletion"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CompletionItemCompression",
+    src = "CompletionItemCompression.lean",
+    module = "Lean.Server.Completion.CompletionItemCompression",
+    public_deps = ["//src/Lean/Data/Lsp:LanguageFeatures"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "CompletionResolution",
+    src = "CompletionResolution.lean",
+    module = "Lean.Server.Completion.CompletionResolution",
+    public_deps = [
+        ":CompletionInfoSelection",
+        "//src/Lean/Data:Lsp",
+        "//src/Lean/Linter:Deprecated",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CompletionUtils",
+    src = "CompletionUtils.lean",
+    module = "Lean.Server.Completion.CompletionUtils",
+    public_deps = ["//src/Lean/Meta:WHNF"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/String:Bootstrap",
+        "//src/Init/Data/UInt:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "EligibleHeaderDecls",
+    src = "EligibleHeaderDecls.lean",
+    module = "Lean.Server.Completion.EligibleHeaderDecls",
+    public_deps = [
+        "//src/Lean/Data/Lsp:LanguageFeatures",
+        "//src/Lean/Meta:CompletionName",
+        "//src/Lean:AddDecl",
+        "//src/Lean:ProjFns",
+        "//src/Std/Sync:Mutex",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Linter:Deprecated"],
+)
+
+lean_core_module(
+    name = "ImportCompletion",
+    src = "ImportCompletion.lean",
+    meta_deps = ["//src/Lean/Parser:Module"],
+    module = "Lean.Server.Completion.ImportCompletion",
+    public_deps = [
+        "//src/Lean/Data:Lsp",
+        "//src/Lean/Parser:Module",
+        "//src/Lean/Util:LakePath",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SyntheticCompletion",
+    src = "SyntheticCompletion.lean",
+    module = "Lean.Server.Completion.SyntheticCompletion",
+    public_deps = [
+        ":CompletionUtils",
+        "//src/Lean/Elab/InfoTree:Util",
+    ],
+    visibility = ["//visibility:public"],
+)

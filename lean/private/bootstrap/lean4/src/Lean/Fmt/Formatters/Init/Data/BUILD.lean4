@@ -1,0 +1,95 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Array",
+    src = "Array.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.Array",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init/Data/Array:Basic",
+        "//src/Lean/Fmt/Formatters/Init/Data/Array:Subarray",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BitVec",
+    src = "BitVec.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.BitVec",
+    public_deps = ["//src/Lean/Fmt/Formatters/Init/Data/BitVec:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Format",
+    src = "Format.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.Format",
+    public_deps = ["//src/Lean/Fmt/Formatters/Init/Data/Format:Macro"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Int",
+    src = "Int.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.Int",
+    public_deps = ["//src/Lean/Fmt/Formatters/Init/Data/Int:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "List",
+    src = "List.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.List",
+    public_deps = ["//src/Lean/Fmt/Formatters/Init/Data/List:Notation"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Range",
+    src = "Range.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.Range",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init/Data/Range:Basic",
+        "//src/Lean/Fmt/Formatters/Init/Data/Range:Polymorphic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SInt",
+    src = "SInt.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.SInt",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init/Data/SInt:Bitwise",
+        "//src/Lean/Fmt/Formatters/Init/Data/SInt:Decidable",
+        "//src/Lean/Fmt/Formatters/Init/Data/SInt:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ToString",
+    src = "ToString.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.ToString",
+    public_deps = ["//src/Lean/Fmt/Formatters/Init/Data/ToString:Macro"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UInt",
+    src = "UInt.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.UInt",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init/Data/UInt:Bitwise",
+        "//src/Lean/Fmt/Formatters/Init/Data/UInt:Decidable",
+        "//src/Lean/Fmt/Formatters/Init/Data/UInt:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Vector",
+    src = "Vector.lean",
+    module = "Lean.Fmt.Formatters.Init.Data.Vector",
+    public_deps = ["//src/Lean/Fmt/Formatters/Init/Data/Vector:Basic"],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,84 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AdditionalOperations",
+    src = "AdditionalOperations.lean",
+    module = "Std.Data.TreeMap.Raw.AdditionalOperations",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Data/DTreeMap/Raw:AdditionalOperations",
+        "//src/Std/Data/TreeMap:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Data.TreeMap.Raw.Basic",
+    public_deps = ["//src/Std/Data/DTreeMap/Raw:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DecidableEquiv",
+    src = "DecidableEquiv.lean",
+    module = "Std.Data.TreeMap.Raw.DecidableEquiv",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Data/DTreeMap:DecidableEquiv",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Iterator",
+    src = "Iterator.lean",
+    module = "Std.Data.TreeMap.Raw.Iterator",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Data/DTreeMap/Raw:Iterator",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Iterators/Lemmas/Combinators:FilterMap"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Std.Data.TreeMap.Raw.Lemmas",
+    public_deps = [
+        ":AdditionalOperations",
+        "//src/Init/Data/Array:Perm",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Prod",
+        "//src/Init/Data/List:Find",
+        "//src/Init/Data/List:Impl",
+        "//src/Init/Data/List:Pairwise",
+        "//src/Std/Data/DTreeMap/Raw:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Slice",
+    src = "Slice.lean",
+    module = "Std.Data.TreeMap.Raw.Slice",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Data/DTreeMap/Raw:Slice",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "WF",
+    src = "WF.lean",
+    module = "Std.Data.TreeMap.Raw.WF",
+    public_deps = [
+        ":AdditionalOperations",
+        "//src/Std/Data/DTreeMap/Raw:WF",
+    ],
+    visibility = ["//visibility:public"],
+)

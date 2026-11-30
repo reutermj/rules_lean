@@ -1,0 +1,59 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    meta_deps = ["//src/Init/Grind:Tactics"],
+    module = "Init.Data.Range.Basic",
+    public_deps = [
+        "//src/Init/Control:Basic",
+        "//src/Init/Grind:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init:WFTactics",
+    ],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.Range.Lemmas",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/List:Control",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:TacticsExtra",
+        "//src/Init/Data/List:Monadic",
+        "//src/Init/Data/List:Range",
+        "//src/Init/Data/Nat/Div:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Polymorphic",
+    src = "Polymorphic.lean",
+    module = "Init.Data.Range.Polymorphic",
+    public_deps = [
+        "//src/Init/Data/Range/Polymorphic:Basic",
+        "//src/Init/Data/Range/Polymorphic:BitVec",
+        "//src/Init/Data/Range/Polymorphic:Char",
+        "//src/Init/Data/Range/Polymorphic:Fin",
+        "//src/Init/Data/Range/Polymorphic:GetElemTactic",
+        "//src/Init/Data/Range/Polymorphic:Int",
+        "//src/Init/Data/Range/Polymorphic:IntLemmas",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Lemmas",
+        "//src/Init/Data/Range/Polymorphic:Map",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+        "//src/Init/Data/Range/Polymorphic:NatLemmas",
+        "//src/Init/Data/Range/Polymorphic:SInt",
+        "//src/Init/Data/Range/Polymorphic:Stream",
+        "//src/Init/Data/Range/Polymorphic:UInt",
+    ],
+    visibility = ["//visibility:public"],
+)

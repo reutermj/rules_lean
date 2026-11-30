@@ -1,0 +1,38 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Do.WP.Basic",
+    public_deps = ["//src/Std/Do:PredTrans"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Monad",
+    src = "Monad.lean",
+    all_deps = [":Basic"],
+    module = "Std.Do.WP.Monad",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SimpLemmas",
+    src = "SimpLemmas.lean",
+    module = "Std.Do.WP.SimpLemmas",
+    public_deps = [":Monad"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sound",
+    src = "Sound.lean",
+    module = "Std.Do.WP.Sound",
+    public_deps = [
+        ":Monad",
+        "//src/Init/Control/Lawful/MonadAttach:Instances",
+        "//src/Std/Do/Internal:Ensures",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,16 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Array.QSort.Basic",
+    public_deps = [
+        "//src/Init/Data/Ord:Basic",
+        "//src/Init/Data/Vector:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init:WFTactics",
+    ],
+)

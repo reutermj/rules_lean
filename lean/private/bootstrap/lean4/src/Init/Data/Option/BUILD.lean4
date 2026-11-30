@@ -1,0 +1,134 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Array",
+    src = "Array.lean",
+    all_deps = [":Instances"],
+    module = "Init.Data.Option.Array",
+    public_deps = [
+        ":Lemmas",
+        "//src/Init/Control:Lawful",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":List",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Array:Bootstrap",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/List:Zip",
+    ],
+)
+
+lean_core_module(
+    name = "Attach",
+    src = "Attach.lean",
+    module = "Init.Data.Option.Attach",
+    public_deps = [
+        ":Lemmas",
+        "//src/Init/Data/Array:Attach",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Array",
+        ":List",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Subtype:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Option.Basic",
+    public_deps = [
+        "//src/Init/Control:Basic",
+        "//src/Init/Grind:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BasicAux",
+    src = "BasicAux.lean",
+    module = "Init.Data.Option.BasicAux",
+    public_deps = ["//src/Init:Util"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Coe",
+    src = "Coe.lean",
+    module = "Init.Data.Option.Coe",
+    public_deps = ["//src/Init:Coe"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Function",
+    src = "Function.lean",
+    module = "Init.Data.Option.Function",
+    public_deps = ["//src/Init/Data:Function"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:NotationExtra"],
+)
+
+lean_core_module(
+    name = "Instances",
+    src = "Instances.lean",
+    module = "Init.Data.Option.Instances",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [
+        ":BasicAux",
+        ":Instances",
+    ],
+    module = "Init.Data.Option.Lemmas",
+    public_deps = [
+        ":BasicAux",
+        ":Instances",
+        "//src/Init:Ext",
+        "//src/Init:PropLemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Classical",
+        "//src/Init/Data:BEq",
+        "//src/Init/Data:Bool",
+    ],
+)
+
+lean_core_module(
+    name = "List",
+    src = "List.lean",
+    all_deps = [
+        ":Instances",
+        "//src/Init/Data/List:Control",
+    ],
+    module = "Init.Data.Option.List",
+    public_deps = [
+        ":Lemmas",
+        "//src/Init/Data/List:Control",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/List:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Monadic",
+    src = "Monadic.lean",
+    all_deps = [":Instances"],
+    module = "Init.Data.Option.Monadic",
+    public_deps = [
+        ":Lemmas",
+        "//src/Init/Control:Lawful",
+    ],
+    visibility = ["//visibility:public"],
+)

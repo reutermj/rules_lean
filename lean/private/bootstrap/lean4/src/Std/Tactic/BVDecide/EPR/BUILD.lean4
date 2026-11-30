@@ -1,0 +1,28 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "BitVec",
+    src = "BitVec.lean",
+    meta_deps = [
+        "//src/Init/Data/List:Control",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Range/Polymorphic:Nat",
+        "//src/Init/Data/Range/Polymorphic:PRange",
+        "//src/Init/Data/String:Defs",
+        "//src/Init/Data:Range",
+        "//src/Init/Data:Repr",
+    ],
+    module = "Std.Tactic.BVDecide.EPR.BitVec",
+    public_deps = [
+        "//src/Init/Data/List:Basic",
+        "//src/Init/Data:RArray",
+        "//src/Std/Data/HashMap:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init/Data:BitVec",
+        "//src/Init/Data/List:Find",
+        "//src/Init/Data/Nat:Order",
+    ],
+)

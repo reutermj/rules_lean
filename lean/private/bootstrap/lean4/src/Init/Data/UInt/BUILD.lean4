@@ -1,0 +1,138 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.UInt.Basic",
+    public_deps = ["//src/Init/Data/BitVec:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BasicAux",
+    src = "BasicAux.lean",
+    module = "Init.Data.UInt.BasicAux",
+    public_deps = [
+        "//src/Init/Data/BitVec:BasicAux",
+        "//src/Init/Data/Fin:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Nat/Div:Basic"],
+)
+
+lean_core_module(
+    name = "Bitwise",
+    src = "Bitwise.lean",
+    all_deps = [
+        ":Basic",
+        "//src/Init/Data/BitVec:Basic",
+    ],
+    module = "Init.Data.UInt.Bitwise",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Nat:Bitwise",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init:Ext",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init/Data/BitVec:Bootstrap",
+        "//src/Init/Data/BitVec:Lemmas",
+        "//src/Init/Data/Fin:Bitwise",
+        "//src/Init/System:Platform",
+    ],
+)
+
+lean_core_module(
+    name = "Decidable",
+    src = "Decidable.lean",
+    module = "Init.Data.UInt.Decidable",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/BitVec:Decidable",
+        "//src/Init:PropLemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "IntToBitVec",
+    src = "IntToBitVec.lean",
+    module = "Init.Data.UInt.IntToBitVec",
+    public_deps = [
+        ":Bitwise",
+        ":Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [
+        ":Basic",
+        ":BasicAux",
+        "//src/Init/Data/BitVec:Basic",
+        "//src/Init/Data/BitVec:BasicAux",
+        "//src/Init/Data/Fin:Bitwise",
+    ],
+    module = "Init.Data.UInt.Lemmas",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Nat/Div:Lemmas",
+        "//src/Init/Data/Order:Classes",
+        "//src/Init:Ext",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init/Data/BitVec:Bootstrap",
+        "//src/Init/Data/BitVec:Lemmas",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/System:Platform",
+    ],
+)
+
+lean_core_module(
+    name = "Log2",
+    src = "Log2.lean",
+    module = "Init.Data.UInt.Log2",
+    public_deps = ["//src/Init:Prelude"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":BasicAux",
+        "//src/Init/Data/Fin:Log2",
+    ],
+)
+
+lean_core_module(
+    name = "Modular",
+    src = "Modular.lean",
+    module = "Init.Data.UInt.Modular",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Nat:Gcd",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lemmas",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:WFTactics",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Nat:Mod",
+    ],
+)
+
+lean_core_module(
+    name = "Package",
+    src = "Package.lean",
+    module = "Init.Data.UInt.Package",
+    public_deps = [
+        "//src/Init/Data/Ord:UInt",
+        "//src/Init/Data/Order:PackageFactories",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Lemmas"],
+)

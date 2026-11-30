@@ -1,0 +1,28 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Server.Rpc.Basic",
+    public_deps = [
+        "//src/Init:Dynamic",
+        "//src/Lean/Data/Json/FromToJson:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Deriving",
+    src = "Deriving.lean",
+    module = "Lean.Server.Rpc.Deriving",
+    public_deps = ["//src/Lean/Elab/Deriving:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RequestHandling",
+    src = "RequestHandling.lean",
+    module = "Lean.Server.Rpc.RequestHandling",
+    public_deps = ["//src/Lean/Server:Requests"],
+    visibility = ["//visibility:public"],
+)

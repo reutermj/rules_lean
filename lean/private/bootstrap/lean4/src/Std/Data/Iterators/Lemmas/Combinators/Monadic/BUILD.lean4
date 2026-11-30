@@ -1,0 +1,57 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Drop",
+    src = "Drop.lean",
+    module = "Std.Data.Iterators.Lemmas.Combinators.Monadic.Drop",
+    public_deps = [
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Monadic",
+        "//src/Std/Data/Iterators/Combinators/Monadic:Drop",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DropWhile",
+    src = "DropWhile.lean",
+    module = "Std.Data.Iterators.Lemmas.Combinators.Monadic.DropWhile",
+    public_deps = [
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Monadic",
+        "//src/Std/Data/Iterators/Combinators/Monadic:DropWhile",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data:Bool"],
+)
+
+lean_core_module(
+    name = "FilterMap",
+    src = "FilterMap.lean",
+    module = "Std.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap",
+    public_deps = [
+        "//src/Init/Data/Iterators/Lemmas/Combinators/Monadic:FilterMap",
+        "//src/Std/Data/Iterators/Lemmas/Equivalence:StepCongr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TakeWhile",
+    src = "TakeWhile.lean",
+    module = "Std.Data.Iterators.Lemmas.Combinators.Monadic.TakeWhile",
+    public_deps = [
+        "//src/Std/Data/Iterators/Combinators/Monadic:TakeWhile",
+        "//src/Std/Data/Iterators/Lemmas/Consumers:Monadic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Zip",
+    src = "Zip.lean",
+    module = "Std.Data.Iterators.Lemmas.Combinators.Monadic.Zip",
+    public_deps = [
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Monadic",
+        "//src/Std/Data/Iterators/Combinators/Monadic:Zip",
+    ],
+    visibility = ["//visibility:public"],
+)

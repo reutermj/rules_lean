@@ -1,0 +1,139 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Compiler.IR.Basic",
+    public_deps = ["//src/Lean/Compiler:ExternAttr"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Range/Polymorphic:Iterators"],
+)
+
+lean_core_module(
+    name = "Checker",
+    src = "Checker.lean",
+    module = "Lean.Compiler.IR.Checker",
+    public_deps = [":CompilerM"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean:Runtime"],
+)
+
+lean_core_module(
+    name = "CompilerM",
+    src = "CompilerM.lean",
+    all_deps = ["//src/Lean/Compiler:ModPkgExt"],
+    module = "Lean.Compiler.IR.CompilerM",
+    public_deps = [
+        ":Format",
+        "//src/Lean/Compiler/LCNF:PublicDeclsExt",
+        "//src/Lean/Compiler:ExportAttr",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Format:Macro",
+        "//src/Lean/Compiler:InitAttr",
+        "//src/Lean/Compiler/LCNF:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "EmitLLVM",
+    src = "EmitLLVM.lean",
+    module = "Lean.Compiler.IR.EmitLLVM",
+    public_deps = [
+        ":EmitUtil",
+        ":LLVMBindings",
+        ":NormIds",
+        "//src/Lean/Compiler:NameMangling",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Lean:Runtime",
+        "//src/Lean/Compiler:ClosedTermCache",
+        "//src/Lean/Compiler:ModPkgExt",
+        "//src/Lean/Compiler/LCNF:Types",
+    ],
+)
+
+lean_core_module(
+    name = "EmitUtil",
+    src = "EmitUtil.lean",
+    module = "Lean.Compiler.IR.EmitUtil",
+    public_deps = [
+        ":CompilerM",
+        "//src/Lean/Compiler:InitAttr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Format",
+    src = "Format.lean",
+    module = "Lean.Compiler.IR.Format",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Format:Macro"],
+)
+
+lean_core_module(
+    name = "LLVMBindings",
+    src = "LLVMBindings.lean",
+    module = "Lean.Compiler.IR.LLVMBindings",
+    public_deps = ["//src/Init/System:IO"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Meta",
+    src = "Meta.lean",
+    module = "Lean.Compiler.IR.Meta",
+    public_deps = [":CompilerM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "NormIds",
+    src = "NormIds.lean",
+    module = "Lean.Compiler.IR.NormIds",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sorry",
+    src = "Sorry.lean",
+    module = "Lean.Compiler.IR.Sorry",
+    public_deps = [":CompilerM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ToIR",
+    src = "ToIR.lean",
+    module = "Lean.Compiler.IR.ToIR",
+    public_deps = [
+        ":CompilerM",
+        ":ToIRType",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ToIRType",
+    src = "ToIRType.lean",
+    module = "Lean.Compiler.IR.ToIRType",
+    public_deps = [
+        ":Format",
+        "//src/Lean/Compiler/LCNF:MonoTypes",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UnboxResult",
+    src = "UnboxResult.lean",
+    module = "Lean.Compiler.IR.UnboxResult",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)

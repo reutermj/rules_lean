@@ -41,6 +41,9 @@ LEANC_COPTS = [
     "-w",
 ]
 
+def _path(src_dir, path):
+    return src_dir + "/" + path if src_dir else path
+
 def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
     """Declares the headers, runtime and kernel built from one copy of Lean's C++ sources.
 
@@ -48,7 +51,8 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
 
     Args:
       stage: Target name prefix, e.g. "stage0".
-      src_dir: Directory holding the C++ sources, e.g. "stage0/src" or "src".
+      src_dir: Directory holding the C++ sources relative to the package, e.g. "stage0/src", or
+        "" for the package itself.
       is_stage0: Whether `LEAN_IS_STAGE0` is set, which changes option defaults in
         `stdlib_flags.h`.
       githash: Value embedded as `LEAN_GITHASH`.
@@ -57,33 +61,33 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
     """
     expand_template(
         name = stage + "_config_h",
-        out = src_dir + "/include/lean/config.h",
+        out = _path(src_dir, "include/lean/config.h"),
         substitutions = {
             "@LEAN_MIMALLOC@": "#define LEAN_MIMALLOC",
             "@LEAN_IS_STAGE0@": "#define LEAN_IS_STAGE0 %d" % (1 if is_stage0 else 0),
         },
-        template = src_dir + "/config.h.in",
+        template = _path(src_dir, "config.h.in"),
     )
 
     expand_template(
         name = stage + "_version_h",
-        out = src_dir + "/include/lean/version.h",
+        out = _path(src_dir, "include/lean/version.h"),
         substitutions = version_substitutions,
-        template = src_dir + "/version.h.in",
+        template = _path(src_dir, "version.h.in"),
     )
 
     expand_template(
         name = stage + "_githash_h",
-        out = src_dir + "/githash.h",
+        out = _path(src_dir, "githash.h"),
         substitutions = {"@GIT_SHA1@": githash},
-        template = src_dir + "/githash.h.in",
+        template = _path(src_dir, "githash.h.in"),
     )
 
     # `leanc` flags baked into the binary. Bazel drives C compilation and linking itself, so the
     # compiler must not advertise host-specific flags.
     expand_template(
         name = stage + "_ffi_cpp",
-        out = src_dir + "/util/ffi_gen.cpp",
+        out = _path(src_dir, "util/ffi_gen.cpp"),
         substitutions = {
             "@LEANC_EXTRA_CC_FLAGS@": "",
             "@LEANC_INTERNAL_FLAGS@": "",
@@ -92,7 +96,7 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
             "@LEAN_EXTRA_LINKER_FLAGS@": "",
             "@LEANC_INTERNAL_LINKER_FLAGS@": "",
         },
-        template = src_dir + "/util/ffi.cpp",
+        template = _path(src_dir, "util/ffi.cpp"),
     )
 
     # `lean.h` includes `<lean/mimalloc.h>`, which upstream copies from its vendored mimalloc.
@@ -101,7 +105,7 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
     # (docs/issues/mimalloc-symbol-collision.md).
     write_file(
         name = stage + "_mimalloc_h",
-        out = src_dir + "/include/lean/mimalloc.h",
+        out = _path(src_dir, "include/lean/mimalloc.h"),
         content = [
             "#pragma once",
             "#include <mimalloc.h>",
@@ -112,22 +116,22 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
     # `lean.h` and friends, as seen by Lean-generated C code.
     cc_library(
         name = stage + "_lean_h",
-        hdrs = native.glob([src_dir + "/include/lean/*.h"]) + [
+        hdrs = native.glob([_path(src_dir, "include/lean/*.h")]) + [
             ":%s_config_h" % stage,
             ":%s_mimalloc_h" % stage,
             ":%s_version_h" % stage,
         ],
-        includes = [src_dir + "/include"],
+        includes = [_path(src_dir, "include")],
         deps = ["@mimalloc//:mimalloc-api"],
     )
 
     cc_library(
         name = stage + "_cpp_headers",
         hdrs = native.glob(
-            [src_dir + "/**/*.h"],
-            exclude = [src_dir + "/include/lean/*.h"],
+            [_path(src_dir, "**/*.h")],
+            exclude = [_path(src_dir, "include/lean/*.h")],
         ) + [":%s_githash_h" % stage],
-        includes = [src_dir],
+        includes = [src_dir or "."],
         deps = [
             ":%s_lean_h" % stage,
             # `runtime/mpz.h` includes `gmp.h`.
@@ -153,10 +157,10 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
         name = stage + "_leanrt",
         srcs = native.glob(
             [
-                src_dir + "/runtime/*.cpp",
-                src_dir + "/runtime/uv/*.cpp",
+                _path(src_dir, "runtime/*.cpp"),
+                _path(src_dir, "runtime/uv/*.cpp"),
             ],
-            exclude = [src_dir + "/runtime/mimalloc.cpp"],
+            exclude = [_path(src_dir, "runtime/mimalloc.cpp")],
         ),
         # Only ever linked into executables, so the cheaper local-exec TLS model applies (see
         # `leanrt` in src/runtime/CMakeLists.txt).
@@ -182,13 +186,13 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
     cc_library(
         name = stage + "_leancpp",
         srcs = native.glob([
-            src_dir + "/util/*.cpp",
-            src_dir + "/kernel/*.cpp",
-            src_dir + "/library/*.cpp",
-            src_dir + "/library/constructions/*.cpp",
+            _path(src_dir, "util/*.cpp"),
+            _path(src_dir, "kernel/*.cpp"),
+            _path(src_dir, "library/*.cpp"),
+            _path(src_dir, "library/constructions/*.cpp"),
         ], exclude = [
-            src_dir + "/util/ffi.cpp",
-            src_dir + "/util/shell.cpp",
+            _path(src_dir, "util/ffi.cpp"),
+            _path(src_dir, "util/shell.cpp"),
         ]) + [":%s_ffi_cpp" % stage],
         copts = _CXXOPTS,
         deps = [":%s_cpp_headers" % stage],
@@ -199,7 +203,7 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
     # package calls.
     cc_library(
         name = stage + "_initialize",
-        srcs = [src_dir + "/initialize/init.cpp"],
+        srcs = [_path(src_dir, "initialize/init.cpp")],
         copts = _CXXOPTS,
         deps = [
             ":%s_cpp_headers" % stage,
@@ -220,7 +224,7 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
 
     cc_library(
         name = stage + "_leanshell",
-        srcs = [src_dir + "/util/shell.cpp"],
+        srcs = [_path(src_dir, "util/shell.cpp")],
         copts = _CXXOPTS,
         deps = [":%s_cpp_headers" % stage],
         alwayslink = True,
@@ -229,19 +233,20 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
     # `main` of the `lean` executable.
     cc_library(
         name = stage + "_lean_main",
-        srcs = [src_dir + "/shell/lean.cpp"],
+        srcs = [_path(src_dir, "shell/lean.cpp")],
         copts = _CXXOPTS,
         deps = [":%s_cpp_headers" % stage],
         alwayslink = True,
     )
 
-def lean_executable(name, cpp_stage, stdlib):
+def lean_executable(name, cpp_stage, stdlib, cpp_package = ""):
     """Links a `lean` executable from a C++ stage and the compiled C of `Init`, `Std` and `Lean`.
 
     Args:
       name: Target name.
       cpp_stage: Prefix of the `lean_cpp_stage` targets to link, e.g. "stage0".
       stdlib: Labels providing the compiled standard library.
+      cpp_package: Package of the `lean_cpp_stage` targets, e.g. "//src"; default: this one.
     """
     cc_binary(
         name = name,
@@ -252,8 +257,8 @@ def lean_executable(name, cpp_stage, stdlib):
             "-Wl,--gc-sections",
         ],
         deps = [
-            ":%s_lean_main" % cpp_stage,
-            ":%s_leanshell" % cpp_stage,
-            ":%s_runtime" % cpp_stage,
+            "%s:%s_lean_main" % (cpp_package, cpp_stage),
+            "%s:%s_leanshell" % (cpp_package, cpp_stage),
+            "%s:%s_runtime" % (cpp_package, cpp_stage),
         ] + stdlib,
     )

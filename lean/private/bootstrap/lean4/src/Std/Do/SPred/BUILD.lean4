@@ -1,0 +1,60 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "DerivedLaws",
+    src = "DerivedLaws.lean",
+    module = "Std.Do.SPred.DerivedLaws",
+    public_deps = [
+        ":Laws",
+        "//src/Init:ByCases",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Classical",
+        "//src/Init:TacticsExtra",
+    ],
+)
+
+lean_core_module(
+    name = "Laws",
+    src = "Laws.lean",
+    module = "Std.Do.SPred.Laws",
+    public_deps = [":Notation"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    meta_deps = ["//src/Std/Do/SPred/Notation:Basic"],
+    module = "Std.Do.SPred.Notation",
+    public_deps = ["//src/Std/Do/SPred/Notation:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SPred",
+    src = "SPred.lean",
+    module = "Std.Do.SPred.SPred",
+    public_deps = [
+        ":SVal",
+        "//src/Init:Ext",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SVal",
+    src = "SVal.lean",
+    module = "Std.Do.SPred.SVal",
+    public_deps = [
+        "//src/Init/Data/List:Notation",
+        "//src/Init:Core",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:SimpLemmas",
+        "//src/Init/Grind:Attr",
+    ],
+)

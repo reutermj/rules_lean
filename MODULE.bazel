@@ -23,8 +23,7 @@ lean_source = use_repo_rule("//lean/private:lean_source.bzl", "lean_source")
 # checkout instead, e.g. while iterating on compiler changes.
 lean_source(
     name = "lean4",
-    build_file = "//lean/private/bootstrap:lean4.BUILD.bazel",
-    build_files = {"stdlib/BUILD.bazel": "//lean/private/bootstrap:lean4_stdlib.BUILD.bazel"},
+    overlay = "//lean/private/bootstrap:lean4/BUILD.lean4",
     sha256 = "eda3bd7320a986984fc46e6097c36fe2ee782feeceae91f02bf6ae95e31da2a4",
     strip_prefix = "lean4-3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7",
     urls = ["https://github.com/leanprover/lean4/archive/3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7.tar.gz"],

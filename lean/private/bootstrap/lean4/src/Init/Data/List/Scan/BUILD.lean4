@@ -1,0 +1,29 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.List.Scan.Basic",
+    public_deps = [
+        "//src/Init/Control:Id",
+        "//src/Init/Data/List:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    all_deps = [":Basic"],
+    module = "Init.Data.List.Scan.Lemmas",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/List:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/List:TakeDrop",
+        "//src/Init/Data/Nat:Lemmas",
+        "//src/Init/Data/Option:Lemmas",
+    ],
+)

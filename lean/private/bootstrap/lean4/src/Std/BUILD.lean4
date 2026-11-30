@@ -1,0 +1,171 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Async",
+    src = "Async.lean",
+    module = "Std.Async",
+    public_deps = [
+        "//src/Std/Async:Basic",
+        "//src/Std/Async:ContextAsync",
+        "//src/Std/Async:DNS",
+        "//src/Std/Async:IO",
+        "//src/Std/Async:Process",
+        "//src/Std/Async:Select",
+        "//src/Std/Async:Signal",
+        "//src/Std/Async:System",
+        "//src/Std/Async:TCP",
+        "//src/Std/Async:Timer",
+        "//src/Std/Async:UDP",
+        "//src/Std/Async:Watchdog",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Data",
+    src = "Data.lean",
+    module = "Std.Data",
+    public_deps = [
+        "//src/Std/Data/DHashMap:RawDecidableEquiv",
+        "//src/Std/Data/DHashMap:RawLemmas",
+        "//src/Std/Data/DTreeMap:Raw",
+        "//src/Std/Data/HashMap:RawDecidableEquiv",
+        "//src/Std/Data/HashMap:RawLemmas",
+        "//src/Std/Data/HashSet:RawDecidableEquiv",
+        "//src/Std/Data/HashSet:RawLemmas",
+        "//src/Std/Data/TreeMap:Raw",
+        "//src/Std/Data/TreeSet:Raw",
+        "//src/Std/Data:ByteSlice",
+        "//src/Std/Data:DHashMap",
+        "//src/Std/Data:DTreeMap",
+        "//src/Std/Data:ExtDHashMap",
+        "//src/Std/Data:ExtDTreeMap",
+        "//src/Std/Data:ExtHashMap",
+        "//src/Std/Data:ExtHashSet",
+        "//src/Std/Data:ExtTreeMap",
+        "//src/Std/Data:ExtTreeSet",
+        "//src/Std/Data:HashMap",
+        "//src/Std/Data:HashSet",
+        "//src/Std/Data:Iterators",
+        "//src/Std/Data:String",
+        "//src/Std/Data:TreeMap",
+        "//src/Std/Data:TreeSet",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Do",
+    src = "Do.lean",
+    module = "Std.Do",
+    public_deps = [
+        "//src/Std/Do:Internal",
+        "//src/Std/Do:PostCond",
+        "//src/Std/Do:PredTrans",
+        "//src/Std/Do:SPred",
+        "//src/Std/Do:Triple",
+        "//src/Std/Do:WP",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Http",
+    src = "Http.lean",
+    module = "Std.Http",
+    public_deps = ["//src/Std/Http:Server"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Std/Http/Test:Helpers"],
+)
+
+lean_core_module(
+    name = "Internal",
+    src = "Internal.lean",
+    module = "Std.Internal",
+    public_deps = [
+        ":Async",
+        ":Http",
+        "//src/Std/Internal:ForIn",
+        "//src/Std/Internal:Order",
+        "//src/Std/Internal:Parsec",
+        "//src/Std/Internal:Sat",
+        "//src/Std/Internal:UV",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Net",
+    src = "Net.lean",
+    module = "Std.Net",
+    public_deps = ["//src/Std/Net:Addr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sync",
+    src = "Sync.lean",
+    module = "Std.Sync",
+    public_deps = [
+        "//src/Std/Sync:Barrier",
+        "//src/Std/Sync:Basic",
+        "//src/Std/Sync:Broadcast",
+        "//src/Std/Sync:CancellationContext",
+        "//src/Std/Sync:CancellationToken",
+        "//src/Std/Sync:Channel",
+        "//src/Std/Sync:Mutex",
+        "//src/Std/Sync:Notify",
+        "//src/Std/Sync:RecursiveMutex",
+        "//src/Std/Sync:Semaphore",
+        "//src/Std/Sync:SharedMutex",
+        "//src/Std/Sync:StreamMap",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Tactic",
+    src = "Tactic.lean",
+    module = "Std.Tactic",
+    public_deps = [
+        "//src/Std/Tactic:BVDecide",
+        "//src/Std/Tactic:Do",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Time",
+    src = "Time.lean",
+    module = "Std.Time",
+    public_deps = [
+        "//src/Std/Time",
+        "//src/Std/Time/Zoned:Database",
+        "//src/Std/Time:Date",
+        "//src/Std/Time:DateTime",
+        "//src/Std/Time:Duration",
+        "//src/Std/Time:Format",
+        "//src/Std/Time:Notation",
+        "//src/Std/Time:Zoned",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "WP",
+    src = "WP.lean",
+    module = "Std.WP",
+    public_deps = [
+        "//src/Std/WP/Gadget:Assert",
+        "//src/Std/WP/Gadget:ForIn",
+        "//src/Std/WP:Automation",
+        "//src/Std/WP:Basic",
+        "//src/Std/WP:Conjunctive",
+        "//src/Std/WP:EPostSlot",
+        "//src/Std/WP:Frame",
+        "//src/Std/WP:Monad",
+        "//src/Std/WP:Tactic",
+        "//src/Std/WP:Triple",
+    ],
+    visibility = ["//visibility:public"],
+)

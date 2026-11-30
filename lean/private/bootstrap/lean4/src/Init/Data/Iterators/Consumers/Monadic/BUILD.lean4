@@ -1,0 +1,52 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Access",
+    src = "Access.lean",
+    module = "Init.Data.Iterators.Consumers.Monadic.Access",
+    public_deps = ["//src/Init/Data/Iterators:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Collect",
+    src = "Collect.lean",
+    module = "Init.Data.Iterators.Consumers.Monadic.Collect",
+    public_deps = [
+        ":Partial",
+        ":Total",
+        "//src/Init:Ext",
+        "//src/Init:WFExtrinsicFix",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Loop",
+    src = "Loop.lean",
+    module = "Init.Data.Iterators.Consumers.Monadic.Loop",
+    public_deps = [
+        ":Partial",
+        ":Total",
+        "//src/Init/Data/Iterators/Internal:LawfulMonadLiftFunction",
+        "//src/Init:WFExtrinsicFix",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:PropLemmas"],
+)
+
+lean_core_module(
+    name = "Partial",
+    src = "Partial.lean",
+    module = "Init.Data.Iterators.Consumers.Monadic.Partial",
+    public_deps = ["//src/Init/Data/Iterators:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Total",
+    src = "Total.lean",
+    module = "Init.Data.Iterators.Consumers.Monadic.Total",
+    public_deps = ["//src/Init/Data/Iterators:Basic"],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,1027 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "App",
+    src = "App.lean",
+    module = "Lean.Elab.App",
+    public_deps = [
+        ":Binders",
+        ":RecAppSyntax",
+        "//src/Lean/Meta/Tactic:ElimInfo",
+        "//src/Lean:IdentifierSuggestion",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":DeprecatedArg",
+        ":ErrorUtils",
+        "//src/Init:Omega",
+        "//src/Init/Data/List:MapIdx",
+    ],
+)
+
+lean_core_module(
+    name = "Arg",
+    src = "Arg.lean",
+    module = "Lean.Elab.Arg",
+    public_deps = [":Term"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "AssertExists",
+    src = "AssertExists.lean",
+    module = "Lean.Elab.AssertExists",
+    public_deps = [":Command"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Attributes",
+    src = "Attributes.lean",
+    module = "Lean.Elab.Attributes",
+    public_deps = [
+        ":Util",
+        "//src/Init/Data/Format:Macro",
+        "//src/Lean/Compiler:InitAttr",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Parser:Term"],
+)
+
+lean_core_module(
+    name = "AutoBound",
+    src = "AutoBound.lean",
+    module = "Lean.Elab.AutoBound",
+    public_deps = ["//src/Lean/Meta:Hint"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "AuxDef",
+    src = "AuxDef.lean",
+    module = "Lean.Elab.AuxDef",
+    public_deps = [":Command"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BinderPredicates",
+    src = "BinderPredicates.lean",
+    module = "Lean.Elab.BinderPredicates",
+    public_deps = [
+        ":MacroArgUtil",
+        "//src/Lean/Linter:MissingDocs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Binders",
+    src = "Binders.lean",
+    module = "Lean.Elab.Binders",
+    public_deps = [":Match"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Linter:Init"],
+)
+
+lean_core_module(
+    name = "BindersUtil",
+    src = "BindersUtil.lean",
+    meta_deps = [
+        "//src/Lean/Parser:Do",
+        "//src/Lean/Parser:Term",
+    ],
+    module = "Lean.Elab.BindersUtil",
+    public_deps = ["//src/Lean/Parser:Term"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Syntax"],
+)
+
+lean_core_module(
+    name = "BuiltinCommand",
+    src = "BuiltinCommand.lean",
+    module = "Lean.Elab.BuiltinCommand",
+    public_deps = [
+        ":Command",
+        ":Eval",
+        ":Open",
+        "//src/Lean/Meta:Reduce",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":AuxDef",
+        ":ConfigEval",
+        ":MacroRules",
+        "//src/Init/Data/Nat:Order",
+        "//src/Init/Data/Order:Lemmas",
+        "//src/Init/System:Platform",
+        "//src/Lean:DeprecatedModule",
+        "//src/Lean/Compiler/IR:CompilerM",
+        "//src/Lean/Elab/DeprecatedSyntax:Basic",
+        "//src/Lean/Linter:Deprecated",
+    ],
+)
+
+lean_core_module(
+    name = "BuiltinDo",
+    src = "BuiltinDo.lean",
+    module = "Lean.Elab.BuiltinDo",
+    public_deps = [
+        "//src/Lean/Elab/BuiltinDo:Basic",
+        "//src/Lean/Elab/BuiltinDo:For",
+        "//src/Lean/Elab/BuiltinDo:Forward",
+        "//src/Lean/Elab/BuiltinDo:If",
+        "//src/Lean/Elab/BuiltinDo:Jump",
+        "//src/Lean/Elab/BuiltinDo:Let",
+        "//src/Lean/Elab/BuiltinDo:Match",
+        "//src/Lean/Elab/BuiltinDo:MatchExpr",
+        "//src/Lean/Elab/BuiltinDo:Misc",
+        "//src/Lean/Elab/BuiltinDo:Repeat",
+        "//src/Lean/Elab/BuiltinDo:TryCatch",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "BuiltinEvalCommand",
+    src = "BuiltinEvalCommand.lean",
+    module = "Lean.Elab.BuiltinEvalCommand",
+    public_deps = [":MutualDef"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ErrorUtils",
+        "//src/Lean/Compiler:Options",
+        "//src/Lean/Meta:Reduce",
+    ],
+)
+
+lean_core_module(
+    name = "BuiltinNotation",
+    src = "BuiltinNotation.lean",
+    meta_deps = ["//src/Lean/Parser:Do"],
+    module = "Lean.Elab.BuiltinNotation",
+    public_deps = [
+        ":Binders",
+        ":Eval",
+        "//src/Lean/Compiler:ImplementedByAttr",
+        "//src/Lean:IdentifierSuggestion",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Compiler:BorrowedAnnotation"],
+)
+
+lean_core_module(
+    name = "BuiltinTerm",
+    src = "BuiltinTerm.lean",
+    module = "Lean.Elab.BuiltinTerm",
+    public_deps = [
+        ":Eval",
+        ":Open",
+        ":SetOption",
+        "//src/Lean/Meta:Diagnostics",
+        "//src/Lean/Meta:WrapInstance",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Compiler:NoncomputableAttr"],
+)
+
+lean_core_module(
+    name = "Calc",
+    src = "Calc.lean",
+    module = "Lean.Elab.Calc",
+    public_deps = [":App"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CheckTactic",
+    src = "CheckTactic.lean",
+    module = "Lean.Elab.CheckTactic",
+    public_deps = [
+        ":Command",
+        "//src/Lean/Elab/Tactic:ElabTerm",
+        "//src/Lean/Elab/Tactic:Meta",
+        "//src/Lean/Meta:CheckTactic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Coinductive",
+    src = "Coinductive.lean",
+    module = "Lean.Elab.Coinductive",
+    public_deps = [
+        "//src/Lean/Elab/PreDefinition:PartialFixpoint",
+        "//src/Lean/Elab/Tactic:Rewrite",
+        "//src/Lean/Linter:UnusedVariables",
+        "//src/Lean/Meta/Tactic:Simp",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Command",
+    src = "Command.lean",
+    meta_deps = ["//src/Lean/Parser:Command"],
+    module = "Lean.Elab.Command",
+    public_deps = [
+        ":Binders",
+        ":SetOption",
+        "//src/Lean/Elab/Command:Scope",
+        "//src/Lean/Linter:PersistentLintLog",
+        "//src/Lean/Meta:Diagnostics",
+        "//src/Lean/Parser:Command",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Elab/DeprecatedSyntax:Basic"],
+)
+
+lean_core_module(
+    name = "ComputedFields",
+    src = "ComputedFields.lean",
+    module = "Lean.Elab.ComputedFields",
+    public_deps = [
+        "//src/Lean/Compiler:ImplementedByAttr",
+        "//src/Lean/Elab/PreDefinition/WF:Eqns",
+        "//src/Lean/Meta/Constructions:CasesOn",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Compiler:ExternAttr"],
+)
+
+lean_core_module(
+    name = "Config",
+    src = "Config.lean",
+    module = "Lean.Elab.Config",
+    public_deps = ["//src/Lean/Meta:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ConfigEval",
+    src = "ConfigEval.lean",
+    module = "Lean.Elab.ConfigEval",
+    public_deps = [
+        "//src/Lean/Elab/ConfigEval:Basic",
+        "//src/Lean/Elab/ConfigEval:Commands",
+        "//src/Lean/Elab/ConfigEval:DeriveEvalConfigItem",
+        "//src/Lean/Elab/ConfigEval:DeriveEvalExpr",
+        "//src/Lean/Elab/ConfigEval:DeriveEvalTerm",
+        "//src/Lean/Elab/ConfigEval:Extra",
+        "//src/Lean/Elab/ConfigEval:Instances",
+        "//src/Lean/Elab/ConfigEval:MetaInstances",
+        "//src/Lean/Elab/ConfigEval:Types",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DeclModifiers",
+    src = "DeclModifiers.lean",
+    meta_deps = ["//src/Lean/Parser:Command"],
+    module = "Lean.Elab.DeclModifiers",
+    public_deps = [
+        "//src/Lean/DocString:Add",
+        "//src/Lean/Linter:Init",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DeclNameGen",
+    src = "DeclNameGen.lean",
+    module = "Lean.Elab.DeclNameGen",
+    public_deps = [":Command"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/String:Modify",
+    ],
+)
+
+lean_core_module(
+    name = "DeclUtil",
+    src = "DeclUtil.lean",
+    module = "Lean.Elab.DeclUtil",
+    public_deps = [
+        "//src/Lean/Meta:Check",
+        "//src/Lean/Parser:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Declaration",
+    src = "Declaration.lean",
+    module = "Lean.Elab.Declaration",
+    public_deps = [
+        ":MutualDef",
+        ":MutualInductive",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Compiler:ExternAttr"],
+)
+
+lean_core_module(
+    name = "DeclarationRange",
+    src = "DeclarationRange.lean",
+    module = "Lean.Elab.DeclarationRange",
+    public_deps = ["//src/Lean/Parser:Command"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DefView",
+    src = "DefView.lean",
+    module = "Lean.Elab.DefView",
+    public_deps = [
+        ":DeclNameGen",
+        ":DeclUtil",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DeprecatedArg",
+    src = "DeprecatedArg.lean",
+    module = "Lean.Elab.DeprecatedArg",
+    public_deps = [
+        "//src/Lean:EnvExtension",
+        "//src/Lean:Message",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Term",
+        "//src/Lean/Linter:Deprecated",
+    ],
+)
+
+lean_core_module(
+    name = "DeprecatedSyntax",
+    src = "DeprecatedSyntax.lean",
+    module = "Lean.Elab.DeprecatedSyntax",
+    public_deps = [
+        "//src/Lean/Elab/DeprecatedSyntax:Basic",
+        "//src/Lean/Elab/DeprecatedSyntax:FormatReplacement",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Deriving",
+    src = "Deriving.lean",
+    module = "Lean.Elab.Deriving",
+    public_deps = [
+        "//src/Lean/Elab/Deriving:BEq",
+        "//src/Lean/Elab/Deriving:Basic",
+        "//src/Lean/Elab/Deriving:DecEq",
+        "//src/Lean/Elab/Deriving:FromToJson",
+        "//src/Lean/Elab/Deriving:Hashable",
+        "//src/Lean/Elab/Deriving:Inhabited",
+        "//src/Lean/Elab/Deriving:LawfulBEq",
+        "//src/Lean/Elab/Deriving:Nonempty",
+        "//src/Lean/Elab/Deriving:Ord",
+        "//src/Lean/Elab/Deriving:ReflBEq",
+        "//src/Lean/Elab/Deriving:Repr",
+        "//src/Lean/Elab/Deriving:SizeOf",
+        "//src/Lean/Elab/Deriving:ToExpr",
+        "//src/Lean/Elab/Deriving:TypeName",
+        "//src/Lean/Elab/Deriving:Util",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Do",
+    src = "Do.lean",
+    module = "Lean.Elab.Do",
+    public_deps = [
+        "//src/Lean/Elab/Do:Basic",
+        "//src/Lean/Elab/Do:Control",
+        "//src/Lean/Elab/Do:InferControlInfo",
+        "//src/Lean/Elab/Do:Legacy",
+        "//src/Lean/Elab/Do:PatternVar",
+        "//src/Lean/Elab/Do:Switch",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DocString",
+    src = "DocString.lean",
+    module = "Lean.Elab.DocString",
+    public_deps = [
+        "//src/Lean/DocString:Markdown",
+        "//src/Lean/DocString:View",
+        "//src/Lean/Elab/Command:Scope",
+        "//src/Lean/Elab/Term:TermElabM",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean:BuiltinDocAttr",
+        "//src/Lean/DocString:Parser",
+        "//src/Lean/DocString:Syntax",
+    ],
+)
+
+lean_core_module(
+    name = "ElabRules",
+    src = "ElabRules.lean",
+    module = "Lean.Elab.ElabRules",
+    public_deps = [
+        ":AuxDef",
+        ":MacroArgUtil",
+        "//src/Lean/Elab/Do:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ErrorExplanation",
+    src = "ErrorExplanation.lean",
+    meta_deps = ["//src/Lean/Widget:UserWidget"],
+    module = "Lean.Elab.ErrorExplanation",
+    public_deps = ["//src/Lean/Widget:UserWidget"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ErrorUtils",
+    src = "ErrorUtils.lean",
+    module = "Lean.Elab.ErrorUtils",
+    public_deps = ["//src/Lean:Message"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Eval",
+    src = "Eval.lean",
+    module = "Lean.Elab.Eval",
+    public_deps = [
+        ":SyntheticMVars",
+        "//src/Lean/Meta:Eval",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Exception",
+    src = "Exception.lean",
+    module = "Lean.Elab.Exception",
+    public_deps = ["//src/Lean:Exception"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Extra",
+    src = "Extra.lean",
+    module = "Lean.Elab.Extra",
+    public_deps = [
+        ":App",
+        ":BuiltinNotation",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Frontend",
+    src = "Frontend.lean",
+    module = "Lean.Elab.Frontend",
+    public_deps = [
+        "//src/Lean/Language:Lean",
+        "//src/Lean/Server:References",
+        "//src/Lean/Util:Profiler",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/System:Platform",
+        "//src/Lean/Compiler:InitAttr",
+        "//src/Lean/Compiler:Options",
+        "//src/Lean/Linter:PersistentLintLog",
+        "//src/Lean/Util:ProfilerServer",
+    ],
+)
+
+lean_core_module(
+    name = "GenInjective",
+    src = "GenInjective.lean",
+    module = "Lean.Elab.GenInjective",
+    public_deps = [":Command"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:Injective",
+        "//src/Lean/Meta/Constructions:CtorIdx",
+    ],
+)
+
+lean_core_module(
+    name = "GuardMsgs",
+    src = "GuardMsgs.lean",
+    module = "Lean.Elab.GuardMsgs",
+    public_deps = [
+        ":Notation",
+        "//src/Lean/Server/CodeActions:Attr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Import",
+    src = "Import.lean",
+    meta_deps = ["//src/Lean/Parser:Module"],
+    module = "Lean.Elab.Import",
+    public_deps = [
+        "//src/Lean/Parser:Module",
+        "//src/Lean:DeprecatedModule",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/String:Modify",
+        "//src/Lean/Compiler:ModPkgExt",
+    ],
+)
+
+lean_core_module(
+    name = "Inductive",
+    src = "Inductive.lean",
+    module = "Lean.Elab.Inductive",
+    public_deps = [":MutualInductive"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InfoTree",
+    src = "InfoTree.lean",
+    module = "Lean.Elab.InfoTree",
+    public_deps = [
+        "//src/Lean/Elab/InfoTree:Main",
+        "//src/Lean/Elab/InfoTree:Types",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InfoTrees",
+    src = "InfoTrees.lean",
+    module = "Lean.Elab.InfoTrees",
+    public_deps = [":Command"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InheritDoc",
+    src = "InheritDoc.lean",
+    module = "Lean.Elab.InheritDoc",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/DocString:Markdown",
+        "//src/Lean/Elab/InfoTree:Main",
+    ],
+)
+
+lean_core_module(
+    name = "LetRec",
+    src = "LetRec.lean",
+    module = "Lean.Elab.LetRec",
+    public_deps = [":MutualDef"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Level",
+    src = "Level.lean",
+    module = "Lean.Elab.Level",
+    public_deps = [":AutoBound"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Macro",
+    src = "Macro.lean",
+    module = "Lean.Elab.Macro",
+    public_deps = [":MacroArgUtil"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MacroArgUtil",
+    src = "MacroArgUtil.lean",
+    module = "Lean.Elab.MacroArgUtil",
+    public_deps = [":Syntax"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MacroRules",
+    src = "MacroRules.lean",
+    module = "Lean.Elab.MacroRules",
+    public_deps = [
+        ":AuxDef",
+        ":Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Match",
+    src = "Match.lean",
+    module = "Lean.Elab.Match",
+    public_deps = [
+        ":BindersUtil",
+        ":PatternVar",
+        ":SyntheticMVars",
+        "//src/Lean/Elab/Quotation:Precheck",
+        "//src/Lean/Meta/Match",
+        "//src/Lean/Meta:GeneralizeVars",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Match:NamedPatterns",
+        "//src/Lean/Meta/Match:Value",
+    ],
+)
+
+lean_core_module(
+    name = "MatchAltView",
+    src = "MatchAltView.lean",
+    module = "Lean.Elab.MatchAltView",
+    public_deps = [":Term"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "MatchExpr",
+    src = "MatchExpr.lean",
+    module = "Lean.Elab.MatchExpr",
+    public_deps = [":Term"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Mixfix",
+    src = "Mixfix.lean",
+    module = "Lean.Elab.Mixfix",
+    public_deps = [":Attributes"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Syntax"],
+)
+
+lean_core_module(
+    name = "MutualDef",
+    src = "MutualDef.lean",
+    module = "Lean.Elab.MutualDef",
+    public_deps = [
+        "//src/Lean/Elab/Deriving:Basic",
+        "//src/Lean/Elab/PreDefinition:Main",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":ErrorUtils"],
+)
+
+lean_core_module(
+    name = "MutualInductive",
+    src = "MutualInductive.lean",
+    module = "Lean.Elab.MutualInductive",
+    public_deps = [
+        ":Coinductive",
+        "//src/Lean/Elab/Deriving:Basic",
+        "//src/Lean/Meta:Constructions",
+        "//src/Lean/Meta:MkIffOfInductiveProp",
+        "//src/Lean/Meta:SizeOf",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ComputedFields",
+        "//src/Init:Omega",
+        "//src/Init/Data/List:MapIdx",
+        "//src/Lean/Meta:IndPredBelow",
+        "//src/Lean/Meta:Injective",
+        "//src/Lean/Meta/Constructions:CtorElim",
+        "//src/Lean/Meta/Constructions:CtorIdx",
+    ],
+)
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    module = "Lean.Elab.Notation",
+    public_deps = [
+        ":AuxDef",
+        ":BuiltinNotation",
+        ":Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Open",
+    src = "Open.lean",
+    meta_deps = ["//src/Lean/Parser:Command"],
+    module = "Lean.Elab.Open",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Linter:AmbiguousOpen",
+        "//src/Lean/Linter:Deprecated",
+        "//src/Lean/Parser:Command",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Parallel",
+    src = "Parallel.lean",
+    module = "Lean.Elab.Parallel",
+    public_deps = [":Task"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ParseImportsFast",
+    src = "ParseImportsFast.lean",
+    module = "Lean.Elab.ParseImportsFast",
+    public_deps = ["//src/Lean/Parser:Module"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PatternVar",
+    src = "PatternVar.lean",
+    module = "Lean.Elab.PatternVar",
+    public_deps = [
+        ":Arg",
+        ":MatchAltView",
+        "//src/Init:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Nat/Internal:Linear",
+    ],
+)
+
+lean_core_module(
+    name = "PreDefinition",
+    src = "PreDefinition.lean",
+    module = "Lean.Elab.PreDefinition",
+    public_deps = [
+        "//src/Lean/Elab/PreDefinition:Basic",
+        "//src/Lean/Elab/PreDefinition:EqUnfold",
+        "//src/Lean/Elab/PreDefinition:Eqns",
+        "//src/Lean/Elab/PreDefinition:EqnsUtils",
+        "//src/Lean/Elab/PreDefinition:Main",
+        "//src/Lean/Elab/PreDefinition:MkInhabitant",
+        "//src/Lean/Elab/PreDefinition:Structural",
+        "//src/Lean/Elab/PreDefinition:WF",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Print",
+    src = "Print.lean",
+    module = "Lean.Elab.Print",
+    public_deps = [
+        ":Command",
+        "//src/Lean/Meta:Eqns",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/PrettyPrinter/Delaborator:Builtins"],
+)
+
+lean_core_module(
+    name = "Quotation",
+    src = "Quotation.lean",
+    module = "Lean.Elab.Quotation",
+    public_deps = [
+        ":Syntax",
+        "//src/Lean/Elab/Quotation:Precheck",
+        "//src/Lean/Elab/Quotation:Util",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RecAppSyntax",
+    src = "RecAppSyntax.lean",
+    module = "Lean.Elab.RecAppSyntax",
+    public_deps = ["//src/Lean:Expr"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/String:Substring"],
+)
+
+lean_core_module(
+    name = "Recall",
+    src = "Recall.lean",
+    module = "Lean.Elab.Recall",
+    public_deps = [
+        ":Command",
+        ":DeclUtil",
+        "//src/Lean/Meta/Tactic:TryThis",
+        "//src/Lean/PrettyPrinter:Delaborator",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RecommendedSpelling",
+    src = "RecommendedSpelling.lean",
+    module = "Lean.Elab.RecommendedSpelling",
+    public_deps = [":Command"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SetOption",
+    src = "SetOption.lean",
+    module = "Lean.Elab.SetOption",
+    public_deps = [
+        ":InfoTree",
+        "//src/Init:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StructInst",
+    src = "StructInst.lean",
+    module = "Lean.Elab.StructInst",
+    public_deps = [
+        ":App",
+        ":StructInstHint",
+        "//src/Lean/Meta:Structure",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StructInstHint",
+    src = "StructInstHint.lean",
+    module = "Lean.Elab.StructInstHint",
+    public_deps = ["//src/Lean/Meta:Hint"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/String:OrderInstances"],
+)
+
+lean_core_module(
+    name = "Structure",
+    src = "Structure.lean",
+    module = "Lean.Elab.Structure",
+    public_deps = [
+        ":MutualInductive",
+        "//src/Lean/Meta:Structure",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Syntax",
+    src = "Syntax.lean",
+    meta_deps = ["//src/Lean/Parser:Syntax"],
+    module = "Lean.Elab.Syntax",
+    public_deps = [
+        ":Command",
+        "//src/Lean/Parser:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/String:Modify",
+        "//src/Lean/Elab/DeprecatedSyntax:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "SyntheticMVars",
+    src = "SyntheticMVars.lean",
+    module = "Lean.Elab.SyntheticMVars",
+    public_deps = [
+        "//src/Init/Data/List/Sort:Basic",
+        "//src/Lean/Elab/Tactic:Basic",
+        "//src/Lean/Meta:AbstractNestedProofs",
+        "//src/Lean/Util:ForEachExpr",
+        "//src/Lean/Util:OccursCheck",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ErrorUtils",
+        "//src/Init/Data/List/Sort:Impl",
+    ],
+)
+
+lean_core_module(
+    name = "Tactic",
+    src = "Tactic.lean",
+    module = "Lean.Elab.Tactic",
+    public_deps = [
+        "//src/Lean/Elab/Tactic:AsAuxLemma",
+        "//src/Lean/Elab/Tactic:AutoTry",
+        "//src/Lean/Elab/Tactic:BVDecide",
+        "//src/Lean/Elab/Tactic:Basic",
+        "//src/Lean/Elab/Tactic:BoolToPropSimps",
+        "//src/Lean/Elab/Tactic:BuiltinTactic",
+        "//src/Lean/Elab/Tactic:Calc",
+        "//src/Lean/Elab/Tactic:Cbv",
+        "//src/Lean/Elab/Tactic:CbvSimproc",
+        "//src/Lean/Elab/Tactic:Change",
+        "//src/Lean/Elab/Tactic:Classical",
+        "//src/Lean/Elab/Tactic:Congr",
+        "//src/Lean/Elab/Tactic:Conv",
+        "//src/Lean/Elab/Tactic:Decide",
+        "//src/Lean/Elab/Tactic:Delta",
+        "//src/Lean/Elab/Tactic:DiscrTreeKey",
+        "//src/Lean/Elab/Tactic:Do",
+        "//src/Lean/Elab/Tactic:ElabTerm",
+        "//src/Lean/Elab/Tactic:Epr",
+        "//src/Lean/Elab/Tactic:ExposeNames",
+        "//src/Lean/Elab/Tactic:Ext",
+        "//src/Lean/Elab/Tactic:FalseOrByContra",
+        "//src/Lean/Elab/Tactic:Generalize",
+        "//src/Lean/Elab/Tactic:Grind",
+        "//src/Lean/Elab/Tactic:Guard",
+        "//src/Lean/Elab/Tactic:Impossible",
+        "//src/Lean/Elab/Tactic:Induction",
+        "//src/Lean/Elab/Tactic:Injection",
+        "//src/Lean/Elab/Tactic:Lets",
+        "//src/Lean/Elab/Tactic:LibrarySearch",
+        "//src/Lean/Elab/Tactic:Location",
+        "//src/Lean/Elab/Tactic:Match",
+        "//src/Lean/Elab/Tactic:Meta",
+        "//src/Lean/Elab/Tactic:Monotonicity",
+        "//src/Lean/Elab/Tactic:NormCast",
+        "//src/Lean/Elab/Tactic:Omega",
+        "//src/Lean/Elab/Tactic:RCases",
+        "//src/Lean/Elab/Tactic:Repeat",
+        "//src/Lean/Elab/Tactic:Rewrite",
+        "//src/Lean/Elab/Tactic:Rewrites",
+        "//src/Lean/Elab/Tactic:Rfl",
+        "//src/Lean/Elab/Tactic:Rwa",
+        "//src/Lean/Elab/Tactic:Show",
+        "//src/Lean/Elab/Tactic:ShowTerm",
+        "//src/Lean/Elab/Tactic:Simp",
+        "//src/Lean/Elab/Tactic:SimpArith",
+        "//src/Lean/Elab/Tactic:SimpTrace",
+        "//src/Lean/Elab/Tactic:Simpa",
+        "//src/Lean/Elab/Tactic:Simproc",
+        "//src/Lean/Elab/Tactic:SolveByElim",
+        "//src/Lean/Elab/Tactic:Split",
+        "//src/Lean/Elab/Tactic:Symm",
+        "//src/Lean/Elab/Tactic:TreeTacAttr",
+        "//src/Lean/Elab/Tactic:Try",
+        "//src/Lean/Elab/Tactic:Unfold",
+        "//src/Lean/Elab/Tactic:VCGen",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Task",
+    src = "Task.lean",
+    module = "Lean.Elab.Task",
+    public_deps = ["//src/Lean/Elab/Tactic:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Term",
+    src = "Term.lean",
+    module = "Lean.Elab.Term",
+    public_deps = [
+        ":DeclModifiers",
+        "//src/Lean/Elab/Term:TermElabM",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Time",
+    src = "Time.lean",
+    module = "Lean.Elab.Time",
+    public_deps = [":Command"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    all_deps = ["//src/Init:Prelude"],
+    meta_deps = ["//src/Lean/Parser:Command"],
+    module = "Lean.Elab.Util",
+    public_deps = [
+        "//src/Lean/Parser:Extension",
+        "//src/Lean:ExtraModUses",
+        "//src/Lean:KeyedDeclsAttribute",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean:BuiltinDocAttr"],
+)
+
+lean_core_module(
+    name = "WhereFinally",
+    src = "WhereFinally.lean",
+    module = "Lean.Elab.WhereFinally",
+    public_deps = ["//src/Lean/Parser:Term"],
+    visibility = ["//visibility:public"],
+)

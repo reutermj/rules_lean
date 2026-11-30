@@ -1,0 +1,88 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Annotated",
+    src = "Annotated.lean",
+    meta_deps = ["//src/Init/Grind:Annotated"],
+    module = "Lean.Fmt.Formatters.Init.Grind.Annotated",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Attr",
+    src = "Attr.lean",
+    meta_deps = ["//src/Init/Grind:Attr"],
+    module = "Lean.Fmt.Formatters.Init.Grind.Attr",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Interactive",
+    src = "Interactive.lean",
+    meta_deps = [
+        "//src/Init/Grind:Attr",
+        "//src/Init/Grind:Interactive",
+    ],
+    module = "Lean.Fmt.Formatters.Init.Grind.Interactive",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Init:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Lint",
+    src = "Lint.lean",
+    meta_deps = ["//src/Init/Grind:Lint"],
+    module = "Lean.Fmt.Formatters.Init.Grind.Lint",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Propagator",
+    src = "Propagator.lean",
+    meta_deps = ["//src/Init/Grind:Propagator"],
+    module = "Lean.Fmt.Formatters.Init.Grind.Propagator",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Init:Simproc",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Tactics",
+    src = "Tactics.lean",
+    meta_deps = ["//src/Init/Grind:Tactics"],
+    module = "Lean.Fmt.Formatters.Init.Grind.Tactics",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)

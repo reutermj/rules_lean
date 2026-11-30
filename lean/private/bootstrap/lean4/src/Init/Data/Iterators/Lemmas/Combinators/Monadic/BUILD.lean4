@@ -1,0 +1,105 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Append",
+    src = "Append.lean",
+    module = "Init.Data.Iterators.Lemmas.Combinators.Monadic.Append",
+    public_deps = [
+        "//src/Init/Data/Iterators/Combinators/Monadic:Append",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Collect",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+        "//src/Init/Data/List:Lemmas",
+        "//src/Init/Data/List:ToArray",
+    ],
+)
+
+lean_core_module(
+    name = "Attach",
+    src = "Attach.lean",
+    all_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:Attach"],
+    module = "Init.Data.Iterators.Lemmas.Combinators.Monadic.Attach",
+    public_deps = [
+        "//src/Init/Data/Iterators/Combinators/Monadic:Attach",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+        "//src/Init/Data/List:Attach",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Collect",
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Loop",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "FilterMap",
+    src = "FilterMap.lean",
+    all_deps = ["//src/Init/Data/Iterators/Consumers/Monadic:Collect"],
+    module = "Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap",
+    public_deps = [
+        "//src/Init/Data/Iterators/Combinators/Monadic:FilterMap",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+        "//src/Init/Data/List:Control",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:Bool",
+        "//src/Init/Data/Array:Monadic",
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Collect",
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Loop",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "FlatMap",
+    src = "FlatMap.lean",
+    all_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:FlatMap"],
+    module = "Init.Data.Iterators.Lemmas.Combinators.Monadic.FlatMap",
+    public_deps = [
+        "//src/Init/Data/Iterators/Combinators/Monadic:FlatMap",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":FilterMap",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Monadic",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Take",
+    src = "Take.lean",
+    module = "Init.Data.Iterators.Lemmas.Combinators.Monadic.Take",
+    public_deps = [
+        "//src/Init/Data/Iterators/Combinators/Monadic:Take",
+        "//src/Init/Data/Iterators/Consumers/Monadic:Collect",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Collect",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "ULift",
+    src = "ULift.lean",
+    module = "Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift",
+    public_deps = ["//src/Init/Data/Iterators/Combinators/Monadic:ULift"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Collect",
+        "//src/Init/Data/Iterators/Lemmas/Consumers/Monadic:Loop",
+        "//src/Init/Data/Iterators/Lemmas/Monadic:Basic",
+    ],
+)

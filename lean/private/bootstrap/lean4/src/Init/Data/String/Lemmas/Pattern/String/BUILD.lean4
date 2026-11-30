@@ -1,0 +1,69 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.String.Lemmas.Pattern.String.Basic",
+    public_deps = [
+        "//src/Init/Data/String/Lemmas/Pattern:Basic",
+        "//src/Init/Data/String/Pattern:String",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/ByteArray:Lemmas",
+        "//src/Init/Data/String:OrderInstances",
+        "//src/Init/Data/String/Lemmas:Basic",
+        "//src/Init/Data/String/Lemmas:Intercalate",
+        "//src/Init/Data/String/Lemmas:IsEmpty",
+        "//src/Init/Data/String/Lemmas:Splits",
+    ],
+)
+
+lean_core_module(
+    name = "ForwardPattern",
+    src = "ForwardPattern.lean",
+    all_deps = [
+        "//src/Init/Data/String/Pattern:String",
+        "//src/Init/Data/String/Slice:Pattern",
+    ],
+    module = "Init.Data.String.Lemmas.Pattern.String.ForwardPattern",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/String/Pattern:String",
+        "//src/Init/Data/String/Slice:Pattern",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/ByteArray:Lemmas",
+        "//src/Init/Data/String/Lemmas:Basic",
+        "//src/Init/Data/String/Lemmas/Pattern:Memcmp",
+        "//src/Init/Data/String/Lemmas/Pattern:Pred",
+    ],
+)
+
+lean_core_module(
+    name = "ForwardSearcher",
+    src = "ForwardSearcher.lean",
+    all_deps = [
+        "//src/Init/Data/String/Pattern:String",
+        "//src/Init/Data/String/Slice:Pattern",
+        "//src/Init/Data/String:Search",
+    ],
+    module = "Init.Data.String.Lemmas.Pattern.String.ForwardSearcher",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/String/Pattern:String",
+        "//src/Init/Data/String/Slice:Pattern",
+        "//src/Init/Data/String:Search",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/Iterators/Lemmas:Basic",
+        "//src/Init/Data/Iterators/Lemmas/Consumers:Collect",
+        "//src/Init/Data/String:OrderInstances",
+        "//src/Init/Data/String/Lemmas:Basic",
+        "//src/Init/Data/String/Lemmas:IsEmpty",
+        "//src/Init/Data/Vector:Lemmas",
+    ],
+)

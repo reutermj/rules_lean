@@ -1,0 +1,148 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Async.Basic",
+    public_deps = [
+        "//src/Init/Data/Range/Polymorphic:PRange",
+        "//src/Init/Data/Range:Basic",
+        "//src/Init/System:Promise",
+        "//src/Init:While",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ContextAsync",
+    src = "ContextAsync.lean",
+    module = "Std.Async.ContextAsync",
+    public_deps = [
+        ":Timer",
+        "//src/Std/Internal:UV",
+        "//src/Std/Sync:CancellationContext",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DNS",
+    src = "DNS.lean",
+    module = "Std.Async.DNS",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data:Function",
+        "//src/Std/Internal:UV",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "IO",
+    src = "IO.lean",
+    module = "Std.Async.IO",
+    public_deps = [":Select"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Process",
+    src = "Process.lean",
+    module = "Std.Async.Process",
+    public_deps = [
+        "//src/Std/Data:HashMap",
+        "//src/Std/Internal/UV:System",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Ord:UInt"],
+)
+
+lean_core_module(
+    name = "Select",
+    src = "Select.lean",
+    module = "Std.Async.Select",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data:Random",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/ByteArray:Extra",
+    ],
+)
+
+lean_core_module(
+    name = "Signal",
+    src = "Signal.lean",
+    module = "Std.Async.Signal",
+    public_deps = [
+        ":Select",
+        "//src/Std/Internal/UV:Signal",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "System",
+    src = "System.lean",
+    module = "Std.Async.System",
+    public_deps = [
+        "//src/Std/Data:HashMap",
+        "//src/Std/Internal/UV:System",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TCP",
+    src = "TCP.lean",
+    module = "Std.Async.TCP",
+    public_deps = [
+        ":Select",
+        "//src/Std/Internal/UV:TCP",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Timer",
+    src = "Timer.lean",
+    module = "Std.Async.Timer",
+    public_deps = [
+        ":Select",
+        "//src/Std/Internal/UV:Timer",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UDP",
+    src = "UDP.lean",
+    module = "Std.Async.UDP",
+    public_deps = [
+        ":Select",
+        "//src/Std/Internal/UV:UDP",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Watchdog",
+    src = "Watchdog.lean",
+    module = "Std.Async.Watchdog",
+    public_deps = [
+        "//src/Std/Internal/UV:Timer",
+        "//src/Std/Sync:CancellationContext",
+        "//src/Std:Time",
+    ],
+    visibility = ["//visibility:public"],
+)

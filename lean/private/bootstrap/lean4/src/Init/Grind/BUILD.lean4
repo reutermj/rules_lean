@@ -1,0 +1,277 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AC",
+    src = "AC.lean",
+    module = "Init.Grind.AC",
+    public_deps = [
+        "//src/Init/Data:Bool",
+        "//src/Init/Data:RArray",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Classical",
+        "//src/Init:LawfulBEqTactics",
+    ],
+)
+
+lean_core_module(
+    name = "Annotated",
+    src = "Annotated.lean",
+    module = "Init.Grind.Annotated",
+    public_deps = ["//src/Init:Notation"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Attr",
+    src = "Attr.lean",
+    module = "Init.Grind.Attr",
+    public_deps = ["//src/Init:Tactics"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Cases",
+    src = "Cases.lean",
+    module = "Init.Grind.Cases",
+    public_deps = [":Tactics"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Config",
+    src = "Config.lean",
+    module = "Init.Grind.Config",
+    public_deps = ["//src/Init:Core"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Ext",
+    src = "Ext.lean",
+    module = "Init.Grind.Ext",
+    public_deps = ["//src/Init:Ext"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "FieldNormNum",
+    src = "FieldNormNum.lean",
+    module = "Init.Grind.FieldNormNum",
+    public_deps = [
+        "//src/Init/Data/Rat:Basic",
+        "//src/Init/Grind/Ring:Field",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init/Data/Rat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Homo",
+    src = "Homo.lean",
+    module = "Init.Grind.Homo",
+    public_deps = [
+        "//src/Init/Grind/Homo:BitVec",
+        "//src/Init/Grind/Homo:Extra",
+        "//src/Init/Grind/Homo:Fin",
+        "//src/Init/Grind/Homo:ISize",
+        "//src/Init/Grind/Homo:Int16",
+        "//src/Init/Grind/Homo:Int32",
+        "//src/Init/Grind/Homo:Int64",
+        "//src/Init/Grind/Homo:Int8",
+        "//src/Init/Grind/Homo:UInt16",
+        "//src/Init/Grind/Homo:UInt32",
+        "//src/Init/Grind/Homo:UInt64",
+        "//src/Init/Grind/Homo:UInt8",
+        "//src/Init/Grind/Homo:USize",
+        "//src/Init/Sym:Lemmas",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Injective",
+    src = "Injective.lean",
+    module = "Init.Grind.Injective",
+    public_deps = [
+        "//src/Init/Data:Function",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Classical"],
+)
+
+lean_core_module(
+    name = "Interactive",
+    src = "Interactive.lean",
+    module = "Init.Grind.Interactive",
+    public_deps = [":Attr"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Lemmas",
+    src = "Lemmas.lean",
+    module = "Init.Grind.Lemmas",
+    public_deps = [
+        "//src/Init/Grind/Ring:Basic",
+        "//src/Init:GetElem",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:ByCases",
+        "//src/Init:Classical",
+        "//src/Init/Data:Bool",
+    ],
+)
+
+lean_core_module(
+    name = "Lint",
+    src = "Lint.lean",
+    module = "Init.Grind.Lint",
+    public_deps = ["//src/Init:Tactics"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Module",
+    src = "Module.lean",
+    module = "Init.Grind.Module",
+    public_deps = [
+        "//src/Init/Grind/Module:Basic",
+        "//src/Init/Grind/Module:Envelope",
+        "//src/Init/Grind/Module:NatModuleNorm",
+        "//src/Init/Grind/Module:OfNatModule",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Norm",
+    src = "Norm.lean",
+    module = "Init.Grind.Norm",
+    public_deps = [
+        "//src/Init/Data/BitVec:Bootstrap",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/Data/Int:Lemmas",
+        "//src/Init/Data/Int:Linear",
+        "//src/Init/Data/Int:Pow",
+        "//src/Init/Data/Rat:Lemmas",
+        "//src/Init/Data/Subtype:Basic",
+        "//src/Init/Grind/Ring:OfScientific",
+        "//src/Init:Omega",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:ByCases"],
+)
+
+lean_core_module(
+    name = "Order",
+    src = "Order.lean",
+    module = "Init.Grind.Order",
+    public_deps = ["//src/Init/Grind/Ordered:Ring"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Ext",
+        "//src/Init:Omega",
+        "//src/Init/Data/Int:LemmasAux",
+        "//src/Init/Grind/Ordered:Order",
+    ],
+)
+
+lean_core_module(
+    name = "Ordered",
+    src = "Ordered.lean",
+    module = "Init.Grind.Ordered",
+    public_deps = [
+        "//src/Init/Grind/Ordered:Field",
+        "//src/Init/Grind/Ordered:Int",
+        "//src/Init/Grind/Ordered:Linarith",
+        "//src/Init/Grind/Ordered:Module",
+        "//src/Init/Grind/Ordered:Order",
+        "//src/Init/Grind/Ordered:Rat",
+        "//src/Init/Grind/Ordered:Ring",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PP",
+    src = "PP.lean",
+    meta_deps = ["//src/Init/Data/String:Defs"],
+    module = "Init.Grind.PP",
+    public_deps = [
+        ":Tactics",
+        "//src/Init/Data/String:Defs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Propagator",
+    src = "Propagator.lean",
+    meta_deps = ["//src/Init:Meta"],
+    module = "Init.Grind.Propagator",
+    public_deps = [
+        "//src/Init:Meta",
+        "//src/Init:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Meta:Defs"],
+)
+
+lean_core_module(
+    name = "Ring",
+    src = "Ring.lean",
+    module = "Init.Grind.Ring",
+    public_deps = [
+        "//src/Init/Grind/Ring:Basic",
+        "//src/Init/Grind/Ring:CommSemiringAdapter",
+        "//src/Init/Grind/Ring:CommSolver",
+        "//src/Init/Grind/Ring:Envelope",
+        "//src/Init/Grind/Ring:Field",
+        "//src/Init/Grind/Ring:FieldSolver",
+        "//src/Init/Grind/Ring:IntSolver",
+        "//src/Init/Grind/Ring:Kronecker",
+        "//src/Init/Grind/Ring:OfScientific",
+        "//src/Init/Grind/Ring:Packed",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Tactics",
+    src = "Tactics.lean",
+    module = "Init.Grind.Tactics",
+    public_deps = [
+        ":Interactive",
+        "//src/Init:Core",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ToInt",
+    src = "ToInt.lean",
+    module = "Init.Grind.ToInt",
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    meta_deps = [":Tactics"],
+    module = "Init.Grind.Util",
+    public_deps = [
+        ":Tactics",
+        "//src/Init/Data:Cast",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Classical"],
+)

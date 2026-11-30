@@ -1,0 +1,37 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Time.Format.Basic",
+    public_deps = [
+        ":DateFormat",
+        ":Modifier",
+        "//src/Std/Time:Zoned",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/String:Search",
+        "//src/Init/Data/String:TakeDrop",
+    ],
+)
+
+lean_core_module(
+    name = "DateFormat",
+    src = "DateFormat.lean",
+    module = "Std.Time.Format.DateFormat",
+    public_deps = [
+        "//src/Init/Data/Vector:Extract",
+        "//src/Std/Time/Date/Unit:Weekday",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Modifier",
+    src = "Modifier.lean",
+    module = "Std.Time.Format.Modifier",
+    public_deps = ["//src/Std/Time:Zoned"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/String:Search"],
+)

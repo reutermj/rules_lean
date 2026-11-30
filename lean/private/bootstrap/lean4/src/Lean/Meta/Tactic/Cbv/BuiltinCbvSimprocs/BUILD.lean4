@@ -1,0 +1,45 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Array",
+    src = "Array.lean",
+    module = "Lean.Meta.Tactic.Cbv.BuiltinCbvSimprocs.Array",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:CbvSimproc",
+        "//src/Init:GetElem",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:LitValues",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Tactic/Cbv:CbvSimproc",
+        "//src/Lean/Meta/Tactic/Cbv:Util",
+    ],
+)
+
+lean_core_module(
+    name = "Core",
+    src = "Core.lean",
+    module = "Lean.Meta.Tactic.Cbv.BuiltinCbvSimprocs.Core",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:CbvSimproc",
+        "//src/Init/Sym:Lemmas",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Tactic/Cbv:CbvSimproc",
+    ],
+)
+
+lean_core_module(
+    name = "String",
+    src = "String.lean",
+    module = "Lean.Meta.Tactic.Cbv.BuiltinCbvSimprocs.String",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:CbvSimproc",
+        "//src/Init/Data/String:Csimp",
+        "//src/Lean/Meta/Sym:LitValues",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Tactic/Cbv:CbvSimproc",
+        "//src/Lean/Meta/Tactic/Cbv:Util",
+    ],
+)

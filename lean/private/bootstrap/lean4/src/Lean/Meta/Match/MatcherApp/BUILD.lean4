@@ -1,0 +1,26 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Meta.Match.MatcherApp.Basic",
+    public_deps = ["//src/Lean/Meta/Match:MatcherInfo"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Transform",
+    src = "Transform.lean",
+    module = "Lean.Meta.Match.MatcherApp.Transform",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Match:AltTelescopes",
+        "//src/Lean/Meta/Match:MatchEqsExt",
+        "//src/Lean/Meta:AppBuilder",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Tactic:Refl",
+        "//src/Lean/Meta/Tactic:Split",
+    ],
+)

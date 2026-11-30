@@ -1,0 +1,21 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "SInt",
+    src = "SInt.lean",
+    meta_deps = ["//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:SInt"],
+    module = "Lean.Fmt.Formatters.Lean.Meta.Tactic.Simp.BuiltinSimprocs.SInt",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "UInt",
+    src = "UInt.lean",
+    meta_deps = ["//src/Lean/Meta/Tactic/Simp/BuiltinSimprocs:UInt"],
+    module = "Lean.Fmt.Formatters.Lean.Meta.Tactic.Simp.BuiltinSimprocs.UInt",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

@@ -1,0 +1,55 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Drop",
+    src = "Drop.lean",
+    module = "Std.Data.Iterators.Combinators.Drop",
+    public_deps = ["//src/Std/Data/Iterators/Combinators/Monadic:Drop"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DropWhile",
+    src = "DropWhile.lean",
+    module = "Std.Data.Iterators.Combinators.DropWhile",
+    public_deps = ["//src/Std/Data/Iterators/Combinators/Monadic:DropWhile"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Monadic",
+    src = "Monadic.lean",
+    module = "Std.Data.Iterators.Combinators.Monadic",
+    public_deps = [
+        "//src/Std/Data/Iterators/Combinators/Monadic:Drop",
+        "//src/Std/Data/Iterators/Combinators/Monadic:DropWhile",
+        "//src/Std/Data/Iterators/Combinators/Monadic:StepSize",
+        "//src/Std/Data/Iterators/Combinators/Monadic:TakeWhile",
+        "//src/Std/Data/Iterators/Combinators/Monadic:Zip",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StepSize",
+    src = "StepSize.lean",
+    module = "Std.Data.Iterators.Combinators.StepSize",
+    public_deps = ["//src/Std/Data/Iterators/Combinators/Monadic:StepSize"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TakeWhile",
+    src = "TakeWhile.lean",
+    module = "Std.Data.Iterators.Combinators.TakeWhile",
+    public_deps = ["//src/Std/Data/Iterators/Combinators/Monadic:TakeWhile"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Zip",
+    src = "Zip.lean",
+    module = "Std.Data.Iterators.Combinators.Zip",
+    public_deps = ["//src/Std/Data/Iterators/Combinators/Monadic:Zip"],
+    visibility = ["//visibility:public"],
+)

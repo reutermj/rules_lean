@@ -1,0 +1,33 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Data.Iterators.Lemmas.Equivalence.Basic",
+    public_deps = [
+        ":HetT",
+        "//src/Init/Data/Iterators:Basic",
+        "//src/Init/Internal:Order",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "HetT",
+    src = "HetT.lean",
+    module = "Std.Data.Iterators.Lemmas.Equivalence.HetT",
+    public_deps = [
+        "//src/Init/Data/Iterators/Internal:LawfulMonadLiftFunction",
+        "//src/Init/Data/Iterators:PostconditionMonad",
+        "//src/Init:Classical",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StepCongr",
+    src = "StepCongr.lean",
+    module = "Std.Data.Iterators.Lemmas.Equivalence.StepCongr",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)

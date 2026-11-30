@@ -1,0 +1,106 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Reflect.Basic",
+    public_deps = [
+        "//src/Lean/Meta/Sym:SymM",
+        "//src/Lean/Meta/Tactic/BVDecide/Normalize:Basic",
+        "//src/Std/Data:HashMap",
+        "//src/Std/Tactic/BVDecide/Bitblast/BVExpr:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Data:RArray"],
+)
+
+lean_core_module(
+    name = "ReifiedBVExpr",
+    src = "ReifiedBVExpr.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Reflect.ReifiedBVExpr",
+    public_deps = [
+        ":Basic",
+        "//src/Std/Tactic/BVDecide:Reflect",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta:LitValues",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:LitValues",
+    ],
+)
+
+lean_core_module(
+    name = "ReifiedBVLogical",
+    src = "ReifiedBVLogical.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Reflect.ReifiedBVLogical",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ReifiedBVPred",
+        "//src/Std/Tactic/BVDecide:Reflect",
+    ],
+)
+
+lean_core_module(
+    name = "ReifiedBVPred",
+    src = "ReifiedBVPred.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Reflect.ReifiedBVPred",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ReifiedBVExpr",
+        "//src/Lean/Meta/Sym:InferType",
+    ],
+)
+
+lean_core_module(
+    name = "ReifiedLemmas",
+    src = "ReifiedLemmas.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Reflect.ReifiedLemmas",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ReifiedBVLogical",
+        ":ReifiedBVPred",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Std/Tactic/BVDecide:Reflect",
+    ],
+)
+
+lean_core_module(
+    name = "Reify",
+    src = "Reify.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Reflect.Reify",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ReifiedBVExpr",
+        ":ReifiedBVLogical",
+        ":ReifiedBVPred",
+        ":ReifiedLemmas",
+        "//src/Lean/Meta:AppBuilder",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:LitValues",
+        "//src/Lean/Meta/Sym/Simp:CongrInfo",
+        "//src/Lean/Util:SafeExponentiation",
+        "//src/Std/Tactic/BVDecide:Reflect",
+    ],
+)
+
+lean_core_module(
+    name = "SatAtBVLogical",
+    src = "SatAtBVLogical.lean",
+    module = "Lean.Meta.Tactic.BVDecide.Reflect.SatAtBVLogical",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ReifiedBVLogical",
+        ":Reify",
+        "//src/Lean/Meta/Sym:InferType",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Std/Tactic/BVDecide:Reflect",
+    ],
+)

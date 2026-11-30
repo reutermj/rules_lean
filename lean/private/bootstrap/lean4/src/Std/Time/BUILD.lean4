@@ -1,0 +1,94 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Date",
+    src = "Date.lean",
+    module = "Std.Time.Date",
+    public_deps = [
+        "//src/Std/Time/Date:Basic",
+        "//src/Std/Time/Date:PlainDate",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DateTime",
+    src = "DateTime.lean",
+    module = "Std.Time.DateTime",
+    public_deps = [
+        "//src/Std/Time/DateTime:PlainDateTime",
+        "//src/Std/Time/Zoned:ZoneRules",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Duration",
+    src = "Duration.lean",
+    module = "Std.Time.Duration",
+    public_deps = [
+        ":Date",
+        "//src/Init/Data/String:Basic",
+        "//src/Init/Data/String:Length",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Format",
+    src = "Format.lean",
+    all_deps = ["//src/Std/Time/Format:Basic"],
+    module = "Std.Time.Format",
+    public_deps = [
+        "//src/Std/Time/Format:Basic",
+        "//src/Std/Time/Notation:Spec",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Internal",
+    src = "Internal.lean",
+    module = "Std.Time.Internal",
+    public_deps = [
+        "//src/Std/Time/Internal:Bounded",
+        "//src/Std/Time/Internal:UnitVal",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    meta_deps = [
+        ":Format",
+        "//src/Init/Data/String:TakeDrop",
+    ],
+    module = "Std.Time.Notation",
+    public_deps = [":Format"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Time",
+    src = "Time.lean",
+    module = "Std.Time.Time",
+    public_deps = [
+        "//src/Std/Time/Time:Basic",
+        "//src/Std/Time/Time:HourMarker",
+        "//src/Std/Time/Time:PlainTime",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Zoned",
+    src = "Zoned.lean",
+    module = "Std.Time.Zoned",
+    public_deps = [
+        ":DateTime",
+        "//src/Std/Time/Zoned:Database",
+        "//src/Std/Time/Zoned:ZoneRules",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,322 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "AmbiguousOpen",
+    src = "AmbiguousOpen.lean",
+    module = "Lean.Linter.AmbiguousOpen",
+    public_deps = [
+        ":Init",
+        "//src/Lean:ResolveName",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Linter.Basic",
+    public_deps = [
+        ":Init",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Builtin",
+    src = "Builtin.lean",
+    module = "Lean.Linter.Builtin",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CheckUnivs",
+    src = "CheckUnivs.lean",
+    module = "Lean.Linter.CheckUnivs",
+    public_deps = [
+        ":Basic",
+        ":Util",
+        "//src/Lean/Util:CollectLevelParams",
+        "//src/Lean/Util:ForEachExpr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CodeQuality",
+    src = "CodeQuality.lean",
+    module = "Lean.Linter.CodeQuality",
+    public_deps = [
+        "//src/Lean/Linter/CodeQuality:Basic",
+        "//src/Lean/Linter/CodeQuality:Frontend",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Coe",
+    src = "Coe.lean",
+    all_deps = ["//src/Lean/Elab/Term:TermElabM"],
+    module = "Lean.Linter.Coe",
+    public_deps = [
+        "//src/Lean/Elab/InfoTree:Util",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Init"],
+)
+
+lean_core_module(
+    name = "ConstructorAsVariable",
+    src = "ConstructorAsVariable.lean",
+    module = "Lean.Linter.ConstructorAsVariable",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CoreInternal",
+    src = "CoreInternal.lean",
+    module = "Lean.Linter.CoreInternal",
+    public_deps = [":InternalModule"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "DefProp",
+    src = "DefProp.lean",
+    module = "Lean.Linter.DefProp",
+    public_deps = [
+        ":Basic",
+        ":Util",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Deprecated",
+    src = "Deprecated.lean",
+    module = "Lean.Linter.Deprecated",
+    public_deps = [
+        "//src/Lean/Meta:Basic",
+        "//src/Lean/Meta:Hint",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Init",
+        "//src/Init:Omega",
+        "//src/Init/Data/List:MapIdx",
+        "//src/Lean:ExtraModUses",
+        "//src/Lean/Elab/InfoTree:Main",
+        "//src/Std/Time:Format",
+        "//src/Std/Time:Zoned",
+    ],
+)
+
+lean_core_module(
+    name = "DocsOnAlt",
+    src = "DocsOnAlt.lean",
+    module = "Lean.Linter.DocsOnAlt",
+    public_deps = ["//src/Lean/Data:Options"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Init",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Elab/InfoTree:Util",
+        "//src/Lean/Parser:Syntax",
+    ],
+)
+
+lean_core_module(
+    name = "EnvLinter",
+    src = "EnvLinter.lean",
+    module = "Lean.Linter.EnvLinter",
+    public_deps = [
+        "//src/Lean/Linter/EnvLinter:Basic",
+        "//src/Lean/Linter/EnvLinter:Frontend",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Extra",
+    src = "Extra.lean",
+    module = "Lean.Linter.Extra",
+    public_deps = [
+        "//src/Lean/Linter/Extra:DupNamespace",
+        "//src/Lean/Linter/Extra:UnnecessarySeqFocus",
+        "//src/Lean/Linter/Extra:UnreachableTactic",
+        "//src/Lean/Linter/Extra:UnusedDecidableInType",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Fmt",
+    src = "Fmt.lean",
+    module = "Lean.Linter.Fmt",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Fmt:FmtM"],
+)
+
+lean_core_module(
+    name = "GlobalAttributeIn",
+    src = "GlobalAttributeIn.lean",
+    module = "Lean.Linter.GlobalAttributeIn",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Init",
+    src = "Init.lean",
+    module = "Lean.Linter.Init",
+    public_deps = [
+        "//src/Lean:EnvExtension",
+        "//src/Lean:MonadEnv",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data:Function"],
+)
+
+lean_core_module(
+    name = "InternalModule",
+    src = "InternalModule.lean",
+    module = "Lean.Linter.InternalModule",
+    public_deps = [
+        ":Basic",
+        ":Util",
+        "//src/Lean:PrivateName",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "List",
+    src = "List.lean",
+    module = "Lean.Linter.List",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab/InfoTree:Util",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":Init"],
+)
+
+lean_core_module(
+    name = "MissingDocs",
+    src = "MissingDocs.lean",
+    module = "Lean.Linter.MissingDocs",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta/Tactic/Simp:RegisterCommand",
+        "//src/Lean/Parser:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Omit",
+    src = "Omit.lean",
+    module = "Lean.Linter.Omit",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PersistentLintLog",
+    src = "PersistentLintLog.lean",
+    module = "Lean.Linter.PersistentLintLog",
+    public_deps = [
+        ":Init",
+        "//src/Lean/Elab:DeclarationRange",
+        "//src/Lean/Linter/CodeQuality:Basic",
+        "//src/Lean:Environment",
+        "//src/Lean:Message",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Sets",
+    src = "Sets.lean",
+    meta_deps = [
+        ":Init",
+        "//src/Lean/Elab:Command",
+    ],
+    module = "Lean.Linter.Sets",
+    public_deps = [
+        ":Init",
+        "//src/Init:Notation",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Lean/Data:KVMap"],
+)
+
+lean_core_module(
+    name = "TacticTypeCheck",
+    src = "TacticTypeCheck.lean",
+    module = "Lean.Linter.TacticTypeCheck",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Util",
+        "//src/Lean/Elab:Command",
+        "//src/Lean/Meta:Check",
+        "//src/Lean/Meta:Diagnostics",
+    ],
+)
+
+lean_core_module(
+    name = "UnusedSimpArgs",
+    src = "UnusedSimpArgs.lean",
+    module = "Lean.Linter.UnusedSimpArgs",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab/Tactic:Simp",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "UnusedVariables",
+    src = "UnusedVariables.lean",
+    module = "Lean.Linter.UnusedVariables",
+    public_deps = [
+        ":Util",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Linter.Util",
+    public_deps = [
+        ":Init",
+        "//src/Lean/Elab/InfoTree:Util",
+        "//src/Lean/Elab:Term",
+        "//src/Lean/Linter/CodeQuality:Basic",
+    ],
+    visibility = ["//visibility:public"],
+)

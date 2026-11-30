@@ -1,0 +1,157 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Attribute",
+    src = "Attribute.lean",
+    module = "Lean.Fmt.FmtM.Attribute",
+    public_deps = [
+        ":LineInfo",
+        "//src/Lean/Elab/InfoTree:Types",
+        "//src/Lean/Fmt/Core:Formatter",
+        "//src/Lean/Util:ShareCommon",
+        "//src/Lean:KeyedDeclsAttribute",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean:ExtraModUses",
+        "//src/Lean/Compiler:InitAttr",
+        "//src/Lean/Elab/InfoTree:Basic",
+        "//src/Lean/Fmt/Util:Module",
+    ],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    meta_deps = ["//src/Lean/Parser/Term:Basic"],
+    module = "Lean.Fmt.FmtM.Basic",
+    public_deps = [":Layouts"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Comments",
+        "//src/Init:Data",
+        "//src/Lean/Fmt/Util:RangeTree",
+    ],
+)
+
+lean_core_module(
+    name = "Comments",
+    src = "Comments.lean",
+    module = "Lean.Fmt.FmtM.Comments",
+    public_deps = [
+        ":Error",
+        ":LineInfo",
+        ":Primitives",
+        "//src/Init/Data/String:Hashable",
+        "//src/Lean/Data:Options",
+        "//src/Lean:Environment",
+        "//src/Lean:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Control:Basic",
+        "//src/Init/Data/String:OrderInstances",
+        "//src/Init/Data/String:Search",
+        "//src/Lean/Fmt/Util:RangeTree",
+        "//src/Std/Data/HashMap:AdditionalOperations",
+    ],
+)
+
+lean_core_module(
+    name = "CommonFormatters",
+    src = "CommonFormatters.lean",
+    meta_deps = [
+        "//src/Lean/Parser/Term:Basic",
+        "//src/Lean/Parser:Command",
+        "//src/Lean/Parser:Term",
+    ],
+    module = "Lean.Fmt.FmtM.CommonFormatters",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Parser/Term:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Init:While",
+    ],
+)
+
+lean_core_module(
+    name = "Error",
+    src = "Error.lean",
+    module = "Lean.Fmt.FmtM.Error",
+    public_deps = [
+        "//src/Init/Data/Format:Syntax",
+        "//src/Init/Data:ToString",
+        "//src/Lean/Fmt/Core:Basic",
+        "//src/Lean/Fmt/Core:Formatter",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Layouts",
+    src = "Layouts.lean",
+    module = "Lean.Fmt.FmtM.Layouts",
+    public_deps = [":Primitives"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Init:While",
+        "//src/Std/Data/Iterators/Combinators:StepSize",
+        "//src/Std/Data/Iterators/Producers:Range",
+    ],
+)
+
+lean_core_module(
+    name = "LineInfo",
+    src = "LineInfo.lean",
+    module = "Lean.Fmt.FmtM.LineInfo",
+    public_deps = [
+        ":Error",
+        "//src/Lean:Syntax",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Data:Slice",
+    ],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Fmt.FmtM.Main",
+    public_deps = [
+        ":Attribute",
+        ":Comments",
+        ":Error",
+        ":LineInfo",
+        "//src/Lean/Data:Position",
+        "//src/Lean/Language/Lean:Types",
+        "//src/Lean/Language/Lean:Util",
+        "//src/Lean:Environment",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Init/Data/String/Iter:Intercalate",
+        "//src/Init/System:Platform",
+        "//src/Lean/Fmt/Core:Formatter",
+        "//src/Lean/Fmt/Util:Module",
+        "//src/Lean/Fmt/Util:RangeTree",
+        "//src/Lean/Language:Lean",
+        "//src/Std/Data/HashMap:AdditionalOperations",
+        "//src/Std/Sync:Channel",
+    ],
+)
+
+lean_core_module(
+    name = "Primitives",
+    src = "Primitives.lean",
+    module = "Lean.Fmt.FmtM.Primitives",
+    public_deps = [":Attribute"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Range/Polymorphic:Iterators"],
+)

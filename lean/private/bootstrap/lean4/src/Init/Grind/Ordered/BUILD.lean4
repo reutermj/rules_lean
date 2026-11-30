@@ -1,0 +1,114 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Field",
+    src = "Field.lean",
+    module = "Init.Grind.Ordered.Field",
+    public_deps = [
+        ":Ring",
+        "//src/Init/Grind/Ring:Field",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Order",
+        "//src/Init:RCases",
+    ],
+)
+
+lean_core_module(
+    name = "Int",
+    src = "Int.lean",
+    module = "Init.Grind.Ordered.Int",
+    public_deps = [
+        ":Ring",
+        "//src/Init/GrindInstances/Ring:Int",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)
+
+lean_core_module(
+    name = "Linarith",
+    src = "Linarith.lean",
+    all_deps = [
+        "//src/Init/Data/Ord:Basic",
+        "//src/Init/Data:AC",
+    ],
+    module = "Init.Grind.Ordered.Linarith",
+    public_deps = [
+        ":Ring",
+        "//src/Init/Data/Int:Kernel",
+        "//src/Init/Data:Bool",
+        "//src/Init/Data:RArray",
+        "//src/Init/Grind/Ring:Field",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Order",
+        "//src/Init:LawfulBEqTactics",
+        "//src/Init:Omega",
+        "//src/Init:WFTactics",
+        "//src/Init/Data/Int:Repr",
+        "//src/Init/Data/Int/DivMod:Lemmas",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Module",
+    src = "Module.lean",
+    module = "Init.Grind.Ordered.Module",
+    public_deps = [
+        "//src/Init/Data/Order:Classes",
+        "//src/Init/Grind/Module:Basic",
+        "//src/Init:NotationExtra",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Order",
+        "//src/Init:ByCases",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Order",
+    src = "Order.lean",
+    module = "Init.Grind.Ordered.Order",
+    public_deps = [
+        "//src/Init/Data/Order:Classes",
+        "//src/Init/Grind:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Order:Lemmas"],
+)
+
+lean_core_module(
+    name = "Rat",
+    src = "Rat.lean",
+    module = "Init.Grind.Ordered.Rat",
+    public_deps = [
+        ":Ring",
+        "//src/Init/GrindInstances/Ring:Rat",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Ring",
+    src = "Ring.lean",
+    module = "Init.Grind.Ordered.Ring",
+    public_deps = [
+        ":Module",
+        "//src/Init/Grind/Ring:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Order",
+        "//src/Init:Omega",
+        "//src/Init:RCases",
+        "//src/Init/Data/Nat:Lemmas",
+    ],
+)

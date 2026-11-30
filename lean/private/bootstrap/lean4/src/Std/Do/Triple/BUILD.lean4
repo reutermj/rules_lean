@@ -1,0 +1,42 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Do.Triple.Basic",
+    public_deps = ["//src/Std/Do:WP"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SpecLemmas",
+    src = "SpecLemmas.lean",
+    module = "Std.Do.Triple.SpecLemmas",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/Iterators/Lemmas/Combinators:FilterMap",
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Init/Data/Slice:Array",
+        "//src/Init/Data/String:Defs",
+        "//src/Init/Data/String:Iterate",
+        "//src/Init/Data:Range",
+        "//src/Init/Internal/Order:While",
+        "//src/Init:While",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Iterators:Lemmas",
+        "//src/Init/Data/List:Impl",
+        "//src/Init/Data/List:Range",
+        "//src/Init/Data/List:TakeDrop",
+        "//src/Init/Data/List/Nat:Range",
+        "//src/Init/Data/List/Nat:TakeDrop",
+        "//src/Init/Data/Nat:Mod",
+        "//src/Init/Data/Range:Polymorphic",
+        "//src/Init/Data/Slice:Lemmas",
+        "//src/Init/Data/String:Termination",
+        "//src/Init/Data/String/Lemmas:Iterate",
+        "//src/Init/Data/String/Lemmas:Splits",
+    ],
+)

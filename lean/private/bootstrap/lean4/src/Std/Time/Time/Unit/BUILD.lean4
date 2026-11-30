@@ -1,0 +1,52 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Time.Time.Unit.Basic",
+    public_deps = [
+        ":Hour",
+        ":Millisecond",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Hour",
+    src = "Hour.lean",
+    module = "Std.Time.Time.Unit.Hour",
+    public_deps = [":Minute"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Millisecond",
+    src = "Millisecond.lean",
+    module = "Std.Time.Time.Unit.Millisecond",
+    public_deps = [":Nanosecond"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Minute",
+    src = "Minute.lean",
+    module = "Std.Time.Time.Unit.Minute",
+    public_deps = [":Second"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Nanosecond",
+    src = "Nanosecond.lean",
+    module = "Std.Time.Time.Unit.Nanosecond",
+    public_deps = ["//src/Std/Time:Internal"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Second",
+    src = "Second.lean",
+    module = "Std.Time.Time.Unit.Second",
+    public_deps = [":Nanosecond"],
+    visibility = ["//visibility:public"],
+)

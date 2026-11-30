@@ -1,0 +1,60 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Time.Zoned.Database.Basic",
+    public_deps = [
+        ":TzIf",
+        "//src/Std/Time/Zoned:ZoneRules",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":PosixTz"],
+)
+
+lean_core_module(
+    name = "PosixTz",
+    src = "PosixTz.lean",
+    module = "Std.Time.Zoned.Database.PosixTz",
+    public_deps = [
+        "//src/Std/Internal:Parsec",
+        "//src/Std/Time/Zoned:ZoneRules",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "TZdb",
+    src = "TZdb.lean",
+    module = "Std.Time.Zoned.Database.TZdb",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/String:TakeDrop"],
+)
+
+lean_core_module(
+    name = "TzIf",
+    src = "TzIf.lean",
+    module = "Std.Time.Zoned.Database.TzIf",
+    public_deps = [
+        "//src/Init/Data/Range/Polymorphic:Iterators",
+        "//src/Std/Internal:Parsec",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/ByteArray:Extra",
+        "//src/Init/Data/Int:Repr",
+    ],
+)
+
+lean_core_module(
+    name = "Windows",
+    src = "Windows.lean",
+    module = "Std.Time.Zoned.Database.Windows",
+    public_deps = [
+        ":Basic",
+        "//src/Init/Data/SInt:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:While"],
+)

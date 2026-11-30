@@ -1,0 +1,136 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Barrier",
+    src = "Barrier.lean",
+    module = "Std.Sync.Barrier",
+    public_deps = [":Mutex"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Sync.Basic",
+    public_deps = ["//src/Init/System:IO"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Broadcast",
+    src = "Broadcast.lean",
+    module = "Std.Sync.Broadcast",
+    public_deps = [
+        ":Mutex",
+        "//src/Init/Data:Queue",
+        "//src/Init/Data:Vector",
+        "//src/Std/Async:IO",
+        "//src/Std:Data",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CancellationContext",
+    src = "CancellationContext.lean",
+    module = "Std.Sync.CancellationContext",
+    public_deps = [
+        ":CancellationToken",
+        "//src/Init/Data/Ord:UInt",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "CancellationToken",
+    src = "CancellationToken.lean",
+    module = "Std.Sync.CancellationToken",
+    public_deps = [
+        ":Mutex",
+        "//src/Init/Data/ToString:Macro",
+        "//src/Init/Data:Queue",
+        "//src/Std/Async:Select",
+        "//src/Std:Data",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Channel",
+    src = "Channel.lean",
+    module = "Std.Sync.Channel",
+    public_deps = [
+        ":Mutex",
+        "//src/Init/Data:Queue",
+        "//src/Std/Async:IO",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Init/Data/Option:BasicAux",
+        "//src/Init/Data/Vector:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Mutex",
+    src = "Mutex.lean",
+    module = "Std.Sync.Mutex",
+    public_deps = [
+        ":Basic",
+        "//src/Init:While",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Notify",
+    src = "Notify.lean",
+    module = "Std.Sync.Notify",
+    public_deps = [
+        ":Mutex",
+        "//src/Init/Data:Queue",
+        "//src/Std/Async:Select",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "RecursiveMutex",
+    src = "RecursiveMutex.lean",
+    module = "Std.Sync.RecursiveMutex",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Semaphore",
+    src = "Semaphore.lean",
+    module = "Std.Sync.Semaphore",
+    public_deps = [
+        ":Mutex",
+        "//src/Init/Data:Queue",
+        "//src/Init/System:Promise",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SharedMutex",
+    src = "SharedMutex.lean",
+    module = "Std.Sync.SharedMutex",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "StreamMap",
+    src = "StreamMap.lean",
+    module = "Std.Sync.StreamMap",
+    public_deps = [
+        "//src/Init/Data:Queue",
+        "//src/Std/Async:IO",
+        "//src/Std:Data",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,9 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Do.SPred.Notation.Basic",
+    public_deps = ["//src/Std/Do/SPred"],
+    visibility = ["//visibility:public"],
+)

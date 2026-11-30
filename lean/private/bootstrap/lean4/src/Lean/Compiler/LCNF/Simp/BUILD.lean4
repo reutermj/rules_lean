@@ -1,0 +1,138 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Compiler.LCNF.Simp.Basic",
+    public_deps = ["//src/Lean/Compiler/LCNF:CompilerM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Config",
+    src = "Config.lean",
+    module = "Lean.Compiler.LCNF.Simp.Config",
+    public_deps = ["//src/Init:Core"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "ConstantFold",
+    src = "ConstantFold.lean",
+    module = "Lean.Compiler.LCNF.Simp.ConstantFold",
+    public_deps = [
+        "//src/Init/Data/UInt:Log2",
+        "//src/Lean/Compiler/LCNF:InferType",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data/UInt:Lemmas",
+        "//src/Lean/Compiler/LCNF:Util",
+    ],
+)
+
+lean_core_module(
+    name = "DefaultAlt",
+    src = "DefaultAlt.lean",
+    module = "Lean.Compiler.LCNF.Simp.DefaultAlt",
+    public_deps = [":SimpM"],
+    visibility = ["//visibility:public"],
+    deps = [":Used"],
+)
+
+lean_core_module(
+    name = "DiscrM",
+    src = "DiscrM.lean",
+    module = "Lean.Compiler.LCNF.Simp.DiscrM",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Compiler/LCNF:InferType",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "FunDeclInfo",
+    src = "FunDeclInfo.lean",
+    module = "Lean.Compiler.LCNF.Simp.FunDeclInfo",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Data/Format:Macro"],
+)
+
+lean_core_module(
+    name = "InlineCandidate",
+    src = "InlineCandidate.lean",
+    module = "Lean.Compiler.LCNF.Simp.InlineCandidate",
+    public_deps = [":SimpM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "InlineProj",
+    src = "InlineProj.lean",
+    module = "Lean.Compiler.LCNF.Simp.InlineProj",
+    public_deps = [":SimpM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "JpCases",
+    src = "JpCases.lean",
+    module = "Lean.Compiler.LCNF.Simp.JpCases",
+    public_deps = [
+        ":DiscrM",
+        "//src/Lean/Compiler/LCNF:DependsOn",
+        "//src/Lean/Compiler/LCNF:Internalize",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Compiler.LCNF.Simp.Main",
+    public_deps = [
+        ":ConstantFold",
+        ":DefaultAlt",
+        ":InlineCandidate",
+        ":InlineProj",
+        ":SimpValue",
+        ":Used",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SimpM",
+    src = "SimpM.lean",
+    module = "Lean.Compiler.LCNF.Simp.SimpM",
+    public_deps = [
+        ":Config",
+        ":FunDeclInfo",
+        ":JpCases",
+        "//src/Lean/Compiler/LCNF:AlphaEqv",
+        "//src/Lean/Compiler/LCNF:ElimDead",
+        "//src/Lean/Compiler/LCNF:PrettyPrinter",
+        "//src/Lean/Compiler/LCNF:Renaming",
+        "//src/Lean/Compiler:ImplementedByAttr",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "SimpValue",
+    src = "SimpValue.lean",
+    module = "Lean.Compiler.LCNF.Simp.SimpValue",
+    public_deps = [":SimpM"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Used",
+    src = "Used.lean",
+    module = "Lean.Compiler.LCNF.Simp.Used",
+    public_deps = [":SimpM"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Omega"],
+)

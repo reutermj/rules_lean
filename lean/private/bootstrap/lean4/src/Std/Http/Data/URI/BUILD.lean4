@@ -1,0 +1,65 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Std.Http.Data.URI.Basic",
+    public_deps = [
+        ":Encoding",
+        "//src/Init/Data/String:Length",
+        "//src/Init/Data/String:Search",
+        "//src/Std/Http:Internal",
+        "//src/Std:Net",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Data:ToString",
+        "//src/Std/Data/HashSet:Basic",
+    ],
+)
+
+lean_core_module(
+    name = "Config",
+    src = "Config.lean",
+    module = "Std.Http.Data.URI.Config",
+    public_deps = ["//src/Init/Data/Nat:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Encoding",
+    src = "Encoding.lean",
+    module = "Std.Http.Data.URI.Encoding",
+    public_deps = [
+        "//src/Init/Data/String:Basic",
+        "//src/Std/Http/Internal:Char",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Grind",
+        "//src/Init:While",
+        "//src/Init/Data/Array:Lemmas",
+        "//src/Init/Data/SInt:Lemmas",
+        "//src/Init/Data/String:Lossy",
+        "//src/Init/Data/UInt:Bitwise",
+        "//src/Init/Data/UInt:Lemmas",
+    ],
+)
+
+lean_core_module(
+    name = "Parser",
+    src = "Parser.lean",
+    module = "Std.Http.Data.URI.Parser",
+    public_deps = [
+        ":Basic",
+        ":Config",
+        "//src/Init/Data/String:Basic",
+        "//src/Std/Internal/Parsec:ByteArray",
+        "//src/Std/Internal:Parsec",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:While",
+        "//src/Init/Data/String:Search",
+    ],
+)

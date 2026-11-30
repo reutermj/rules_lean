@@ -1,0 +1,64 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Data",
+    src = "Data.lean",
+    module = "Lean.Fmt.Formatters.Std.Data",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Std/Data:DHashMap",
+        "//src/Lean/Fmt/Formatters/Std/Data:DTreeMap",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Do",
+    src = "Do.lean",
+    module = "Lean.Fmt.Formatters.Std.Do",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Std/Do:PostCond",
+        "//src/Lean/Fmt/Formatters/Std/Do:SPred",
+        "//src/Lean/Fmt/Formatters/Std/Do:Triple",
+        "//src/Lean/Fmt/Formatters/Std/Do:WP",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Internal",
+    src = "Internal.lean",
+    module = "Lean.Fmt.Formatters.Std.Internal",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Std/Internal:Order",
+        "//src/Lean/Fmt/Formatters/Std/Internal:Sat",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Tactic",
+    src = "Tactic.lean",
+    module = "Lean.Fmt.Formatters.Std.Tactic",
+    public_deps = ["//src/Lean/Fmt/Formatters/Std/Tactic:Do"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Time",
+    src = "Time.lean",
+    module = "Lean.Fmt.Formatters.Std.Time",
+    public_deps = ["//src/Lean/Fmt/Formatters/Std/Time:Notation"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "WP",
+    src = "WP.lean",
+    module = "Lean.Fmt.Formatters.Std.WP",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Std/WP:EStack",
+        "//src/Lean/Fmt/Formatters/Std/WP:Tactic",
+        "//src/Lean/Fmt/Formatters/Std/WP:Triple",
+    ],
+    visibility = ["//visibility:public"],
+)

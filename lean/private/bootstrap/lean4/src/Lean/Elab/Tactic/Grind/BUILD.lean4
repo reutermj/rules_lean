@@ -1,0 +1,402 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Anchor",
+    src = "Anchor.lean",
+    module = "Lean.Elab.Tactic.Grind.Anchor",
+    public_deps = ["//src/Lean/Meta/Tactic/Grind:Types"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Annotated",
+    src = "Annotated.lean",
+    module = "Lean.Elab.Tactic.Grind.Annotated",
+    public_deps = ["//src/Lean/Elab:Command"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init/Grind:Annotated",
+        "//src/Std/Time:Format",
+    ],
+)
+
+lean_core_module(
+    name = "BVDecide",
+    src = "BVDecide.lean",
+    module = "Lean.Elab.Tactic.Grind.BVDecide",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Lean/Elab/Tactic:BVDecide",
+        "//src/Lean/Meta/Tactic/BVDecide:Main",
+        "//src/Lean/Meta/Tactic/BVDecide:Normalize",
+        "//src/Lean/Meta/Tactic/Grind/BVDecide:Types",
+    ],
+)
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Lean.Elab.Tactic.Grind.Basic",
+    public_deps = [
+        "//src/Lean/Elab/Tactic:Basic",
+        "//src/Lean/Meta/Sym/DSimp:DSimpM",
+        "//src/Lean/Meta/Sym/Simp:SimpM",
+        "//src/Lean/Meta/Sym:Apply",
+        "//src/Lean/Meta/Sym:Util",
+        "//src/Lean/Meta/Tactic/Grind:Main",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Omega",
+        "//src/Lean/Elab/DeprecatedSyntax:Basic",
+        "//src/Lean/Meta/Tactic/Grind:Intro",
+    ],
+)
+
+lean_core_module(
+    name = "BuiltinTactic",
+    src = "BuiltinTactic.lean",
+    module = "Lean.Elab.Tactic.Grind.BuiltinTactic",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Anchor",
+        ":Config",
+        ":Param",
+        ":ShowState",
+        "//src/Lean/Elab/Tactic:RenameInaccessibles",
+        "//src/Lean/Meta/Tactic:ExposeNames",
+        "//src/Lean/Meta/Tactic:TryThis",
+        "//src/Lean/Meta/Tactic/Grind:EMatch",
+        "//src/Lean/Meta/Tactic/Grind:Internalize",
+        "//src/Lean/Meta/Tactic/Grind:Intro",
+        "//src/Lean/Meta/Tactic/Grind:PP",
+        "//src/Lean/Meta/Tactic/Grind:Solve",
+        "//src/Lean/Meta/Tactic/Grind:Split",
+        "//src/Lean/Meta/Tactic/Grind/AC:Eq",
+        "//src/Lean/Meta/Tactic/Grind/AC:PP",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:EqCnstr",
+        "//src/Lean/Meta/Tactic/Grind/Arith/CommRing:PP",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Cutsat:Search",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:PP",
+        "//src/Lean/Meta/Tactic/Grind/Arith/Linear:Search",
+    ],
+)
+
+lean_core_module(
+    name = "Cbv",
+    src = "Cbv.lean",
+    module = "Lean.Elab.Tactic.Grind.Cbv",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic/Cbv:Main",
+    ],
+)
+
+lean_core_module(
+    name = "Config",
+    src = "Config.lean",
+    module = "Lean.Elab.Tactic.Grind.Config",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:ConfigEval",
+        "//src/Lean/Linter:Deprecated",
+    ],
+)
+
+lean_core_module(
+    name = "DSimp",
+    src = "DSimp.lean",
+    module = "Lean.Elab.Tactic.Grind.DSimp",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        ":DSimprocDSL",
+        "//src/Lean/Meta/Sym/DSimp:DSimproc",
+        "//src/Lean/Meta/Sym/DSimp:Reduce",
+        "//src/Lean/Meta/Sym/DSimp:Rewrite",
+        "//src/Lean/Meta/Sym/DSimp:Variant",
+    ],
+)
+
+lean_core_module(
+    name = "DSimprocDSL",
+    src = "DSimprocDSL.lean",
+    module = "Lean.Elab.Tactic.Grind.DSimprocDSL",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Sym:DSimp",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Sym/DSimp:DSimprocDSL"],
+)
+
+lean_core_module(
+    name = "DSimprocDSLBuiltin",
+    src = "DSimprocDSLBuiltin.lean",
+    module = "Lean.Elab.Tactic.Grind.DSimprocDSLBuiltin",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":DSimprocDSL",
+        "//src/Init/Sym/DSimp:DSimprocDSL",
+        "//src/Lean/Meta/Sym/DSimp:DSimproc",
+        "//src/Lean/Meta/Sym/DSimp:EvalGround",
+        "//src/Lean/Meta/Sym/DSimp:Reduce",
+        "//src/Lean/Meta/Sym/DSimp:Rewrite",
+    ],
+)
+
+lean_core_module(
+    name = "Filter",
+    src = "Filter.lean",
+    module = "Lean.Elab.Tactic.Grind.Filter",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Tactic/Grind:Filter",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Have",
+    src = "Have.lean",
+    module = "Lean.Elab.Tactic.Grind.Have",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Elab:SyntheticMVars",
+        "//src/Lean/Meta/Tactic/Grind:Intro",
+        "//src/Lean/Meta/Tactic/Grind:MarkAccessible",
+        "//src/Lean/Meta/Tactic/Grind:Solve",
+    ],
+)
+
+lean_core_module(
+    name = "LetToHave",
+    src = "LetToHave.lean",
+    module = "Lean.Elab.Tactic.Grind.LetToHave",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:LetToHave",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+)
+
+lean_core_module(
+    name = "LiftLet",
+    src = "LiftLet.lean",
+    module = "Lean.Elab.Tactic.Grind.LiftLet",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Lean/Meta/Sym:InstantiateMVarsS",
+        "//src/Lean/Meta/Sym:LiftLet",
+        "//src/Lean/Meta/Tactic:Replace",
+    ],
+)
+
+lean_core_module(
+    name = "Lint",
+    src = "Lint.lean",
+    module = "Lean.Elab.Tactic.Grind.Lint",
+    public_deps = ["//src/Lean/Elab:Command"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Config",
+        "//src/Init/Grind:Lint",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+)
+
+lean_core_module(
+    name = "LintExceptions",
+    src = "LintExceptions.lean",
+    module = "Lean.Elab.Tactic.Grind.LintExceptions",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Lint",
+        "//src:Init",
+        "//src:Std",
+    ],
+)
+
+lean_core_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Lean.Elab.Tactic.Grind.Main",
+    public_deps = [
+        ":Config",
+        "//src/Lean/LibrarySuggestions:Basic",
+        "//src/Lean/Meta/Tactic/Grind:Main",
+        "//src/Lean/Meta/Tactic:TryThis",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Param",
+        "//src/Lean/Meta/Tactic/Grind:CollectParams",
+        "//src/Lean/Meta/Tactic/Grind:Finish",
+        "//src/Lean/Meta/Tactic/Grind:Parser",
+        "//src/Lean/Meta/Tactic/Grind:SimpUtil",
+    ],
+)
+
+lean_core_module(
+    name = "Norm",
+    src = "Norm.lean",
+    module = "Lean.Elab.Tactic.Grind.Norm",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Config",
+        "//src/Lean/Meta/Tactic/Grind:Main",
+        "//src/Lean/Meta/Tactic/Grind:NormSym",
+    ],
+)
+
+lean_core_module(
+    name = "Param",
+    src = "Param.lean",
+    module = "Lean.Elab.Tactic.Grind.Param",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Anchor",
+        "//src/Lean/Elab:SyntheticMVars",
+        "//src/Lean/Meta/Tactic/Grind:ForallProp",
+    ],
+)
+
+lean_core_module(
+    name = "RegisterSymDSimp",
+    src = "RegisterSymDSimp.lean",
+    module = "Lean.Elab.Tactic.Grind.RegisterSymDSimp",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":DSimprocDSL",
+        ":WithGrindTacticM",
+        "//src/Init/Sym/DSimp:DSimprocDSL",
+        "//src/Lean/Meta/Sym/DSimp:Variant",
+    ],
+)
+
+lean_core_module(
+    name = "RegisterSymSimp",
+    src = "RegisterSymSimp.lean",
+    module = "Lean.Elab.Tactic.Grind.RegisterSymSimp",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":SimprocDSL",
+        ":WithGrindTacticM",
+        "//src/Init/Sym/Simp:SimprocDSL",
+        "//src/Lean/Meta/Sym/Simp:Variant",
+    ],
+)
+
+lean_core_module(
+    name = "Rewrite",
+    src = "Rewrite.lean",
+    module = "Lean.Elab.Tactic.Grind.Rewrite",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        "//src/Lean/Elab:SyntheticMVars",
+        "//src/Lean/Meta/Tactic:Replace",
+        "//src/Lean/Meta/Tactic:Rewrite",
+    ],
+)
+
+lean_core_module(
+    name = "ShowState",
+    src = "ShowState.lean",
+    module = "Lean.Elab.Tactic.Grind.ShowState",
+    public_deps = [":Filter"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Lean/Meta/Tactic/Grind:EMatchTheoremParam",
+        "//src/Lean/Meta/Tactic/Grind:PP",
+        "//src/Lean/Meta/Tactic/Grind:Split",
+    ],
+)
+
+lean_core_module(
+    name = "SimprocDSL",
+    src = "SimprocDSL.lean",
+    module = "Lean.Elab.Tactic.Grind.SimprocDSL",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Meta/Sym/Simp:Discharger",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init/Sym/Simp:SimprocDSL"],
+)
+
+lean_core_module(
+    name = "SimprocDSLBuiltin",
+    src = "SimprocDSLBuiltin.lean",
+    module = "Lean.Elab.Tactic.Grind.SimprocDSLBuiltin",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":SimprocDSL",
+        "//src/Init/Sym/Simp:SimprocDSL",
+        "//src/Lean/Meta/Sym:Grind",
+        "//src/Lean/Meta/Sym/Simp:Arith",
+        "//src/Lean/Meta/Sym/Simp:ControlFlow",
+        "//src/Lean/Meta/Sym/Simp:EvalGround",
+        "//src/Lean/Meta/Sym/Simp:Forall",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Lean/Meta/Sym/Simp:Telescope",
+    ],
+)
+
+lean_core_module(
+    name = "Sym",
+    src = "Sym.lean",
+    module = "Lean.Elab.Tactic.Grind.Sym",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Basic",
+        ":SimprocDSL",
+        "//src/Lean/Elab:SyntheticMVars",
+        "//src/Lean/Elab/Tactic:Location",
+        "//src/Lean/Meta/Sym:Grind",
+        "//src/Lean/Meta/Sym/Simp:Attr",
+        "//src/Lean/Meta/Sym/Simp:ControlFlow",
+        "//src/Lean/Meta/Sym/Simp:EvalGround",
+        "//src/Lean/Meta/Sym/Simp:Forall",
+        "//src/Lean/Meta/Sym/Simp:Goal",
+        "//src/Lean/Meta/Sym/Simp:Rewrite",
+        "//src/Lean/Meta/Sym/Simp:Variant",
+        "//src/Lean/Meta/Tactic:Apply",
+    ],
+)
+
+lean_core_module(
+    name = "Trace",
+    src = "Trace.lean",
+    module = "Lean.Elab.Tactic.Grind.Trace",
+    public_deps = [":Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Config",
+        ":Param",
+        "//src/Lean/Meta/Sym:Grind",
+        "//src/Lean/Meta/Tactic:TryThis",
+        "//src/Lean/Meta/Tactic/Grind:CollectParams",
+        "//src/Lean/Meta/Tactic/Grind:Finish",
+    ],
+)
+
+lean_core_module(
+    name = "WithGrindTacticM",
+    src = "WithGrindTacticM.lean",
+    module = "Lean.Elab.Tactic.Grind.WithGrindTacticM",
+    public_deps = [
+        ":Basic",
+        "//src/Lean/Elab:Command",
+    ],
+    visibility = ["//visibility:public"],
+)

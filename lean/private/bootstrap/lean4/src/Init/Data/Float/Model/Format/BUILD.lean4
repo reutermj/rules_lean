@@ -1,0 +1,20 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Basic",
+    src = "Basic.lean",
+    module = "Init.Data.Float.Model.Format.Basic",
+    public_deps = [
+        "//src/Init/Data/Int:Basic",
+        "//src/Init/Data/Nat:Log2",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Valid",
+    src = "Valid.lean",
+    module = "Init.Data.Float.Model.Format.Valid",
+    public_deps = ["//src/Init/Data/Float/Model/Unpacked/Pack:Basic"],
+    visibility = ["//visibility:public"],
+)

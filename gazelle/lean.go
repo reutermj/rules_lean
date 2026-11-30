@@ -31,7 +31,11 @@ const (
 	// the BUILD file holding the directive.
 	moduleRootDirective = "lean_module_root"
 	// Overrides the package that holds the standard library, e.g. `@rules_lean//lean/stdlib`.
+	// `off` resolves `Init`, `Std` and `Lean` like any other module, for building Lean itself.
 	stdlibDirective = "lean_stdlib"
+	// Overrides the visibility of generated modules (space-separated labels). Default: the
+	// module root and its subpackages.
+	visibilityDirective = "lean_visibility"
 )
 
 // Import flag -> the `lean_module` attribute listing imports with that flag.
@@ -43,8 +47,11 @@ var stdlibRoots = map[string]bool{"Init": true, "Std": true, "Lean": true}
 type leanConfig struct {
 	// Repository-relative directory that module names are relative to.
 	moduleRoot string
-	// Package of the standard library targets.
+	// Package of the standard library targets, or "" to resolve standard library imports
+	// through the index.
 	stdlib string
+	// Visibility of generated modules; nil means the module root's subpackages.
+	visibility []string
 }
 
 type leanLang struct{}
@@ -59,7 +66,7 @@ func (*leanLang) RegisterFlags(*flag.FlagSet, string, *config.Config) {}
 func (*leanLang) CheckFlags(*flag.FlagSet, *config.Config) error { return nil }
 
 func (*leanLang) KnownDirectives() []string {
-	return []string{moduleRootDirective, stdlibDirective}
+	return []string{moduleRootDirective, stdlibDirective, visibilityDirective}
 }
 
 func getConfig(c *config.Config) *leanConfig {
@@ -88,7 +95,13 @@ func (*leanLang) Configure(c *config.Config, rel string, f *rule.File) {
 			case moduleRootDirective:
 				lc.moduleRoot = path.Join(rel, d.Value)
 			case stdlibDirective:
-				lc.stdlib = d.Value
+				if d.Value == "off" {
+					lc.stdlib = ""
+				} else {
+					lc.stdlib = d.Value
+				}
+			case visibilityDirective:
+				lc.visibility = strings.Fields(d.Value)
 			}
 		}
 	}
@@ -160,7 +173,11 @@ func (*leanLang) GenerateRules(args language.GenerateArgs) language.GenerateResu
 		} else {
 			r.SetAttr("is_module", false)
 		}
-		r.SetAttr("visibility", []string{"//" + lc.moduleRoot + ":__subpackages__"})
+		visibility := lc.visibility
+		if visibility == nil {
+			visibility = []string{"//" + lc.moduleRoot + ":__subpackages__"}
+		}
+		r.SetAttr("visibility", visibility)
 		res.Gen = append(res.Gen, r)
 		res.Imports = append(res.Imports, importsOf(header))
 	}
@@ -231,7 +248,7 @@ func (*leanLang) Resolve(c *config.Config, ix *resolve.RuleIndex, _ *repo.Remote
 	sort.Strings(modules)
 	for _, module := range modules {
 		var dep string
-		if root, _, _ := strings.Cut(module, "."); stdlibRoots[root] {
+		if root, _, _ := strings.Cut(module, "."); stdlibRoots[root] && lc.stdlib != "" {
 			dep = lc.stdlib + ":" + module
 		} else {
 			results := ix.FindRulesByImportWithConfig(c, resolve.ImportSpec{Lang: languageName, Imp: module}, languageName)

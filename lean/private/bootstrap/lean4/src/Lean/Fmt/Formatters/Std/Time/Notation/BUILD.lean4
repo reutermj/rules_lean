@@ -1,0 +1,11 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Spec",
+    src = "Spec.lean",
+    meta_deps = ["//src/Std/Time/Notation:Spec"],
+    module = "Lean.Fmt.Formatters.Std.Time.Notation.Spec",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

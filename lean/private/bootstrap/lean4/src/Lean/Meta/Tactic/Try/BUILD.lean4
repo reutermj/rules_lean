@@ -1,0 +1,13 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Collect",
+    src = "Collect.lean",
+    module = "Lean.Meta.Tactic.Try.Collect",
+    public_deps = [
+        "//src/Init:Try",
+        "//src/Lean/Meta/Tactic:FunIndCollect",
+        "//src/Lean/Meta/Tactic:LibrarySearch",
+    ],
+    visibility = ["//visibility:public"],
+)

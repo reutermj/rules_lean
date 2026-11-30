@@ -1,0 +1,293 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "BinderPredicates",
+    src = "BinderPredicates.lean",
+    meta_deps = ["//src/Init:BinderPredicates"],
+    module = "Lean.Fmt.Formatters.Init.BinderPredicates",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Term",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "ByCases",
+    src = "ByCases.lean",
+    meta_deps = ["//src/Init:ByCases"],
+    module = "Lean.Fmt.Formatters.Init.ByCases",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "CbvSimproc",
+    src = "CbvSimproc.lean",
+    meta_deps = ["//src/Init:CbvSimproc"],
+    module = "Lean.Fmt.Formatters.Init.CbvSimproc",
+    public_deps = [
+        ":Simproc",
+        "//src/Lean/Fmt/FmtM:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Conv",
+    src = "Conv.lean",
+    meta_deps = ["//src/Init:Conv"],
+    module = "Lean.Fmt.Formatters.Init.Conv",
+    public_deps = [
+        ":Tactics",
+        "//src/Lean/Fmt/FmtM:Basic",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Core",
+    src = "Core.lean",
+    meta_deps = ["//src/Init:Core"],
+    module = "Lean.Fmt.Formatters.Init.Core",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Data",
+    src = "Data.lean",
+    module = "Lean.Fmt.Formatters.Init.Data",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init/Data:Array",
+        "//src/Lean/Fmt/Formatters/Init/Data:BitVec",
+        "//src/Lean/Fmt/Formatters/Init/Data:Format",
+        "//src/Lean/Fmt/Formatters/Init/Data:Int",
+        "//src/Lean/Fmt/Formatters/Init/Data:List",
+        "//src/Lean/Fmt/Formatters/Init/Data:Range",
+        "//src/Lean/Fmt/Formatters/Init/Data:SInt",
+        "//src/Lean/Fmt/Formatters/Init/Data:ToString",
+        "//src/Lean/Fmt/Formatters/Init/Data:UInt",
+        "//src/Lean/Fmt/Formatters/Init/Data:Vector",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Ext",
+    src = "Ext.lean",
+    meta_deps = ["//src/Init:Ext"],
+    module = "Lean.Fmt.Formatters.Init.Ext",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "GetElem",
+    src = "GetElem.lean",
+    meta_deps = ["//src/Init:GetElem"],
+    module = "Lean.Fmt.Formatters.Init.GetElem",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Grind",
+    src = "Grind.lean",
+    module = "Lean.Fmt.Formatters.Init.Grind",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init/Grind:Annotated",
+        "//src/Lean/Fmt/Formatters/Init/Grind:Attr",
+        "//src/Lean/Fmt/Formatters/Init/Grind:Interactive",
+        "//src/Lean/Fmt/Formatters/Init/Grind:Lint",
+        "//src/Lean/Fmt/Formatters/Init/Grind:Propagator",
+        "//src/Lean/Fmt/Formatters/Init/Grind:Tactics",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Guard",
+    src = "Guard.lean",
+    meta_deps = ["//src/Init:Guard"],
+    module = "Lean.Fmt.Formatters.Init.Guard",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "MacroTrace",
+    src = "MacroTrace.lean",
+    meta_deps = ["//src/Init:MacroTrace"],
+    module = "Lean.Fmt.Formatters.Init.MacroTrace",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Meta",
+    src = "Meta.lean",
+    meta_deps = ["//src/Init:Meta"],
+    module = "Lean.Fmt.Formatters.Init.Meta",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Notation",
+    src = "Notation.lean",
+    meta_deps = ["//src/Init:Notation"],
+    module = "Lean.Fmt.Formatters.Init.Notation",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Term",
+    ],
+)
+
+lean_core_module(
+    name = "NotationExtra",
+    src = "NotationExtra.lean",
+    meta_deps = [
+        "//src/Init:Notation",
+        "//src/Init:NotationExtra",
+    ],
+    module = "Lean.Fmt.Formatters.Init.NotationExtra",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Term",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Init:While",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "RCases",
+    src = "RCases.lean",
+    meta_deps = ["//src/Init:RCases"],
+    module = "Lean.Fmt.Formatters.Init.RCases",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Simproc",
+    src = "Simproc.lean",
+    meta_deps = [
+        "//src/Init:Simproc",
+        "//src/Lean/Parser:Command",
+    ],
+    module = "Lean.Fmt.Formatters.Init.Simproc",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Sym",
+    src = "Sym.lean",
+    module = "Lean.Fmt.Formatters.Init.Sym",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Init/Sym:DSimp",
+        "//src/Lean/Fmt/Formatters/Init/Sym:Simp",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "System",
+    src = "System.lean",
+    module = "Lean.Fmt.Formatters.Init.System",
+    public_deps = ["//src/Lean/Fmt/Formatters/Init/System:IO"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Tactics",
+    src = "Tactics.lean",
+    meta_deps = ["//src/Init:Tactics"],
+    module = "Lean.Fmt.Formatters.Init.Tactics",
+    public_deps = [
+        "//src/Lean/Fmt/FmtM:Basic",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Term",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "TacticsExtra",
+    src = "TacticsExtra.lean",
+    meta_deps = ["//src/Init:TacticsExtra"],
+    module = "Lean.Fmt.Formatters.Init.TacticsExtra",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Try",
+    src = "Try.lean",
+    meta_deps = ["//src/Init:Try"],
+    module = "Lean.Fmt.Formatters.Init.Try",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "WFTactics",
+    src = "WFTactics.lean",
+    meta_deps = ["//src/Init:WFTactics"],
+    module = "Lean.Fmt.Formatters.Init.WFTactics",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)

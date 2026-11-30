@@ -1,0 +1,155 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "Data",
+    src = "Data.lean",
+    module = "Lean.Fmt.Formatters.Lean.Data",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Data:Html",
+        "//src/Lean/Fmt/Formatters/Lean/Data:Json",
+        "//src/Lean/Fmt/Formatters/Lean/Data:Options",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Elab",
+    src = "Elab.lean",
+    module = "Lean.Fmt.Formatters.Lean.Elab",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Elab:AuxDef",
+        "//src/Lean/Fmt/Formatters/Lean/Elab:ConfigEval",
+        "//src/Lean/Fmt/Formatters/Lean/Elab:Quotation",
+        "//src/Lean/Fmt/Formatters/Lean/Elab:Tactic",
+        "//src/Lean/Fmt/Formatters/Lean/Elab:Term",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Exception",
+    src = "Exception.lean",
+    meta_deps = ["//src/Lean:Exception"],
+    module = "Lean.Fmt.Formatters.Lean.Exception",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "LabelAttribute",
+    src = "LabelAttribute.lean",
+    meta_deps = [
+        "//src/Lean/Parser:Command",
+        "//src/Lean:LabelAttribute",
+    ],
+    module = "Lean.Fmt.Formatters.Lean.LabelAttribute",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/Init:Data",
+        "//src/Lean/Fmt/FmtM:CommonFormatters",
+    ],
+)
+
+lean_core_module(
+    name = "Linter",
+    src = "Linter.lean",
+    module = "Lean.Fmt.Formatters.Lean.Linter",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Linter:EnvLinter",
+        "//src/Lean/Fmt/Formatters/Lean/Linter:Sets",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Message",
+    src = "Message.lean",
+    meta_deps = ["//src/Lean:Message"],
+    module = "Lean.Fmt.Formatters.Lean.Message",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "Meta",
+    src = "Meta.lean",
+    module = "Lean.Fmt.Formatters.Lean.Meta",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Meta:Sym",
+        "//src/Lean/Fmt/Formatters/Lean/Meta:Tactic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Parser",
+    src = "Parser.lean",
+    module = "Lean.Fmt.Formatters.Lean.Parser",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Attr",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Basic",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Command",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Do",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Extra",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Level",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Module",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:StrInterpolation",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Syntax",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Tactic",
+        "//src/Lean/Fmt/Formatters/Lean/Parser:Term",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PostprocessTraces",
+    src = "PostprocessTraces.lean",
+    module = "Lean.Fmt.Formatters.Lean.PostprocessTraces",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/PostprocessTraces:PostprocessTracesCommand",
+        "//src/Lean/Fmt/Formatters/Lean/PostprocessTraces:StoredTraces",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "PrettyPrinter",
+    src = "PrettyPrinter.lean",
+    module = "Lean.Fmt.Formatters.Lean.PrettyPrinter",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/PrettyPrinter:Delaborator"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Server",
+    src = "Server.lean",
+    module = "Lean.Fmt.Formatters.Lean.Server",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Server:Test"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Util",
+    src = "Util.lean",
+    module = "Lean.Fmt.Formatters.Lean.Util",
+    public_deps = [
+        "//src/Lean/Fmt/Formatters/Lean/Util:Reprove",
+        "//src/Lean/Fmt/Formatters/Lean/Util:TestExtern",
+        "//src/Lean/Fmt/Formatters/Lean/Util:Trace",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Widget",
+    src = "Widget.lean",
+    module = "Lean.Fmt.Formatters.Lean.Widget",
+    public_deps = ["//src/Lean/Fmt/Formatters/Lean/Widget:Commands"],
+    visibility = ["//visibility:public"],
+)

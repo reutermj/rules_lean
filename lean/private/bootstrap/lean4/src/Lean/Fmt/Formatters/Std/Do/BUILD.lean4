@@ -1,0 +1,35 @@
+load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
+
+lean_core_module(
+    name = "PostCond",
+    src = "PostCond.lean",
+    meta_deps = ["//src/Std/Do:PostCond"],
+    module = "Lean.Fmt.Formatters.Std.Do.PostCond",
+    public_deps = ["//src/Lean/Fmt/FmtM:Basic"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/Init:Data"],
+)
+
+lean_core_module(
+    name = "SPred",
+    src = "SPred.lean",
+    module = "Lean.Fmt.Formatters.Std.Do.SPred",
+    public_deps = ["//src/Lean/Fmt/Formatters/Std/Do/SPred:Notation"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "Triple",
+    src = "Triple.lean",
+    module = "Lean.Fmt.Formatters.Std.Do.Triple",
+    public_deps = ["//src/Lean/Fmt/Formatters/Std/Do/Triple:Basic"],
+    visibility = ["//visibility:public"],
+)
+
+lean_core_module(
+    name = "WP",
+    src = "WP.lean",
+    module = "Lean.Fmt.Formatters.Std.Do.WP",
+    public_deps = ["//src/Lean/Fmt/Formatters/Std/Do/WP:Basic"],
+    visibility = ["//visibility:public"],
+)
