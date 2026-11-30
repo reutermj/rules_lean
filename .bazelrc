@@ -1,0 +1,5 @@
+build --incompatible_strict_action_env
+
+# Machine-local settings, e.g.
+#   common --repo_env=RULES_LEAN_LEAN4_PATH=/path/to/lean4
+try-import %workspace%/user.bazelrc

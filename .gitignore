@@ -1,3 +1,6 @@
 # Bazel convenience symlinks (bazel-bin, bazel-out, etc.)
 # https://bazel.build/remote/output-directories#layout
 bazel-*
+
+# Machine-local Bazel settings
+user.bazelrc

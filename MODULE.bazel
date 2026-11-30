@@ -2,3 +2,32 @@ module(
     name = "rules_lean",
     version = "0.0.1",
 )
+
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_cc", version = "0.2.28")
+
+# C dependencies of the Lean runtime (`src/runtime`).
+bazel_dep(name = "gmp", version = "6.3.0.bcr.5")
+bazel_dep(name = "libuv", version = "1.48.0.bcr.2")
+bazel_dep(name = "mimalloc", version = "3.5.3.bcr.2")
+bazel_dep(name = "openssl", version = "3.5.9.bcr.1")
+
+lean_source = use_repo_rule("//lean/private:lean_source.bzl", "lean_source")
+
+# Set `--repo_env=RULES_LEAN_LEAN4_PATH=/path/to/lean4` to build from a local
+# checkout instead, e.g. while iterating on compiler changes.
+lean_source(
+    name = "lean4",
+    build_file = "//lean/private/bootstrap:lean4.BUILD.bazel",
+    sha256 = "eda3bd7320a986984fc46e6097c36fe2ee782feeceae91f02bf6ae95e31da2a4",
+    strip_prefix = "lean4-3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7",
+    urls = ["https://github.com/leanprover/lean4/archive/3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7.tar.gz"],
+)
+
+bazel_dep(name = "llvm", version = "0.8.27", dev_dependency = True)
+
+register_toolchains(
+    "@llvm//toolchain:all",
+    dev_dependency = True,
+)

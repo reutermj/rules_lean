@@ -1,0 +1,17 @@
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+# Regression test: embedding the Lean runtime in a program that also links
+# mimalloc must not produce duplicate symbols or a second allocator instance.
+cc_test(
+    name = "embed_test",
+    srcs = ["embed_test.c"],
+    # The runtime uses the local-exec TLS model, which is only valid in
+    # executables (as with upstream's `leanrt`).
+    linkstatic = True,
+    deps = [
+        "@lean4//:stage0_lean_h",
+        "@lean4//:stage0_leanrt",
+        "@lean4//:stage0_stdlib_Init",
+        "@mimalloc",
+    ],
+)
