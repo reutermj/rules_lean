@@ -1,15 +1,16 @@
 # BUILD overlay for the Lean 4 source tree (https://github.com/leanprover/lean4).
 #
-# Builds the stage0 compiler: the C++ runtime/kernel from `stage0/src` plus the
-# committed C output of the stage0 standard library in `stage0/stdlib`. The flags
-# mirror upstream's CMake build (`stage0/src/CMakeLists.txt`, `stage0/src/stdlib.make.in`)
-# but compile and link with the Bazel-registered C/C++ toolchain instead of the
-# clang bundled with Lean releases.
+# Bootstraps the Lean compiler:
+#
+# - stage0: the C++ runtime/kernel from `stage0/src` plus the committed C output of the stage0
+#   standard library in `stage0/stdlib`.
+# - stage1: `src/Init`, `src/Std` and `src/Lean` compiled module by module with the stage0
+#   compiler, linked with the C++ runtime/kernel from `src`.
 
-load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
-load("@bazel_skylib//rules:write_file.bzl", "write_file")
-load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_lean//lean/private:lean_module.bzl", "lean_module")
+load("@rules_lean//lean/private/bootstrap:lean4_modules.bzl", "LEAN4_MODULES")
+load("@rules_lean//lean/private/bootstrap:lean_cpp.bzl", "LEANC_COPTS", "lean_cpp_stage")
 load(":version.bzl", "LEAN_VERSION_MAJOR", "LEAN_VERSION_MINOR", "LEAN_VERSION_PATCH")
 
 package(default_visibility = ["//visibility:public"])
@@ -17,25 +18,6 @@ package(default_visibility = ["//visibility:public"])
 licenses(["notice"])
 
 exports_files(["LICENSE"])
-
-_STAGE0 = "stage0/src"
-
-_LEAN_VERSION_STRING = "%s.%s.%s-pre" % (LEAN_VERSION_MAJOR, LEAN_VERSION_MINOR, LEAN_VERSION_PATCH)
-
-# The olean header embeds the githash and refuses to load oleans written by a
-# different one. Every olean a stage0 `lean` reads is also written by it, so any
-# fixed value is consistent; upstream leaves it empty for non-Lake stage0 builds.
-_STAGE0_GITHASH = ""
-
-expand_template(
-    name = "stage0_config_h",
-    out = _STAGE0 + "/include/lean/config.h",
-    substitutions = {
-        "@LEAN_MIMALLOC@": "#define LEAN_MIMALLOC",
-        "@LEAN_IS_STAGE0@": "#define LEAN_IS_STAGE0 1",
-    },
-    template = _STAGE0 + "/config.h.in",
-)
 
 # Target triples as reported by upstream release builds (`System.Platform.target`).
 _PLATFORM_TARGETS = {
@@ -60,184 +42,21 @@ _VERSION_SUBSTITUTIONS = {
     "@LEAN_VERSION_PATCH@": LEAN_VERSION_PATCH,
     "@LEAN_VERSION_IS_RELEASE@": "0",
     "@LEAN_SPECIAL_VERSION_DESC@": "",
-    "@LEAN_VERSION_STRING@": _LEAN_VERSION_STRING,
+    "@LEAN_VERSION_STRING@": "%s.%s.%s-pre" % (LEAN_VERSION_MAJOR, LEAN_VERSION_MINOR, LEAN_VERSION_PATCH),
     "@LEAN_MANUAL_ROOT@": "",
 }
 
-expand_template(
-    name = "stage0_version_h",
-    out = _STAGE0 + "/include/lean/version.h",
-    substitutions = select({
-        ":is_" + name: _VERSION_SUBSTITUTIONS | {"@LEAN_PLATFORM_TARGET@": triple}
-        for name, (_, _, triple) in _PLATFORM_TARGETS.items()
-    }),
-    template = _STAGE0 + "/version.h.in",
-)
+_VERSION_SUBSTITUTIONS_FOR_PLATFORM = select({
+    ":is_" + name: _VERSION_SUBSTITUTIONS | {"@LEAN_PLATFORM_TARGET@": triple}
+    for name, (_, _, triple) in _PLATFORM_TARGETS.items()
+})
 
-expand_template(
-    name = "stage0_githash_h",
-    out = _STAGE0 + "/githash.h",
-    substitutions = {"@GIT_SHA1@": _STAGE0_GITHASH},
-    template = _STAGE0 + "/githash.h.in",
-)
+# The olean header embeds the githash, and upstream leaves it empty for builds that are not
+# driven by Lake. Every stage reads oleans written by the previous stage, so all stages must
+# agree on it.
+_GITHASH = ""
 
-# `leanc` flags baked into the binary. Bazel drives C compilation and linking
-# itself, so the compiler must not advertise host-specific flags.
-expand_template(
-    name = "stage0_ffi_cpp",
-    out = _STAGE0 + "/util/ffi_gen.cpp",
-    substitutions = {
-        "@LEANC_EXTRA_CC_FLAGS@": "",
-        "@LEANC_INTERNAL_FLAGS@": "",
-        "@LEANC_STATIC_LINKER_FLAGS@": "",
-        "@LEANC_SHARED_LINKER_FLAGS@": "",
-        "@LEAN_EXTRA_LINKER_FLAGS@": "",
-        "@LEANC_INTERNAL_LINKER_FLAGS@": "",
-    },
-    template = _STAGE0 + "/util/ffi.cpp",
-)
-
-# `lean.h` includes `<lean/mimalloc.h>`, which upstream copies from its vendored
-# mimalloc. Forward to the mimalloc library in the module graph instead, so Lean
-# code and the runtime agree with every other mimalloc user in the program.
-write_file(
-    name = "stage0_mimalloc_h",
-    out = _STAGE0 + "/include/lean/mimalloc.h",
-    content = [
-        "#pragma once",
-        "#include <mimalloc.h>",
-        "",
-    ],
-)
-
-# `lean.h` and friends, as seen by Lean-generated C code.
-cc_library(
-    name = "stage0_lean_h",
-    hdrs = glob([_STAGE0 + "/include/lean/*.h"]) + [
-        ":stage0_config_h",
-        ":stage0_mimalloc_h",
-        ":stage0_version_h",
-    ],
-    includes = [_STAGE0 + "/include"],
-    deps = ["@mimalloc//:mimalloc-api"],
-)
-
-# Flags shared by all C++ in stage0/src (CMAKE_CXX_FLAGS for a Release build).
-_STAGE0_CXXOPTS = [
-    "-std=c++20",
-    "-DLEAN_MMAP",
-    "-DLEAN_USE_GMP",
-    "-ffp-contract=off",
-    "-DLEAN_MULTI_THREAD",
-    "-DLEAN_BUILD_TYPE=\"Release\"",
-    "-DLEAN_EXPORTING",
-    "-D__CLANG__",
-    "-ftls-model=initial-exec",
-    "-fvisibility=hidden",
-    "-fvisibility-inlines-hidden",
-    "-O3",
-    "-DNDEBUG",
-]
-
-cc_library(
-    name = "stage0_cpp_headers",
-    hdrs = glob(
-        [_STAGE0 + "/**/*.h"],
-        exclude = [_STAGE0 + "/include/lean/*.h"],
-    ) + [":stage0_githash_h"],
-    includes = [_STAGE0],
-    deps = [
-        ":stage0_lean_h",
-        # `runtime/mpz.h` includes `gmp.h`.
-        "@gmp",
-    ],
-)
-
-# Upstream's runtime/mimalloc.cpp compiles a private copy of mimalloc into the
-# runtime; rules_lean replaces it so the runtime links the shared mimalloc
-# library instead (see the header of the replacement file for the differences).
-cc_library(
-    name = "stage0_mimalloc",
-    srcs = ["@rules_lean//lean/private/bootstrap:mimalloc_bcr.cpp"],
-    copts = _STAGE0_CXXOPTS + ["-ftls-model=local-exec"],
-    deps = [
-        ":stage0_cpp_headers",
-        "@mimalloc",
-    ],
-    alwayslink = True,
-)
-
-cc_library(
-    name = "stage0_leanrt",
-    srcs = glob(
-        [
-            _STAGE0 + "/runtime/*.cpp",
-            _STAGE0 + "/runtime/uv/*.cpp",
-        ],
-        exclude = [_STAGE0 + "/runtime/mimalloc.cpp"],
-    ),
-    # Only ever linked into executables, so the cheaper local-exec TLS model
-    # applies (see `leanrt` in stage0/src/runtime/CMakeLists.txt).
-    copts = _STAGE0_CXXOPTS + ["-ftls-model=local-exec"],
-    linkopts = [
-        "-pthread",
-        "-ldl",
-        "-lm",
-        "-lrt",
-    ],
-    deps = [
-        ":stage0_cpp_headers",
-        ":stage0_mimalloc",
-        "@libuv",
-        "@openssl//:crypto",
-        "@openssl//:ssl",
-    ],
-    # Init's C code and the runtime reference each other, so archive order
-    # alone cannot satisfy the linker.
-    alwayslink = True,
-)
-
-cc_library(
-    name = "stage0_leancpp",
-    srcs = glob([
-        _STAGE0 + "/util/*.cpp",
-        _STAGE0 + "/kernel/*.cpp",
-        _STAGE0 + "/library/*.cpp",
-        _STAGE0 + "/library/constructions/*.cpp",
-    ], exclude = [
-        _STAGE0 + "/util/ffi.cpp",
-        _STAGE0 + "/util/shell.cpp",
-    ]) + [":stage0_ffi_cpp"],
-    copts = _STAGE0_CXXOPTS,
-    deps = [":stage0_cpp_headers"],
-    alwayslink = True,
-)
-
-cc_library(
-    name = "stage0_leanshell",
-    srcs = [
-        _STAGE0 + "/initialize/init.cpp",
-        _STAGE0 + "/util/shell.cpp",
-    ],
-    copts = _STAGE0_CXXOPTS,
-    deps = [":stage0_cpp_headers"],
-    alwayslink = True,
-)
-
-# Flags `leanc` uses for Lean-generated C (see stage0/src/bin/leanc.in and
-# LEANC_OPTS in stage0/src/lean.mk.in).
-_LEANC_COPTS = [
-    "-fstack-clash-protection",
-    "-ffp-contract=off",
-    "-fdata-sections",
-    "-ffunction-sections",
-    "-fvisibility=hidden",
-    "-O3",
-    "-DNDEBUG",
-    "-DLEAN_EXPORTING",
-    # Generated code is not written to be warning-free.
-    "-w",
-]
+# stage0 ##########################################################################################
 
 [
     cc_library(
@@ -245,7 +64,7 @@ _LEANC_COPTS = [
         srcs = glob([
             "stage0/stdlib/%s/**/*.c" % pkg,
         ]) + ["stage0/stdlib/%s.c" % pkg],
-        copts = _LEANC_COPTS,
+        copts = LEANC_COPTS,
         deps = [":stage0_lean_h"],
         alwayslink = True,
     )
@@ -256,22 +75,38 @@ _LEANC_COPTS = [
     ]
 ]
 
-cc_binary(
-    name = "stage0_lean",
-    srcs = [_STAGE0 + "/shell/lean.cpp"],
-    copts = _STAGE0_CXXOPTS,
-    # The IR interpreter resolves natively compiled declarations by symbol
-    # name in the running executable.
-    linkopts = [
-        "-rdynamic",
-        "-Wl,--gc-sections",
-    ],
-    deps = [
-        ":stage0_leancpp",
-        ":stage0_leanrt",
-        ":stage0_leanshell",
+lean_cpp_stage(
+    stage = "stage0",
+    src_dir = "stage0/src",
+    githash = _GITHASH,
+    is_stage0 = True,
+    stdlib = [
         ":stage0_stdlib_Init",
         ":stage0_stdlib_Lean",
         ":stage0_stdlib_Std",
     ],
+    version_substitutions = _VERSION_SUBSTITUTIONS_FOR_PLATFORM,
+)
+
+# stage1 ##########################################################################################
+
+[
+    lean_module(
+        name = module,
+        src = src,
+        compiler = ":stage0_lean",
+        lean_h = ":stage1_lean_h",
+        module = module,
+        deps = {":" + dep: kind for dep, kind in imports.items()},
+    )
+    for module, (src, imports) in LEAN4_MODULES.items()
+]
+
+lean_cpp_stage(
+    stage = "stage1",
+    src_dir = "src",
+    githash = _GITHASH,
+    is_stage0 = False,
+    stdlib = [":" + module for module in LEAN4_MODULES],
+    version_substitutions = _VERSION_SUBSTITUTIONS_FOR_PLATFORM,
 )

@@ -1,0 +1,225 @@
+"""C/C++ targets shared by every bootstrap stage of the Lean compiler.
+
+The flags mirror upstream's CMake build (`src/CMakeLists.txt`, `src/runtime/CMakeLists.txt`,
+`src/stdlib.make.in`) but compile and link with the Bazel-registered C/C++ toolchain instead of
+the clang bundled with Lean releases.
+"""
+
+load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
+load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# CMAKE_CXX_FLAGS for a Release build.
+_CXXOPTS = [
+    "-std=c++20",
+    "-DLEAN_MMAP",
+    "-DLEAN_USE_GMP",
+    "-ffp-contract=off",
+    "-DLEAN_MULTI_THREAD",
+    "-DLEAN_BUILD_TYPE=\"Release\"",
+    "-DLEAN_EXPORTING",
+    "-D__CLANG__",
+    "-ftls-model=initial-exec",
+    "-fvisibility=hidden",
+    "-fvisibility-inlines-hidden",
+    "-O3",
+    "-DNDEBUG",
+]
+
+# Flags `leanc` uses for Lean-generated C (src/bin/leanc.in and LEANC_OPTS in src/lean.mk.in).
+LEANC_COPTS = [
+    "-fstack-clash-protection",
+    "-ffp-contract=off",
+    "-fdata-sections",
+    "-ffunction-sections",
+    "-fvisibility=hidden",
+    "-O3",
+    "-DNDEBUG",
+    "-DLEAN_EXPORTING",
+    # Generated code is not written to be warning-free.
+    "-w",
+]
+
+def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions, stdlib):
+    """Declares the headers, runtime, kernel and `lean` executable of one bootstrap stage.
+
+    Targets are named `<stage>_<part>`, e.g. `stage0_leanrt` and `stage0_lean`.
+
+    Args:
+      stage: Target name prefix, e.g. "stage0".
+      src_dir: Directory holding this stage's C++ sources, e.g. "stage0/src" or "src".
+      is_stage0: Whether `LEAN_IS_STAGE0` is set, which changes option defaults in
+        `stdlib_flags.h`.
+      githash: Value embedded as `LEAN_GITHASH`.
+      version_substitutions: `expand_template` substitutions (or a `select` of them) for
+        `version.h.in`.
+      stdlib: Labels providing the compiled C of `Init`, `Std` and `Lean` for this stage.
+    """
+    expand_template(
+        name = stage + "_config_h",
+        out = src_dir + "/include/lean/config.h",
+        substitutions = {
+            "@LEAN_MIMALLOC@": "#define LEAN_MIMALLOC",
+            "@LEAN_IS_STAGE0@": "#define LEAN_IS_STAGE0 %d" % (1 if is_stage0 else 0),
+        },
+        template = src_dir + "/config.h.in",
+    )
+
+    expand_template(
+        name = stage + "_version_h",
+        out = src_dir + "/include/lean/version.h",
+        substitutions = version_substitutions,
+        template = src_dir + "/version.h.in",
+    )
+
+    expand_template(
+        name = stage + "_githash_h",
+        out = src_dir + "/githash.h",
+        substitutions = {"@GIT_SHA1@": githash},
+        template = src_dir + "/githash.h.in",
+    )
+
+    # `leanc` flags baked into the binary. Bazel drives C compilation and linking itself, so the
+    # compiler must not advertise host-specific flags.
+    expand_template(
+        name = stage + "_ffi_cpp",
+        out = src_dir + "/util/ffi_gen.cpp",
+        substitutions = {
+            "@LEANC_EXTRA_CC_FLAGS@": "",
+            "@LEANC_INTERNAL_FLAGS@": "",
+            "@LEANC_STATIC_LINKER_FLAGS@": "",
+            "@LEANC_SHARED_LINKER_FLAGS@": "",
+            "@LEAN_EXTRA_LINKER_FLAGS@": "",
+            "@LEANC_INTERNAL_LINKER_FLAGS@": "",
+        },
+        template = src_dir + "/util/ffi.cpp",
+    )
+
+    # `lean.h` includes `<lean/mimalloc.h>`, which upstream copies from its vendored mimalloc.
+    # Forward to the mimalloc library in the module graph instead, so Lean code and the runtime
+    # agree with every other mimalloc user in the program
+    # (docs/issues/mimalloc-symbol-collision.md).
+    write_file(
+        name = stage + "_mimalloc_h",
+        out = src_dir + "/include/lean/mimalloc.h",
+        content = [
+            "#pragma once",
+            "#include <mimalloc.h>",
+            "",
+        ],
+    )
+
+    # `lean.h` and friends, as seen by Lean-generated C code.
+    cc_library(
+        name = stage + "_lean_h",
+        hdrs = native.glob([src_dir + "/include/lean/*.h"]) + [
+            ":%s_config_h" % stage,
+            ":%s_mimalloc_h" % stage,
+            ":%s_version_h" % stage,
+        ],
+        includes = [src_dir + "/include"],
+        deps = ["@mimalloc//:mimalloc-api"],
+    )
+
+    cc_library(
+        name = stage + "_cpp_headers",
+        hdrs = native.glob(
+            [src_dir + "/**/*.h"],
+            exclude = [src_dir + "/include/lean/*.h"],
+        ) + [":%s_githash_h" % stage],
+        includes = [src_dir],
+        deps = [
+            ":%s_lean_h" % stage,
+            # `runtime/mpz.h` includes `gmp.h`.
+            "@gmp",
+        ],
+    )
+
+    # Upstream's runtime/mimalloc.cpp compiles a private copy of mimalloc into the runtime;
+    # rules_lean replaces it so the runtime links the shared mimalloc library instead (see the
+    # header of the replacement file for the differences).
+    cc_library(
+        name = stage + "_mimalloc",
+        srcs = ["@rules_lean//lean/private/bootstrap:mimalloc_bcr.cpp"],
+        copts = _CXXOPTS + ["-ftls-model=local-exec"],
+        deps = [
+            ":%s_cpp_headers" % stage,
+            "@mimalloc",
+        ],
+        alwayslink = True,
+    )
+
+    cc_library(
+        name = stage + "_leanrt",
+        srcs = native.glob(
+            [
+                src_dir + "/runtime/*.cpp",
+                src_dir + "/runtime/uv/*.cpp",
+            ],
+            exclude = [src_dir + "/runtime/mimalloc.cpp"],
+        ),
+        # Only ever linked into executables, so the cheaper local-exec TLS model applies (see
+        # `leanrt` in src/runtime/CMakeLists.txt).
+        copts = _CXXOPTS + ["-ftls-model=local-exec"],
+        linkopts = [
+            "-pthread",
+            "-ldl",
+            "-lm",
+            "-lrt",
+        ],
+        deps = [
+            ":%s_cpp_headers" % stage,
+            ":%s_mimalloc" % stage,
+            "@libuv",
+            "@openssl//:crypto",
+            "@openssl//:ssl",
+        ],
+        # Init's C code and the runtime reference each other, so archive order alone cannot
+        # satisfy the linker.
+        alwayslink = True,
+    )
+
+    cc_library(
+        name = stage + "_leancpp",
+        srcs = native.glob([
+            src_dir + "/util/*.cpp",
+            src_dir + "/kernel/*.cpp",
+            src_dir + "/library/*.cpp",
+            src_dir + "/library/constructions/*.cpp",
+        ], exclude = [
+            src_dir + "/util/ffi.cpp",
+            src_dir + "/util/shell.cpp",
+        ]) + [":%s_ffi_cpp" % stage],
+        copts = _CXXOPTS,
+        deps = [":%s_cpp_headers" % stage],
+        alwayslink = True,
+    )
+
+    cc_library(
+        name = stage + "_leanshell",
+        srcs = [
+            src_dir + "/initialize/init.cpp",
+            src_dir + "/util/shell.cpp",
+        ],
+        copts = _CXXOPTS,
+        deps = [":%s_cpp_headers" % stage],
+        alwayslink = True,
+    )
+
+    cc_binary(
+        name = stage + "_lean",
+        srcs = [src_dir + "/shell/lean.cpp"],
+        copts = _CXXOPTS,
+        # The IR interpreter resolves natively compiled declarations by symbol name in the
+        # running executable.
+        linkopts = [
+            "-rdynamic",
+            "-Wl,--gc-sections",
+        ],
+        deps = [
+            ":%s_leancpp" % stage,
+            ":%s_leanrt" % stage,
+            ":%s_leanshell" % stage,
+        ] + stdlib,
+    )
