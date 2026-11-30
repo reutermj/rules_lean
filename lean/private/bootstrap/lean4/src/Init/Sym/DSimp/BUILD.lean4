@@ -1,9 +1,0 @@
-load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
-
-lean_core_module(
-    name = "DSimprocDSL",
-    src = "DSimprocDSL.lean",
-    module = "Init.Sym.DSimp.DSimprocDSL",
-    public_deps = ["//src/Init:Tactics"],
-    visibility = ["//visibility:public"],
-)

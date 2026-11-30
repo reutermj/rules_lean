@@ -179,7 +179,7 @@ func (*leanLang) GenerateRules(args language.GenerateArgs) language.GenerateResu
 		}
 		r.SetAttr("visibility", visibility)
 		res.Gen = append(res.Gen, r)
-		res.Imports = append(res.Imports, importsOf(header))
+		res.Imports = append(res.Imports, header.Imports)
 	}
 	// Remove modules whose source file is gone.
 	if args.File != nil {
@@ -190,43 +190,6 @@ func (*leanLang) GenerateRules(args language.GenerateArgs) language.GenerateResu
 		}
 	}
 	return res
-}
-
-// importsOf returns a file's imports as module name -> kind, merging repeated imports of the same
-// module, which then need everything each import needs.
-func importsOf(h Header) map[string]string {
-	imports := h.Imports
-	if !h.Prelude {
-		// Without `prelude`, Lean adds `import Init` and `meta import Init`, both exported by
-		// default (`HeaderSyntax.imports` in src/Lean/Elab/Import.lean).
-		imports = append([]Import{{Module: "Init", Public: true}, {Module: "Init", Public: true, Meta: true}}, imports...)
-	}
-	flags := map[string]*Import{}
-	for _, imp := range imports {
-		merged, ok := flags[imp.Module]
-		if !ok {
-			merged = &Import{Module: imp.Module}
-			flags[imp.Module] = merged
-		}
-		merged.Public = merged.Public || imp.Public
-		merged.Meta = merged.Meta || imp.Meta
-		merged.All = merged.All || imp.All
-	}
-	kinds := map[string]string{}
-	for mod, imp := range flags {
-		var kind []string
-		if imp.Public {
-			kind = append(kind, "public")
-		}
-		if imp.Meta {
-			kind = append(kind, "meta")
-		}
-		if imp.All {
-			kind = append(kind, "all")
-		}
-		kinds[mod] = strings.Join(kind, " ")
-	}
-	return kinds
 }
 
 func (*leanLang) Imports(_ *config.Config, r *rule.Rule, _ *rule.File) []resolve.ImportSpec {

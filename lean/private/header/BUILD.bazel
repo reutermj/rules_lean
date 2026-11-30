@@ -1,0 +1,38 @@
+load("@bazel_lib//lib:write_source_files.bzl", "write_source_files")
+load(":header_test.bzl", "header_test_suite")
+
+exports_files([
+    "corpus.json",
+    "header.bzl",
+])
+
+# Generates both Lean header parsers from the grammar spec.
+genrule(
+    name = "generate",
+    srcs = [
+        "spec.json",
+        "corpus.json",
+    ],
+    outs = [
+        "generated/header.go",
+        "generated/header.bzl",
+        "generated/header_corpus.bzl",
+    ],
+    cmd = "$(execpath //tools/headergen) -spec $(location spec.json) -corpus $(location corpus.json) -go $(location generated/header.go) -starlark $(location generated/header.bzl) -starlark_corpus $(location generated/header_corpus.bzl)",
+    tools = ["//tools/headergen"],
+)
+
+# `bazel run //lean/private/header:update` refreshes the checked-in parsers; the generated
+# diff test fails while they are stale.
+write_source_files(
+    name = "update",
+    # The Go parser lives in the Gazelle extension's package.
+    check_that_out_file_exists = False,
+    files = {
+        "//gazelle:header.go": "generated/header.go",
+        "header.bzl": "generated/header.bzl",
+        "header_corpus.bzl": "generated/header_corpus.bzl",
+    },
+)
+
+header_test_suite(name = "header_test")

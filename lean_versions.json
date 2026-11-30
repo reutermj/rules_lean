@@ -1,0 +1,12 @@
+{
+  "v4.37.0-rc1": {
+    "url": "https://github.com/leanprover/lean4/archive/refs/tags/v4.37.0-rc1.tar.gz",
+    "sha256": "bbe9c0b7783525661eb9a6a62a105241b93e3638eea2345fb2e93636d0e7b21e",
+    "strip_prefix": "lean4-4.37.0-rc1"
+  },
+  "3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7": {
+    "url": "https://github.com/leanprover/lean4/archive/3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7.tar.gz",
+    "sha256": "eda3bd7320a986984fc46e6097c36fe2ee782feeceae91f02bf6ae95e31da2a4",
+    "strip_prefix": "lean4-3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7"
+  }
+}

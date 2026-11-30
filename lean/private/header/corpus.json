@@ -1,0 +1,64 @@
+[
+  {
+    "name": "module system with every import kind",
+    "src": "/-\nCopyright (c) 2026. /- nested -/ still a comment\n-/\nmodule\n\nprelude\npublic import Init.Prelude -- trailing comment\nimport all Init.Core\nmeta import Init.Meta\npublic meta import Init.Tactics\n\npublic section\ndef x := 1\n",
+    "is_module": true,
+    "prelude": true,
+    "imports": {
+      "Init.Prelude": "public",
+      "Init.Core": "all",
+      "Init.Meta": "meta",
+      "Init.Tactics": "public meta"
+    }
+  },
+  {
+    "name": "legacy file: imports are exported, Init is implicit",
+    "src": "import Lean\nimport «My Project».Basic\n\ndef main : IO Unit := pure ()\n",
+    "is_module": false,
+    "prelude": false,
+    "imports": {
+      "Init": "public meta",
+      "Lean": "public",
+      "My Project.Basic": "public"
+    }
+  },
+  {
+    "name": "repeated imports merge",
+    "src": "module\nimport A\nimport A\nmeta import A\npublic import B\nimport all B\n",
+    "is_module": true,
+    "prelude": false,
+    "imports": {
+      "Init": "public meta",
+      "A": "meta",
+      "B": "public all"
+    }
+  },
+  {
+    "name": "public section is not an import",
+    "src": "module\n/-! Module doc. -/\npublic section\n",
+    "is_module": true,
+    "prelude": false,
+    "imports": {"Init": "public meta"}
+  },
+  {
+    "name": "meta def is not an import",
+    "src": "module\nprelude\nimport A\nmeta def f := 1\n",
+    "is_module": true,
+    "prelude": true,
+    "imports": {"A": ""}
+  },
+  {
+    "name": "comment right after a name",
+    "src": "module\nprelude\nimport A--x\nimport B/- y -/\n",
+    "is_module": true,
+    "prelude": true,
+    "imports": {"A": "", "B": ""}
+  },
+  {
+    "name": "empty file",
+    "src": "",
+    "is_module": false,
+    "prelude": false,
+    "imports": {"Init": "public meta"}
+  }
+]

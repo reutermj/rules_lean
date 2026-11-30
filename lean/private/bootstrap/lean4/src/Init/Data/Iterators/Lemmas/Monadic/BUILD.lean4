@@ -1,9 +1,0 @@
-load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")
-
-lean_core_module(
-    name = "Basic",
-    src = "Basic.lean",
-    module = "Init.Data.Iterators.Lemmas.Monadic.Basic",
-    public_deps = ["//src/Init/Data/Iterators:Basic"],
-    visibility = ["//visibility:public"],
-)

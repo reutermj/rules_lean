@@ -3,7 +3,7 @@
 # Each target is the module from src/ as built by the previous bootstrap stage's compiler; see
 # `lean_stdlib_module`.
 
-load("@rules_lean//lean/private/bootstrap:lean4_modules.bzl", "LEAN4_MODULES")
+load("//:modules.bzl", "LEAN4_MODULES")
 load("@rules_lean//lean/private/bootstrap:stage_transition.bzl", "lean_stdlib_module")
 
 package(default_visibility = ["//visibility:public"])

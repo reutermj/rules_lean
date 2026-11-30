@@ -19,9 +19,13 @@ go_library(
     ],
 )
 
+exports_files(["header.go"])
+
+# Shared header corpus against the generated Go parser.
 go_test(
     name = "lean_test",
     srcs = ["header_test.go"],
+    data = ["//lean/private/header:corpus.json"],
     embed = [":lean"],
 )
 

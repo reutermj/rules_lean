@@ -174,7 +174,7 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
         deps = [
             ":%s_cpp_headers" % stage,
             ":%s_mimalloc" % stage,
-            "@libuv",
+            "@lean_libuv//:libuv",
             "@openssl//:crypto",
             "@openssl//:ssl",
         ],

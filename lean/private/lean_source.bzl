@@ -1,7 +1,13 @@
 """Repository rule that provides the Lean 4 compiler sources with a Bazel overlay."""
 
+load(":build_gen.bzl", "generate_lean_build_files")
+
 _LOCAL_PATH_ENV = "RULES_LEAN_LEAN4_PATH"
 _OVERLAY_BUILD_FILE = "BUILD.lean4"
+
+# Lean's own libraries, built module by module (`[[lean_lib]]` in src/lakefile.toml.in).
+_SOURCE_ROOT = "src"
+_MODULE_PREFIXES = ["Init", "Std", "Lean"]
 
 def _cmake_set_value(cmake_text, var):
     prefix = "set(%s " % var
@@ -68,11 +74,20 @@ def _lean_source_impl(rctx):
         checkout = rctx.path(local_path)
         if not checkout.exists:
             fail("%s=%s does not exist" % (_LOCAL_PATH_ENV, local_path))
+        # Every directory that receives a BUILD file must be real, not a symlink into the checkout.
         real_dirs = {}
         for path in overlay:
             parts = path.split("/")[:-1]
             for i in range(1, len(parts) + 1):
                 real_dirs["/".join(parts[:i])] = None
+        real_dirs[_SOURCE_ROOT] = None
+        for prefix in _MODULE_PREFIXES:
+            module_dir = checkout.get_child(_SOURCE_ROOT).get_child(prefix)
+            if module_dir.exists:
+                real_dirs["%s/%s" % (_SOURCE_ROOT, prefix)] = None
+                for rel, path in _walk(module_dir):
+                    if path.is_dir:
+                        real_dirs["%s/%s/%s" % (_SOURCE_ROOT, prefix, rel)] = None
         _link_checkout(rctx, checkout, real_dirs)
     else:
         rctx.download_and_extract(
@@ -93,8 +108,22 @@ LEAN_VERSION_PATCH = "{patch}"
         minor = _cmake_set_value(cmake, "LEAN_VERSION_MINOR"),
         patch = _cmake_set_value(cmake, "LEAN_VERSION_PATCH"),
     ))
+    # Hand-written overlay files go first in their directory; the generated module targets follow.
+    preludes = {path[:-len("/BUILD.bazel")]: rctx.read(f) for path, f in overlay.items() if "/" in path}
+    modules = generate_lean_build_files(
+        rctx,
+        source_root = _SOURCE_ROOT,
+        module_prefixes = _MODULE_PREFIXES,
+        kind = "lean_core_module",
+        load_statement = 'load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")',
+        prelude = preludes,
+        extra_attrs = '    visibility = ["//visibility:public"],\n',
+    )
     for path, overlay_file in overlay.items():
-        rctx.file(path, rctx.read(overlay_file))
+        directory = path[:-len("/BUILD.bazel")] if "/" in path else ""
+        if not rctx.path(path).exists or directory not in preludes:
+            rctx.file(path, rctx.read(overlay_file))
+    rctx.file("modules.bzl", "# Lean module name -> its target in this repository.\nLEAN4_MODULES = %s\n" % json.encode_indent(modules))
     rctx.file("REPO.bazel", "")
 
 lean_source = repository_rule(

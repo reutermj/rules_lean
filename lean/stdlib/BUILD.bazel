@@ -3,7 +3,7 @@
 # Aliases to `@lean4//stdlib`, which users cannot name directly: rules_lean creates that
 # repository, so its name is only visible inside rules_lean.
 
-load("//lean/private/bootstrap:lean4_modules.bzl", "LEAN4_MODULES")
+load("@lean4//:modules.bzl", "LEAN4_MODULES")
 
 package(default_visibility = ["//visibility:public"])
 
