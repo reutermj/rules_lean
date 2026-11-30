@@ -9,7 +9,7 @@ _OVERLAY_BUILD_FILE = "BUILD.lean4"
 # root -> root modules.
 _LIBRARIES = {
     "src": ["Init", "Std", "Lean", "LeanExport"],
-    "src/lake": ["Lake"],
+    "src/lake": ["Lake", "LakeMain"],
 }
 
 def _cmake_set_value(cmake_text, var):

@@ -12,15 +12,23 @@ or every package a Lake project pins:
 
     lake.manifest(manifest = "//:lake-manifest.json")
 
-Packages configured with a lakefile.lean (Lean code, which cannot be read without Lean) need
-their settings from `lake.config(name = ..., lean_libs = [...], lean_options = {...})`, which
-also fixes root module names that are not the capitalized package name.
+Packages configured with a lakefile.lean (Lean code, which cannot be read without Lean) get
+their settings from a config lock, checked in next to MODULE.bazel:
+
+    lake.config_lock(lock = "//:lake-config.lock.json")
+    use_repo(lake, "lake_lock")
+
+`bazel run @lake_lock//:lock` writes it by translating each lakefile.lean with Lake itself. Rerun
+it whenever a package's commit changes. Alternatively, give a package's settings with
+`lake.config(name = ..., lean_libs = [...], lean_options = {...})`.
 
 Each package becomes a repository with one `lean_module` per file of its libraries, named by
 module (`@batteries//:Batteries.Data.List.Basic`).
 """
 
 load("//lake/private:lake_package.bzl", "lake_package")
+load("//lake/private:lock.bzl", "lake_lock_repo")
+load("//lake/private:toml.bzl", "parse_toml")
 
 _package = tag_class(
     doc = "A Lake package at a git commit.",
@@ -54,13 +62,34 @@ _config = tag_class(
     },
 )
 
+_config_lock = tag_class(
+    doc = "The config lock for packages configured with a lakefile.lean (root module only).",
+    attrs = {
+        "lock": attr.label(mandatory = True, doc = "The lock file, e.g. `//:lake-config.lock.json`. It need not exist yet."),
+    },
+)
+
+def _read_lock(module_ctx):
+    """Returns (lock file's workspace path, {package: {rev, lakefile.toml}}), or (None, {})."""
+    for mod in module_ctx.modules:
+        if mod.is_root and mod.tags.config_lock:
+            label = mod.tags.config_lock[0].lock
+            path = module_ctx.path(label)
+
+            # Watched explicitly so that creating the file re-runs the extension.
+            module_ctx.watch(path)
+            locked = json.decode(module_ctx.read(path))["packages"] if path.exists else {}
+            return (label.package + "/" if label.package else "") + label.name, locked
+    return None, {}
+
 def _lake_impl(module_ctx):
+    lock_path, locked = _read_lock(module_ctx)
     packages = {}
     configs = {}
     for mod in module_ctx.modules:
         for tag in mod.tags.package:
             if tag.name not in packages:
-                packages[tag.name] = struct(name = tag.name, url = tag.url, rev = tag.rev, sha256 = tag.sha256)
+                packages[tag.name] = struct(name = tag.name, url = tag.url, rev = tag.rev, sha256 = tag.sha256, config_file = "")
                 if tag.lean_libs:
                     configs.setdefault(tag.name, struct(
                         lean_libs = tag.lean_libs,
@@ -78,17 +107,36 @@ def _lake_impl(module_ctx):
                         url = package["url"],
                         rev = package["rev"],
                         sha256 = "",
+                        config_file = package.get("configFile", ""),
                     )
         for tag in mod.tags.config:
             configs.setdefault(tag.name, tag)
 
-    # Imports across packages resolve by root module name. Each package's roots are only known
-    # once its lakefile is read, so map the package's conventional root (its name with the first
-    # letter capitalized, as for batteries -> Batteries) and any lean_libs given explicitly.
+    # A lock entry only counts at the commit it was made from.
+    locked_configs = {}
+    for package in packages.values():
+        entry = locked.get(package.name)
+        if entry and entry["rev"] == package.rev:
+            locked_configs[package.name] = "\n".join(entry["lakefile.toml"]) + "\n"
+
+    # Imports across packages resolve by root module name. A lakefile.toml's roots are only known
+    # once the package is fetched, so map the package's conventional root (its name with the
+    # first letter capitalized, as for batteries -> Batteries), unless lean_libs or the lock give
+    # them.
     module_roots = {}
     for package in packages.values():
         config = configs.get(package.name)
-        for root in (config.lean_libs if config and config.lean_libs else [package.name[:1].upper() + package.name[1:]]):
+        if config and config.lean_libs:
+            roots = config.lean_libs
+        elif package.name in locked_configs:
+            roots = [
+                root
+                for lib in parse_toml(locked_configs[package.name]).get("lean_lib", [])
+                for root in lib.get("roots", [lib["name"]])
+            ]
+        else:
+            roots = [package.name[:1].upper() + package.name[1:]]
+        for root in roots:
             module_roots[root] = package.name
 
     for package in packages.values():
@@ -98,6 +146,7 @@ def _lake_impl(module_ctx):
             compile_data = getattr(config, "compile_data", []) if config else [],
             lean_libs = config.lean_libs if config else [],
             lean_options = config.lean_options if config else {},
+            locked_config = locked_configs.get(package.name, ""),
             module_roots = module_roots,
             precompile_modules = getattr(config, "precompile_modules", False) if config else False,
             package = package.name,
@@ -107,11 +156,19 @@ def _lake_impl(module_ctx):
             url = package.url,
         )
 
+    if lock_path != None:
+        lake_lock_repo(
+            name = "lake_lock",
+            lock = lock_path,
+            packages = {p.name: " ".join([p.url, p.rev, p.config_file]).strip() for p in packages.values()},
+        )
+
 lake = module_extension(
     implementation = _lake_impl,
     doc = "Creates one repository per Lake package.",
     tag_classes = {
         "config": _config,
+        "config_lock": _config_lock,
         "manifest": _manifest,
         "package": _package,
     },

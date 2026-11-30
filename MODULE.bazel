@@ -58,25 +58,7 @@ lake.package(
 )
 lake.manifest(manifest = "//test/mathlib:lake-manifest.json")
 
-# Settings from the lakefile.lean files of mathlib and ProofWidgets4.
-lake.config(
-    name = "mathlib",
-    lean_libs = ["Mathlib"],
-    lean_options = {
-        "autoImplicit": "false",
-        "maxSynthPendingDepth": "3",
-        "pp.unicode.fun": "true",
-        "weak.linter.allScriptsDocumented": "true",
-        "weak.linter.checkInitImports": "true",
-        "weak.linter.mathlibStandardSet": "true",
-        "weak.linter.style.header": "true",
-        "weak.linter.style.longFile": "1500",
-        "weak.linter.unnecessarySeqFocus": "false",
-        "weak.linter.unreachableTactic": "false",
-    },
-)
-lake.config(
-    name = "proofwidgets",
-    lean_libs = ["ProofWidgets"],
-)
-use_repo(lake, "mathlib")
+# Settings of the packages configured by a lakefile.lean (mathlib, ProofWidgets4), translated by
+# Lake. Update with `bazel run @lake_lock//:lock`.
+lake.config_lock(lock = "//:lake-config.lock.json")
+use_repo(lake, "lake_lock", "mathlib")

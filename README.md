@@ -126,9 +126,27 @@ lean_module(
 ```
 
 Packages are read from their `lakefile.toml` (`[[lean_lib]]`, `srcDir`, `leanOptions`,
-`precompileModules`). A `lakefile.lean` is Lean code that Bazel cannot read, so give its settings
-with `lake.config(name = ..., lean_libs = [...], lean_options = {...}, precompile_modules = ...)`.
-Single packages can also be added with `lake.package(name = ..., url = ..., rev = ...)`.
+`precompileModules`). Single packages can also be added with
+`lake.package(name = ..., url = ..., rev = ...)`.
+
+A `lakefile.lean` is Lean code, which Bazel cannot run while it fetches packages. Its settings come
+from a config lock checked in next to `MODULE.bazel`:
+
+```starlark
+lake.config_lock(lock = "//:lake-config.lock.json")
+use_repo(lake, "lake_lock")
+```
+
+```sh
+bazel run @lake_lock//:lock  # after adding a package or changing a commit
+```
+
+This translates each `lakefile.lean` to TOML with Lake's own `lake translate-config`, run by the
+`lake` bootstrapped from source, and records the commit it was made from. An entry for another
+commit is ignored, and fetching that package fails with a reminder to rerun the command.
+`lake.config(name = ..., ...)` overrides a package's settings, or adds what Lake's configuration
+cannot express, such as `compile_data`. Custom targets and `extern_lib`s in a `lakefile.lean` are
+not translated.
 
 ## Gazelle
 

@@ -5,11 +5,19 @@ load("//lean/private:build_gen.bzl", "generate_lean_build_files")
 
 _STDLIB = "@rules_lean//lean/stdlib:"
 
-def _github_archive(url, rev):
-    """Returns (archive URL, prefix) for a GitHub repository at a commit."""
+def _github_repo(url):
     url = url.removesuffix(".git").rstrip("/")
     if not url.startswith("https://github.com/"):
         fail("only GitHub packages are supported for now, got %s" % url)
+    return url
+
+def github_raw_url(url, rev, path):
+    """The URL of one file of a GitHub repository at a commit."""
+    return "https://raw.githubusercontent.com/%s/%s/%s" % (_github_repo(url).removeprefix("https://github.com/"), rev, path)
+
+def _github_archive(url, rev):
+    """Returns (archive URL, prefix) for a GitHub repository at a commit."""
+    url = _github_repo(url)
     return "%s/archive/%s.tar.gz" % (url, rev), "%s-%s" % (url.split("/")[-1], rev)
 
 def _option_lines(options):
@@ -28,14 +36,17 @@ def _lake_package_impl(rctx):
         package_options = rctx.attr.lean_options
         src_dir = rctx.attr.src_dir
         package_precompile = rctx.attr.precompile_modules
-    elif rctx.path("lakefile.toml").exists:
-        config = parse_toml(rctx.read("lakefile.toml"))
+    elif rctx.path("lakefile.toml").exists or rctx.attr.locked_config:
+        # A lakefile.lean's configuration comes from the config lock, as translated to TOML.
+        config = parse_toml(rctx.read("lakefile.toml") if rctx.path("lakefile.toml").exists else rctx.attr.locked_config)
         libs = config.get("lean_lib", [])
         package_options = config.get("leanOptions", {})
         src_dir = config.get("srcDir", "")
         package_precompile = config.get("precompileModules", False) or rctx.attr.precompile_modules
     else:
-        fail("%s has no lakefile.toml; set lean_libs (and lean_options) for its lakefile.lean" % rctx.attr.package)
+        fail(("%s is configured by a lakefile.lean, which the config lock has no entry for at " +
+              "commit %s. Run `bazel run @lake_lock//:lock` to update it, or give its settings " +
+              "with lake.config(name = %r, lean_libs = ...).") % (rctx.attr.package, rctx.attr.rev, rctx.attr.package))
     src_dir = "" if src_dir in (".", "./") else src_dir.rstrip("/")
 
     module_prefixes = {}
@@ -86,6 +97,7 @@ lake_package = repository_rule(
         "compile_data": attr.string_list(doc = "Globs of files (relative to the package root) that modules read while they are elaborated, e.g. through `include_str`."),
         "lean_libs": attr.string_list(doc = "For a lakefile.lean: the `lean_lib` root modules."),
         "lean_options": attr.string_dict(doc = "For a lakefile.lean: the package's `leanOptions`."),
+        "locked_config": attr.string(doc = "For a lakefile.lean: its translation to TOML from the config lock."),
         "module_roots": attr.string_dict(doc = "Root module name -> repository of every package in the build, for resolving imports across packages."),
         "package": attr.string(mandatory = True, doc = "The Lake package name."),
         "rev": attr.string(mandatory = True, doc = "Git commit."),

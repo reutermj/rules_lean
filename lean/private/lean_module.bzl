@@ -94,6 +94,11 @@ def _package_prefix(file):
 def _is_legacy_artifact(file):
     return file.short_path.startswith(_package_prefix(file) + _LEGACY_DIR)
 
+def artifact_path(file):
+    """An artifact's path in a Lean installation's `lib/lean`, e.g. `Init/Core.olean`."""
+    out_dir = _LEGACY_DIR if _is_legacy_artifact(file) else _MODULE_DIR
+    return file.short_path[len(_package_prefix(file)) + len(out_dir):]
+
 def _artifact_module(file):
     # Outputs are declared at `<package>/lib/{lean,legacy}/<Module/Path>.<ext>`.
     out_dir = _LEGACY_DIR if _is_legacy_artifact(file) else _MODULE_DIR

@@ -18,11 +18,12 @@
 # resolution from `@rules_lean//lean:bootstrap_stage`, and the compiler of stage N links modules
 # built in a configuration that selects stage N-1.
 
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 load("@rules_lean//lean/private:toolchain.bzl", "lean_toolchain")
 load("@rules_lean//lean/private/bootstrap:lean_cpp.bzl", "LEANC_COPTS", "lean_cpp_stage", "lean_executable")
 load("@rules_lean//lean/private/bootstrap:platforms.bzl", "GITHASH", "platform_config_settings", "version_substitutions")
-load("@rules_lean//lean/private/bootstrap:stage_transition.bzl", "lean_stage_compiler", "lean_stage_deps")
+load("@rules_lean//lean/private/bootstrap:stage_transition.bzl", "lean_stage_compiler", "lean_stage_deps", "lean_sysroot")
 load(":version.bzl", "LEAN_VERSION_MAJOR", "LEAN_VERSION_MINOR", "LEAN_VERSION_PATCH")
 
 package(default_visibility = ["//visibility:public"])
@@ -102,6 +103,41 @@ _STDLIB_ROOTS = [
         ("stage2", "stage1"),
     ]
 ]
+
+# Lake ############################################################################################
+
+# Like stage2_lean, from modules built by stage1.
+lean_stage_deps(
+    name = "lake_built_by_stage1",
+    stage = "stage1",
+    deps = _STDLIB_ROOTS + ["//src/lake:LakeMain"],
+)
+
+cc_binary(
+    name = "stage2_lake",
+    # Lake elaborates lakefile.lean, and the interpreter resolves natively compiled declarations by
+    # symbol name in the running executable (upstream's `supportInterpreter`).
+    linkopts = [
+        "-rdynamic",
+        "-Wl,--gc-sections",
+    ],
+    deps = [
+        ":lake_built_by_stage1",
+        "//src:src_runtime",
+    ],
+)
+
+# An installation laid out like an official toolchain, for running `lake`.
+lean_sysroot(
+    name = "sysroot",
+    lake = ":stage2_lake",
+    lean = ":stage2_lean",
+    # Files without `prelude` implicitly import `Init`, which Lake's own imports do not include.
+    deps = _STDLIB_ROOTS + [
+        "//src/lake:Lake",
+        "//src/lake:LakeMain",
+    ],
+)
 
 # Toolchains ######################################################################################
 

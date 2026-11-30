@@ -4,7 +4,7 @@ load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
 load("//lean/private:bootstrap_stages.bzl", "DEFAULT_BOOTSTRAP_STAGE")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
-load("//lean/private:lean_module.bzl", "LeanModuleInfo", "bundle_closure", "bundle_line", "bundle_parts")
+load("//lean/private:lean_module.bzl", "LeanModuleInfo", "artifact_path", "bundle_closure", "bundle_line", "bundle_parts")
 
 _BOOTSTRAP_STAGE = str(Label("//lean:bootstrap_stage"))
 
@@ -164,5 +164,55 @@ lean_stdlib_bundle = rule(
             executable = True,
             cfg = "exec",
         ),
+    },
+)
+
+LeanSysrootInfo = provider(
+    doc = "A directory laid out like an official Lean toolchain.",
+    fields = {
+        "lake": "The `bin/lake` executable. The installation's root is its directory's parent.",
+        "files": "depset of every file in the installation.",
+    },
+)
+
+def _lean_sysroot_impl(ctx):
+    root = ctx.label.name + "/"
+    files = []
+    for part in depset(transitive = [bundle_parts(dep[LeanModuleInfo]) for dep in ctx.attr.deps]).to_list():
+        out = ctx.actions.declare_file(root + "lib/lean/" + artifact_path(part))
+        ctx.actions.symlink(output = out, target_file = part)
+        files.append(out)
+    lean = ctx.actions.declare_file(root + "bin/lean")
+    ctx.actions.symlink(output = lean, target_file = ctx.executable.lean, is_executable = True)
+
+    # Lake finds its installation from its own resolved path (`IO.appPath`), so it must be a real
+    # file next to `lean` rather than a symlink.
+    lake = ctx.actions.declare_file(root + "bin/lake")
+    ctx.actions.run_shell(
+        command = 'cp "$1" "$2"',
+        arguments = [ctx.executable.lake.path, lake.path],
+        inputs = [ctx.executable.lake],
+        outputs = [lake],
+        mnemonic = "LeanSysrootLake",
+        progress_message = "Copying lake into %{label}",
+    )
+    all_files = depset(files + [lean, lake])
+    return [
+        DefaultInfo(files = all_files),
+        LeanSysrootInfo(lake = lake, files = all_files),
+    ]
+
+lean_sysroot = rule(
+    implementation = _lean_sysroot_impl,
+    doc = """A directory laid out like an official Lean toolchain: `bin/lean`, `bin/lake` and every
+artifact of `deps` and their imports in `lib/lean`, as built by the previous bootstrap stage (the
+build `lean` and `lake` are linked from). For running `lake` itself.""",
+    attrs = {
+        "deps": attr.label_list(
+            cfg = _previous_stage_transition,
+            providers = [LeanModuleInfo],
+        ),
+        "lake": attr.label(executable = True, mandatory = True, cfg = "target"),
+        "lean": attr.label(executable = True, mandatory = True, cfg = "target"),
     },
 )
