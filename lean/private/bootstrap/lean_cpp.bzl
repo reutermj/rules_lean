@@ -41,20 +41,19 @@ LEANC_COPTS = [
     "-w",
 ]
 
-def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions, stdlib):
-    """Declares the headers, runtime, kernel and `lean` executable of one bootstrap stage.
+def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
+    """Declares the headers, runtime and kernel built from one copy of Lean's C++ sources.
 
-    Targets are named `<stage>_<part>`, e.g. `stage0_leanrt` and `stage0_lean`.
+    Targets are named `<stage>_<part>`, e.g. `stage0_leanrt` and `stage0_lean_h`.
 
     Args:
       stage: Target name prefix, e.g. "stage0".
-      src_dir: Directory holding this stage's C++ sources, e.g. "stage0/src" or "src".
+      src_dir: Directory holding the C++ sources, e.g. "stage0/src" or "src".
       is_stage0: Whether `LEAN_IS_STAGE0` is set, which changes option defaults in
         `stdlib_flags.h`.
       githash: Value embedded as `LEAN_GITHASH`.
       version_substitutions: `expand_template` substitutions (or a `select` of them) for
         `version.h.in`.
-      stdlib: Labels providing the compiled C of `Init`, `Std` and `Lean` for this stage.
     """
     expand_template(
         name = stage + "_config_h",
@@ -207,10 +206,25 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions, st
         alwayslink = True,
     )
 
-    cc_binary(
-        name = stage + "_lean",
+    # `main` of the `lean` executable.
+    cc_library(
+        name = stage + "_lean_main",
         srcs = [src_dir + "/shell/lean.cpp"],
         copts = _CXXOPTS,
+        deps = [":%s_cpp_headers" % stage],
+        alwayslink = True,
+    )
+
+def lean_executable(name, cpp_stage, stdlib):
+    """Links a `lean` executable from a C++ stage and the compiled C of `Init`, `Std` and `Lean`.
+
+    Args:
+      name: Target name.
+      cpp_stage: Prefix of the `lean_cpp_stage` targets to link, e.g. "stage0".
+      stdlib: Labels providing the compiled standard library.
+    """
+    cc_binary(
+        name = name,
         # The IR interpreter resolves natively compiled declarations by symbol name in the
         # running executable.
         linkopts = [
@@ -218,8 +232,9 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions, st
             "-Wl,--gc-sections",
         ],
         deps = [
-            ":%s_leancpp" % stage,
-            ":%s_leanrt" % stage,
-            ":%s_leanshell" % stage,
+            ":%s_lean_main" % cpp_stage,
+            ":%s_leancpp" % cpp_stage,
+            ":%s_leanrt" % cpp_stage,
+            ":%s_leanshell" % cpp_stage,
         ] + stdlib,
     )

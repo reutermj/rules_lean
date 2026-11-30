@@ -1,0 +1,27 @@
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("//lean/private:bootstrap_stages.bzl", "BOOTSTRAP_STAGES", "DEFAULT_BOOTSTRAP_STAGE")
+
+toolchain_type(
+    name = "toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+# Which bootstrap stage's compiler builds Lean code in this configuration. The compiler of stage
+# N is itself built in a configuration that selects stage N-1 (see
+# lean/private/bootstrap/lean4.BUILD.bazel), down to stage0, which is built from the C committed
+# in the Lean repository.
+string_flag(
+    name = "bootstrap_stage",
+    build_setting_default = DEFAULT_BOOTSTRAP_STAGE,
+    values = BOOTSTRAP_STAGES,
+    visibility = ["//visibility:public"],
+)
+
+[
+    config_setting(
+        name = "bootstrap_" + stage,
+        flag_values = {":bootstrap_stage": stage},
+        visibility = ["//visibility:public"],
+    )
+    for stage in BOOTSTRAP_STAGES
+]

@@ -17,6 +17,7 @@ As in Lake, artifact sets always include `.olean.server` and the full `.ir`.
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cc_toolchain", "use_cc_toolchain")
 load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
+load(":toolchain.bzl", "LEAN_TOOLCHAIN_TYPE")
 
 _LeanClosureInfo = provider(
     doc = "Import artifacts needed when reaching a module in one particular way.",
@@ -101,14 +102,16 @@ def _lean_module_impl(ctx):
     module = ctx.attr.module
     deps = [(dep, _parse_kind(kind)) for dep, kind in ctx.attr.deps.items()]
 
-    out_dir = "lib/lean/" + module.replace(".", "/")
+    lean_toolchain = ctx.toolchains[LEAN_TOOLCHAIN_TYPE]
+    module_path = module.replace(".", "/")
+    out_dir = "lib/lean/" + module_path
     olean = ctx.actions.declare_file(out_dir + ".olean")
     olean_server = ctx.actions.declare_file(out_dir + ".olean.server")
     olean_private = ctx.actions.declare_file(out_dir + ".olean.private")
     ilean = ctx.actions.declare_file(out_dir + ".ilean")
     ir_sig = ctx.actions.declare_file(out_dir + ".ir.sig")
     ir = ctx.actions.declare_file(out_dir + ".ir")
-    c_file = ctx.actions.declare_file("lib/temp/" + module.replace(".", "/") + ".c")
+    c_file = ctx.actions.declare_file("lib/temp/" + module_path + ".c")
     setup = ctx.actions.declare_file(out_dir + ".setup.json")
 
     # What this module needs for its own direct imports.
@@ -152,13 +155,13 @@ def _lean_module_impl(ctx):
     args.add("--setup", setup)
     args.add_all(_CORE_LEAN_ARGS)
     ctx.actions.run(
-        executable = ctx.executable.compiler,
+        executable = lean_toolchain.compiler,
         arguments = [args],
         inputs = depset([ctx.file.src, setup], transitive = [imports.files]),
         outputs = [olean, olean_server, olean_private, ilean, ir_sig, ir, c_file],
         mnemonic = "LeanCompile",
         progress_message = "Compiling Lean module %s" % module,
-        toolchain = None,
+        toolchain = LEAN_TOOLCHAIN_TYPE,
     )
 
     exported_entry = _artifacts_entry(module, [olean, olean_server], [ir_sig, ir])
@@ -190,7 +193,7 @@ def _lean_module_impl(ctx):
         ],
     )
 
-    cc_info = _compile_c(ctx, c_file, deps)
+    cc_info = _compile_c(ctx, c_file, deps, lean_toolchain.lean_h)
 
     return [
         DefaultInfo(files = depset([olean, ilean, c_file])),
@@ -207,7 +210,7 @@ def _lean_module_impl(ctx):
         ),
     ]
 
-def _compile_c(ctx, c_file, deps):
+def _compile_c(ctx, c_file, deps, lean_h):
     cc_toolchain = find_cc_toolchain(ctx)
     feature_configuration = cc_common.configure_features(
         ctx = ctx,
@@ -215,7 +218,6 @@ def _compile_c(ctx, c_file, deps):
         requested_features = ctx.features,
         unsupported_features = ctx.disabled_features,
     )
-    lean_h = ctx.attr.lean_h[CcInfo]
     _, compilation_outputs = cc_common.compile(
         name = ctx.label.name,
         actions = ctx.actions,
@@ -239,6 +241,9 @@ def _compile_c(ctx, c_file, deps):
             for dep, _ in deps
         ],
         alwayslink = True,
+        # The runtime only supports static linking into executables (it uses the local-exec TLS
+        # model), so per-module shared libraries would only bloat the action graph.
+        disallow_dynamic_library = True,
     )
     return CcInfo(
         compilation_context = lean_h.compilation_context,
@@ -249,20 +254,9 @@ lean_module = rule(
     implementation = _lean_module_impl,
     doc = "Compiles one Lean module to its artifacts and a C object.",
     attrs = {
-        "compiler": attr.label(
-            doc = "The `lean` executable that elaborates and compiles the module.",
-            mandatory = True,
-            executable = True,
-            cfg = "exec",
-        ),
         "deps": attr.label_keyed_string_dict(
             doc = "Direct imports, mapped to their kind: space-separated flags from `public`, `meta` and `all` (empty for a plain private import).",
             providers = [LeanModuleInfo, CcInfo],
-        ),
-        "lean_h": attr.label(
-            doc = "`cc_library` providing `lean.h` for the runtime the generated C is linked with.",
-            mandatory = True,
-            providers = [CcInfo],
         ),
         "module": attr.string(
             doc = "The Lean module name, e.g. `Init.Core`.",
@@ -275,5 +269,5 @@ lean_module = rule(
         ),
     },
     fragments = ["cpp"],
-    toolchains = use_cc_toolchain(),
+    toolchains = use_cc_toolchain() + [LEAN_TOOLCHAIN_TYPE],
 )

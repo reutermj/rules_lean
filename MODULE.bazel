@@ -25,6 +25,9 @@ lean_source(
     urls = ["https://github.com/leanprover/lean4/archive/3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7.tar.gz"],
 )
 
+# One Lean toolchain per bootstrap stage, selected by `//lean:bootstrap_stage`.
+register_toolchains("@lean4//:all")
+
 bazel_dep(name = "llvm", version = "0.8.27", dev_dependency = True)
 
 register_toolchains(
