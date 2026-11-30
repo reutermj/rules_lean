@@ -1,3 +1,4 @@
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 load("@rules_cc//cc:cc_test.bzl", "cc_test")
 load("//lean:defs.bzl", "lean_library", "lean_module", "lean_test")
@@ -20,6 +21,8 @@ lean_module(
     cc_deps = [":native"],
     meta_deps = ["@rules_lean//lean/stdlib:Init"],
     module = "FfiNative",
+    # Lets FfiEval call the C and C++ functions while it compiles.
+    precompile = True,
     public_deps = ["@rules_lean//lean/stdlib:Init"],
     visibility = ["//:__subpackages__"],
 )
@@ -60,4 +63,23 @@ cc_test(
     # The runtime uses the local-exec TLS model, which only works in executables.
     linkstatic = True,
     deps = [":export"],
+)
+
+# Native code during compilation: FfiEval's `#guard`s call FfiNative's C and C++ functions, which
+# `lean` loads from FfiNative's shared library.
+lean_module(
+    name = "FfiEval",
+    src = "FfiEval.lean",
+    meta_deps = [
+        ":FfiNative",
+        "@rules_lean//lean/stdlib:Init",
+    ],
+    module = "FfiEval",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//test/ffi:__subpackages__"],
+)
+
+build_test(
+    name = "eval_test",
+    targets = [":FfiEval"],
 )

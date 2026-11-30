@@ -42,6 +42,8 @@ LeanModuleInfo = provider(
         "full_closure": "_LeanClosureInfo for a `meta import` of this module.",
         "all_closure": "_LeanClosureInfo for an `import all` of this module.",
         "private_closure": "_LeanClosureInfo for an import from a legacy (non-`module`) file, which loads every transitively imported module with its private data.",
+        "dynlibs": "depset of the shared libraries of precompiled modules this module reaches through imports, itself included, dependencies first. Importers load them into `lean`.",
+        "native_loaded": "Whether the module's native code is in `lean` while importers compile: precompiled, or part of the compiler.",
     },
 )
 
@@ -219,7 +221,8 @@ def _lean_module_impl(ctx):
     setup_args = ctx.actions.args()
     setup_args.set_param_file_format("multiline")
     setup_args.use_param_file("--setup=%s", use_always = True)
-    setup_args.add('{"name":%s,"isModule":%s,"dynlibs":[],"plugins":[],"options":%s,' % (
+    dynlibs = depset(order = "postorder", transitive = [dep[LeanModuleInfo].dynlibs for dep, _ in deps])
+    setup_args.add('{"name":%s,"isModule":%s,"plugins":[],"options":%s,' % (
         json.encode(module),
         json.encode(is_module),
         json.encode({k: _option_value(v) for k, v in ctx.attr.options.items()}),
@@ -227,6 +230,15 @@ def _lean_module_impl(ctx):
     if ctx.attr.package:
         # Lake passes the package to disambiguate native symbol names between packages.
         setup_args.add('"package":%s,' % json.encode(ctx.attr.package))
+    # Loaded in this order, each with `RTLD_GLOBAL`, so a library resolves its imports' symbols from
+    # the libraries before it and Lean's own from the `lean` executable (linked with `-rdynamic`).
+    setup_args.add_joined(
+        dynlibs,
+        join_with = ",",
+        format_joined = '"dynlibs":[%s],',
+        map_each = _bundle_json,
+        omit_if_empty = False,
+    )
     setup_args.add_joined(
         imports.bundles,
         join_with = ",",
@@ -262,7 +274,7 @@ def _lean_module_impl(ctx):
     ctx.actions.run(
         executable = lean_toolchain.compiler,
         arguments = [args, setup_args],
-        inputs = depset([ctx.file.src] + ctx.files.compile_data, transitive = [imports.inputs, imports.bundles]),
+        inputs = depset([ctx.file.src] + ctx.files.compile_data, transitive = [imports.inputs, imports.bundles, dynlibs]),
         outputs = [olean, ilean, c_file] + extra_outputs,
         mnemonic = "LeanCompile",
         progress_message = "Compiling Lean module %s" % module,
@@ -310,6 +322,15 @@ def _lean_module_impl(ctx):
 
     cc_info = _compile_c(ctx, c_file, deps, lean_toolchain.lean_h)
 
+    own_dynlibs = []
+    if ctx.attr.precompile:
+        for dep, _ in deps:
+            if not dep[LeanModuleInfo].native_loaded:
+                fail(("%s is precompiled, so its import %s must be too: the shared library refers " +
+                      "to the native code of its imports, which `lean` loads only from precompiled " +
+                      "modules.") % (ctx.label, dep.label))
+        own_dynlibs.append(_link_dynlib(ctx, c_file, lean_toolchain.lean_h))
+
     return [
         DefaultInfo(files = depset([olean, ilean, c_file])),
         LeanModuleInfo(
@@ -318,11 +339,14 @@ def _lean_module_impl(ctx):
             full_closure = full_closure,
             all_closure = all_closure,
             private_closure = private_closure,
+            dynlibs = depset(own_dynlibs, order = "postorder", transitive = [dynlibs]),
+            native_loaded = ctx.attr.precompile,
         ),
         cc_info,
         OutputGroupInfo(
             c = depset([c_file]),
             olean = depset([olean] + extra_outputs),
+            dynlib = depset(own_dynlibs),
         ),
     ]
 
@@ -366,6 +390,38 @@ def _compile_c(ctx, c_file, deps, lean_h):
         linking_context = linking_context,
     )
 
+def _link_dynlib(ctx, c_file, lean_h):
+    """Links the module's C and its `exec_cc_deps` into a shared library for `lean` to load."""
+
+    # `lean` runs on the exec platform, so the library is built with a toolchain for it rather
+    # than the target toolchain programs are linked with. `lean.h` is platform-independent.
+    cc_toolchain = ctx.attr._exec_cc_toolchain[cc_common.CcToolchainInfo]
+    feature_configuration = cc_common.configure_features(
+        ctx = ctx,
+        cc_toolchain = cc_toolchain,
+        requested_features = ctx.features,
+        unsupported_features = ctx.disabled_features,
+    )
+    _, compilation_outputs = cc_common.compile(
+        name = ctx.label.name + "_dynlib",
+        actions = ctx.actions,
+        feature_configuration = feature_configuration,
+        cc_toolchain = cc_toolchain,
+        srcs = [c_file],
+        compilation_contexts = [lean_h.compilation_context],
+        user_compile_flags = _LEANC_COPTS,
+    )
+    linking_outputs = cc_common.link(
+        name = ctx.label.name + "_dynlib",
+        actions = ctx.actions,
+        feature_configuration = feature_configuration,
+        cc_toolchain = cc_toolchain,
+        compilation_outputs = compilation_outputs,
+        linking_contexts = [dep[CcInfo].linking_context for dep in ctx.attr.exec_cc_deps],
+        output_type = "dynamic_library",
+    )
+    return linking_outputs.library_to_link.resolved_symlink_dynamic_library or linking_outputs.library_to_link.dynamic_library
+
 lean_module = rule(
     implementation = _lean_module_impl,
     doc = "Compiles one Lean module to its artifacts and a C object.",
@@ -377,6 +433,11 @@ lean_module = rule(
         "cc_deps": attr.label_list(
             doc = "C/C++ libraries linked with the module, e.g. the implementations of its `@[extern]` declarations. They are linked into programs that use the module; they are not loaded while Lean elaborates it.",
             providers = [CcInfo],
+        ),
+        "exec_cc_deps": attr.label_list(
+            doc = "`cc_deps` again, built for the exec platform for the shared library of a precompiled module. Set by the `lean_module` macro.",
+            providers = [CcInfo],
+            cfg = "exec",
         ),
         "compile_data": attr.label_list(
             doc = "Files the module reads while it is elaborated, e.g. through `include_str`, which resolves paths relative to the source file.",
@@ -407,6 +468,13 @@ lean_module = rule(
         ),
         "package": attr.string(
             doc = "The Lake package the module belongs to, which prefixes its native symbol names as in Lake builds. Empty for Lean's own modules.",
+        ),
+        "precompile": attr.bool(
+            doc = "Also build the module as a shared library that `lean` loads while compiling importers, so they can run its native code (`@[extern]` functions from `cc_deps`) during elaboration, e.g. in `#eval`, macros and tactics. Like Lake's `precompileModules`. Its non-standard-library imports must be precompiled too.",
+        ),
+        "_exec_cc_toolchain": attr.label(
+            default = Label("@rules_cc//cc:current_cc_toolchain"),
+            cfg = "exec",
         ),
         "options": attr.string_dict(
             doc = "Lean options for the module, passed in its setup file. `true`, `false` and integers are converted to JSON booleans and numbers.",

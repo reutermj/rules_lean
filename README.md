@@ -97,8 +97,14 @@ See [examples/hello](examples/hello) for a complete project.
   lean_io_mark_end_initialization();
   ```
 
-[test/ffi](test/ffi) has both. Calling `@[extern]` functions while Lean compiles a module (`#eval`,
-macros, tactics) is not supported yet: see docs/issues/compile-time-native-code.md.
+- **Native code while compiling:** for importers to run a module's `@[extern]` functions during
+  elaboration (`#eval`, macros, tactics, `initialize`), set `precompile = True` on it, like Lake's
+  `precompileModules`. The module and its `cc_deps` are then also linked into a shared library,
+  built for the platform `lean` runs on, which `lean` loads while compiling every module that
+  imports it. A precompiled module's imports must be precompiled too (or be part of the standard
+  library, which `lean` already contains); unlike Lake, rules_lean does not turn that on for them.
+
+[test/ffi](test/ffi) covers all three.
 
 ## Lake packages
 
@@ -119,10 +125,10 @@ lean_module(
 )
 ```
 
-Packages are read from their `lakefile.toml` (`[[lean_lib]]`, `srcDir`, `leanOptions`). A
-`lakefile.lean` is Lean code that Bazel cannot read, so give its settings with
-`lake.config(name = ..., lean_libs = [...], lean_options = {...})`. Single packages can also be
-added with `lake.package(name = ..., url = ..., rev = ...)`.
+Packages are read from their `lakefile.toml` (`[[lean_lib]]`, `srcDir`, `leanOptions`,
+`precompileModules`). A `lakefile.lean` is Lean code that Bazel cannot read, so give its settings
+with `lake.config(name = ..., lean_libs = [...], lean_options = {...}, precompile_modules = ...)`.
+Single packages can also be added with `lake.package(name = ..., url = ..., rev = ...)`.
 
 ## Gazelle
 
@@ -177,7 +183,7 @@ after changing it, run `bazel run //lean/private/header:update`.
 ## Limitations
 
 - Tested on Linux x86-64 only.
-- Not supported yet: native code during compilation (`precompileModules`, `extern_lib`, plugins),
-  `leanir` (separate code generation), and running Lake itself.
+- Not supported yet: Lake `extern_lib` and custom targets, plugins, `leanir` (separate code
+  generation), and running Lake itself.
 - Module-system files cannot import legacy files; Lean itself rejects this.
 - See [docs/issues](docs/issues) for known issues.

@@ -27,11 +27,13 @@ def _lake_package_impl(rctx):
         libs = [{"name": name} for name in rctx.attr.lean_libs]
         package_options = rctx.attr.lean_options
         src_dir = rctx.attr.src_dir
+        package_precompile = rctx.attr.precompile_modules
     elif rctx.path("lakefile.toml").exists:
         config = parse_toml(rctx.read("lakefile.toml"))
         libs = config.get("lean_lib", [])
         package_options = config.get("leanOptions", {})
         src_dir = config.get("srcDir", "")
+        package_precompile = config.get("precompileModules", False) or rctx.attr.precompile_modules
     else:
         fail("%s has no lakefile.toml; set lean_libs (and lean_options) for its lakefile.lean" % rctx.attr.package)
     src_dir = "" if src_dir in (".", "./") else src_dir.rstrip("/")
@@ -44,6 +46,8 @@ def _lake_package_impl(rctx):
         options.update(lib.get("leanOptions", {}))
         attrs = _option_lines(options)
         attrs += '    package = "%s",\n' % rctx.attr.package
+        if package_precompile or lib.get("precompileModules", False):
+            attrs += "    precompile = True,\n"
         if rctx.attr.compile_data:
             attrs += '    compile_data = ["//:lean_compile_data"],\n'
         attrs += '    visibility = ["//visibility:public"],\n'
@@ -86,6 +90,7 @@ lake_package = repository_rule(
         "package": attr.string(mandatory = True, doc = "The Lake package name."),
         "rev": attr.string(mandatory = True, doc = "Git commit."),
         "sha256": attr.string(doc = "The archive's sha256, if known."),
+        "precompile_modules": attr.bool(doc = "The package's `precompileModules`, or to turn it on for a package that does not set it."),
         "src_dir": attr.string(doc = "For a lakefile.lean: the package's `srcDir`."),
         "url": attr.string(mandatory = True, doc = "Git URL of the package."),
     },

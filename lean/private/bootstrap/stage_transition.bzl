@@ -90,17 +90,21 @@ _previous_stage_transition = transition(
 def _lean_stdlib_module_impl(ctx):
     actual = ctx.attr.actual[0]
     info = actual[LeanModuleInfo]
+    closures = [info.public_closure, info.full_closure, info.all_closure, info.private_closure]
     if ctx.attr._use_bundle[BuildSettingInfo].value and ctx.file.bundle:
         # Importers read every standard library module from one bundle instead of thousands of
         # individual files.
-        closure = bundle_closure(ctx.file.bundle)
-        info = LeanModuleInfo(
-            module = info.module,
-            public_closure = closure,
-            full_closure = closure,
-            all_closure = closure,
-            private_closure = closure,
-        )
+        closures = [bundle_closure(ctx.file.bundle)] * 4
+    info = LeanModuleInfo(
+        module = info.module,
+        public_closure = closures[0],
+        full_closure = closures[1],
+        all_closure = closures[2],
+        private_closure = closures[3],
+        dynlibs = depset(order = "postorder"),
+        # The compiler links the whole standard library and exports its symbols.
+        native_loaded = True,
+    )
     return [
         actual[DefaultInfo],
         info,

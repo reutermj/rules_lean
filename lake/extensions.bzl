@@ -49,6 +49,7 @@ _config = tag_class(
         "lean_libs": attr.string_list(doc = "The `lean_lib` root modules."),
         "lean_options": attr.string_dict(doc = "The package's `leanOptions`."),
         "name": attr.string(mandatory = True, doc = "The Lake package name."),
+        "precompile_modules": attr.bool(doc = "The package's `precompileModules`: build every module as a shared library that `lean` loads while compiling importers."),
         "src_dir": attr.string(doc = "The package's `srcDir`."),
     },
 )
@@ -98,6 +99,7 @@ def _lake_impl(module_ctx):
             lean_libs = config.lean_libs if config else [],
             lean_options = config.lean_options if config else {},
             module_roots = module_roots,
+            precompile_modules = getattr(config, "precompile_modules", False) if config else False,
             package = package.name,
             rev = package.rev,
             sha256 = package.sha256,

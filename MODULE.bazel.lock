@@ -275,7 +275,7 @@
   "moduleExtensions": {
     "//lake:extensions.bzl%lake": {
       "general": {
-        "bzlTransitiveDigest": "LpNd9ED35VLvUIT7/IIxYkFjrEbbLvmOGMvyuwWTVj0=",
+        "bzlTransitiveDigest": "S9L+sXVwhWDgM1YBjGD6QeY9zk315uLK5MW3QV6Y1Oo=",
         "usagesDigest": "rVEK+iXNXOKSAE1YUJFju3gPTarGBpykUrWT8MUOXLw=",
         "recordedInputs": [
           "FILE:@@//test/lake/lake-manifest.json 7b942e25f4f165785cbfc5c7caa5f44d49e195e7fb84ca50535db4e495975d38",
@@ -312,6 +312,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "mathlib",
               "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
               "sha256": "",
@@ -336,6 +337,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "batteries",
               "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
               "sha256": "",
@@ -360,6 +362,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "plausible",
               "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
               "sha256": "",
@@ -384,6 +387,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "LeanSearchClient",
               "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
               "sha256": "",
@@ -408,6 +412,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "importGraph",
               "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
               "sha256": "",
@@ -434,6 +439,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "proofwidgets",
               "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
               "sha256": "",
@@ -458,6 +464,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "aesop",
               "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
               "sha256": "",
@@ -482,6 +489,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "Qq",
               "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
               "sha256": "",
@@ -506,6 +514,7 @@
                 "Qq": "Qq",
                 "Cli": "Cli"
               },
+              "precompile_modules": false,
               "package": "Cli",
               "rev": "50810f72af7618bee62fe9800dc26e806c188703",
               "sha256": "",
