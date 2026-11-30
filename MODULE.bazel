@@ -44,3 +44,8 @@ register_toolchains(
     "@llvm//toolchain:all",
     dev_dependency = True,
 )
+
+# Lake packages used by //test/lake, at the commits Mathlib's lake-manifest.json pins.
+lake = use_extension("//lake:extensions.bzl", "lake", dev_dependency = True)
+lake.manifest(manifest = "//test/lake:lake-manifest.json")
+use_repo(lake, "batteries")

@@ -1,0 +1,2 @@
+# gazelle:lean_module_root
+# gazelle:lean_external Batteries @batteries//:

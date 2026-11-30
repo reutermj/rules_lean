@@ -1,0 +1,80 @@
+"""Repository rule for one Lake package, with BUILD files generated from its sources."""
+
+load("//lake/private:toml.bzl", "parse_toml")
+load("//lean/private:build_gen.bzl", "generate_lean_build_files")
+
+_STDLIB = "@rules_lean//lean/stdlib:"
+
+def _github_archive(url, rev):
+    """Returns (archive URL, prefix) for a GitHub repository at a commit."""
+    url = url.removesuffix(".git").rstrip("/")
+    if not url.startswith("https://github.com/"):
+        fail("only GitHub packages are supported for now, got %s" % url)
+    return "%s/archive/%s.tar.gz" % (url, rev), "%s-%s" % (url.split("/")[-1], rev)
+
+def _option_lines(options):
+    if not options:
+        return ""
+    return "    options = %s,\n" % json.encode({k: str(v).lower() if type(v) == "bool" else str(v) for k, v in options.items()})
+
+def _lake_package_impl(rctx):
+    archive, prefix = _github_archive(rctx.attr.url, rctx.attr.rev)
+    rctx.download_and_extract(archive, stripPrefix = prefix, sha256 = rctx.attr.sha256)
+
+    # Package configuration: from lakefile.toml, or given explicitly for a lakefile.lean, which is
+    # Lean code that cannot be read without Lean.
+    if rctx.attr.lean_libs:
+        libs = [{"name": name} for name in rctx.attr.lean_libs]
+        package_options = rctx.attr.lean_options
+        src_dir = rctx.attr.src_dir
+    elif rctx.path("lakefile.toml").exists:
+        config = parse_toml(rctx.read("lakefile.toml"))
+        libs = config.get("lean_lib", [])
+        package_options = config.get("leanOptions", {})
+        src_dir = config.get("srcDir", "")
+    else:
+        fail("%s has no lakefile.toml; set lean_libs (and lean_options) for its lakefile.lean" % rctx.attr.package)
+    src_dir = "" if src_dir in (".", "./") else src_dir.rstrip("/")
+
+    module_prefixes = {}
+    for lib in libs:
+        if lib.get("srcDir", src_dir) not in (src_dir, "." if not src_dir else src_dir):
+            fail("%s: lean_lib %s uses its own srcDir, which is not supported yet" % (rctx.attr.package, lib["name"]))
+        options = dict(package_options)
+        options.update(lib.get("leanOptions", {}))
+        attrs = _option_lines(options)
+        attrs += '    package = "%s",\n' % rctx.attr.package
+        attrs += '    visibility = ["//visibility:public"],\n'
+        for root in lib.get("roots", [lib["name"]]):
+            module_prefixes[root] = attrs
+
+    external = {root: _STDLIB for root in ["Init", "Std", "Lean"]}
+    for root, repo in rctx.attr.module_roots.items():
+        if root not in module_prefixes:
+            external[root] = "@%s//:" % repo
+    generate_lean_build_files(
+        rctx,
+        source_root = src_dir,
+        module_prefixes = module_prefixes,
+        kind = "lean_module",
+        load_statement = 'load("@rules_lean//lean:defs.bzl", "lean_module")',
+        external = external,
+        module_aliases = True,
+    )
+    if not rctx.path("BUILD.bazel").exists:
+        rctx.file("BUILD.bazel", "")
+
+lake_package = repository_rule(
+    implementation = _lake_package_impl,
+    doc = "A Lake package fetched from GitHub with `lean_module` targets generated for its libraries.",
+    attrs = {
+        "lean_libs": attr.string_list(doc = "For a lakefile.lean: the `lean_lib` root modules."),
+        "lean_options": attr.string_dict(doc = "For a lakefile.lean: the package's `leanOptions`."),
+        "module_roots": attr.string_dict(doc = "Root module name -> repository of every package in the build, for resolving imports across packages."),
+        "package": attr.string(mandatory = True, doc = "The Lake package name."),
+        "rev": attr.string(mandatory = True, doc = "Git commit."),
+        "sha256": attr.string(doc = "The archive's sha256, if known."),
+        "src_dir": attr.string(doc = "For a lakefile.lean: the package's `srcDir`."),
+        "url": attr.string(mandatory = True, doc = "Git URL of the package."),
+    },
+)

@@ -273,6 +273,32 @@
   },
   "selectedYankedVersions": {},
   "moduleExtensions": {
+    "//lake:extensions.bzl%lake": {
+      "general": {
+        "bzlTransitiveDigest": "99Xdycake2H2kak8IE+avg2Wo6OQJ7WLcVCC+XTrmAM=",
+        "usagesDigest": "NZXI7ndeg0m8+CAmp8DIDMlAMfmtvYJOtYHBT2i2Kag=",
+        "recordedInputs": [
+          "FILE:@@//test/lake/lake-manifest.json b3e238a21611e8799c254261fef66b3d2ee23dde240ffe9764a90e0c169101cb"
+        ],
+        "generatedRepoSpecs": {
+          "batteries": {
+            "repoRuleId": "@@//lake/private:lake_package.bzl%lake_package",
+            "attributes": {
+              "lean_libs": [],
+              "lean_options": {},
+              "module_roots": {
+                "Batteries": "batteries"
+              },
+              "package": "batteries",
+              "rev": "3b21c69529339a002bf23da058d8b9b541d0a785",
+              "sha256": "",
+              "src_dir": "",
+              "url": "https://github.com/leanprover-community/batteries"
+            }
+          }
+        }
+      }
+    },
     "@@pybind11_bazel+//:internal_configure.bzl%internal_configure_extension": {
       "general": {
         "bzlTransitiveDigest": "BsgERqYptkJeeC8wFaLj251IoTZTSy/58WA6kVp0q8I=",

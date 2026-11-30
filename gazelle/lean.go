@@ -36,6 +36,10 @@ const (
 	// Overrides the visibility of generated modules (space-separated labels). Default: the
 	// module root and its subpackages.
 	visibilityDirective = "lean_visibility"
+	// `lean_external <Root> <label prefix>` resolves imports of `<Root>` and its submodules to
+	// `<label prefix><module>`, e.g. `lean_external Batteries @batteries//:` for a package from
+	// the `lake` module extension.
+	externalDirective = "lean_external"
 )
 
 // Import flag -> the `lean_module` attribute listing imports with that flag.
@@ -52,6 +56,8 @@ type leanConfig struct {
 	stdlib string
 	// Visibility of generated modules; nil means the module root's subpackages.
 	visibility []string
+	// Root module name -> label prefix for modules of other repositories.
+	external map[string]string
 }
 
 type leanLang struct{}
@@ -66,7 +72,7 @@ func (*leanLang) RegisterFlags(*flag.FlagSet, string, *config.Config) {}
 func (*leanLang) CheckFlags(*flag.FlagSet, *config.Config) error { return nil }
 
 func (*leanLang) KnownDirectives() []string {
-	return []string{moduleRootDirective, stdlibDirective, visibilityDirective}
+	return []string{moduleRootDirective, stdlibDirective, visibilityDirective, externalDirective}
 }
 
 func getConfig(c *config.Config) *leanConfig {
@@ -89,6 +95,11 @@ func defaultStdlib(c *config.Config) string {
 
 func (*leanLang) Configure(c *config.Config, rel string, f *rule.File) {
 	lc := *getConfig(c)
+	external := map[string]string{}
+	for root, prefix := range lc.external {
+		external[root] = prefix
+	}
+	lc.external = external
 	if f != nil {
 		for _, d := range f.Directives {
 			switch d.Key {
@@ -102,6 +113,12 @@ func (*leanLang) Configure(c *config.Config, rel string, f *rule.File) {
 				}
 			case visibilityDirective:
 				lc.visibility = strings.Fields(d.Value)
+			case externalDirective:
+				if fields := strings.Fields(d.Value); len(fields) == 2 {
+					lc.external[fields[0]] = fields[1]
+				} else {
+					log.Printf("%s: expected `# gazelle:%s <Root> <label prefix>`", rel, externalDirective)
+				}
 			}
 		}
 	}
@@ -211,8 +228,11 @@ func (*leanLang) Resolve(c *config.Config, ix *resolve.RuleIndex, _ *repo.Remote
 	sort.Strings(modules)
 	for _, module := range modules {
 		var dep string
-		if root, _, _ := strings.Cut(module, "."); stdlibRoots[root] && lc.stdlib != "" {
+		root, _, _ := strings.Cut(module, ".")
+		if stdlibRoots[root] && lc.stdlib != "" {
 			dep = lc.stdlib + ":" + module
+		} else if prefix, ok := lc.external[root]; ok {
+			dep = prefix + module
 		} else {
 			results := ix.FindRulesByImportWithConfig(c, resolve.ImportSpec{Lang: languageName, Imp: module}, languageName)
 			if len(results) == 0 {

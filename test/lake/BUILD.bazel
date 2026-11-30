@@ -1,0 +1,22 @@
+load("@rules_lean//lean:defs.bzl", "lean_module", "lean_test")
+
+# gazelle:lean_module_root
+# gazelle:lean_external Batteries @batteries//:
+
+# A module using a Lake package (batteries) fetched by the `lake` module extension.
+lean_test(
+    name = "batteries_test",
+    main = ":BatteriesTest",
+)
+
+lean_module(
+    name = "BatteriesTest",
+    src = "BatteriesTest.lean",
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "BatteriesTest",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//test/lake:__subpackages__"],
+    deps = ["@batteries//:Batteries.Data.List.Basic"],
+)
+
+exports_files(["lake-manifest.json"])

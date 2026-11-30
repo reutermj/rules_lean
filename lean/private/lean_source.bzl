@@ -113,11 +113,10 @@ LEAN_VERSION_PATCH = "{patch}"
     modules = generate_lean_build_files(
         rctx,
         source_root = _SOURCE_ROOT,
-        module_prefixes = _MODULE_PREFIXES,
+        module_prefixes = {prefix: '    visibility = ["//visibility:public"],\n' for prefix in _MODULE_PREFIXES},
         kind = "lean_core_module",
         load_statement = 'load("@rules_lean//lean/private/bootstrap:core_module.bzl", "lean_core_module")',
         prelude = preludes,
-        extra_attrs = '    visibility = ["//visibility:public"],\n',
     )
     for path, overlay_file in overlay.items():
         directory = path[:-len("/BUILD.bazel")] if "/" in path else ""

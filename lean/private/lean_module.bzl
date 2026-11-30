@@ -188,6 +188,9 @@ def _lean_module_impl(ctx):
         json.encode(is_module),
         json.encode({k: _option_value(v) for k, v in ctx.attr.options.items()}),
     ))
+    if ctx.attr.package:
+        # Lake passes the package to disambiguate native symbol names between packages.
+        setup_args.add('"package":%s,' % json.encode(ctx.attr.package))
     setup_args.add('"importArts":{"[anonymous]":[]')
     if is_module and any(["all" in flags for _, flags in deps]):
         # Lean rejects duplicate JSON keys, so a module reached both through `import all` and
@@ -346,6 +349,9 @@ lean_module = rule(
         "module": attr.string(
             doc = "The Lean module name, e.g. `Init.Core`.",
             mandatory = True,
+        ),
+        "package": attr.string(
+            doc = "The Lake package the module belongs to, which prefixes its native symbol names as in Lake builds. Empty for Lean's own modules.",
         ),
         "options": attr.string_dict(
             doc = "Lean options for the module, passed in its setup file. `true`, `false` and integers are converted to JSON booleans and numbers.",

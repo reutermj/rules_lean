@@ -1,6 +1,6 @@
-exports_files(["lean_versions.json"])
-
 load("@gazelle//:def.bzl", "gazelle")
+
+exports_files(["lean_versions.json"])
 
 # Golden test workspaces of the Lean extension, each its own repository.
 # gazelle:exclude gazelle/testdata

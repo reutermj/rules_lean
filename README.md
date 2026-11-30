@@ -77,6 +77,30 @@ lean_binary(
 
 See [examples/hello](examples/hello) for a complete project.
 
+## Lake packages
+
+The `lake` module extension fetches Lake packages from GitHub and generates their BUILD files,
+one `lean_module` per file, named by module:
+
+```starlark
+lake = use_extension("@rules_lean//lake:extensions.bzl", "lake")
+lake.manifest(manifest = "//:lake-manifest.json")  # every package a Lake project pins
+use_repo(lake, "batteries")
+```
+
+```starlark
+lean_module(
+    name = "Main",
+    ...
+    deps = ["@batteries//:Batteries.Data.List.Basic"],
+)
+```
+
+Packages are read from their `lakefile.toml` (`[[lean_lib]]`, `srcDir`, `leanOptions`). A
+`lakefile.lean` is Lean code that Bazel cannot read, so give its settings with
+`lake.config(name = ..., lean_libs = [...], lean_options = {...})`. Single packages can also be
+added with `lake.package(name = ..., url = ..., rev = ...)`.
+
 ## Gazelle
 
 `@rules_lean//gazelle:lean` generates `lean_module` targets: one per `.lean` file, with imports
@@ -102,6 +126,7 @@ gazelle(
 |---|---|
 | `# gazelle:lean_module_root` | Module names are relative to this directory (default: the repository root). |
 | `# gazelle:lean_stdlib <package>` | Package of the standard library targets (default `@rules_lean//lean/stdlib`). |
+| `# gazelle:lean_external <Root> <label prefix>` | Resolves imports of `<Root>.*` to `<label prefix><Module>`, e.g. `lean_external Batteries @batteries//:`. |
 
 ## Bootstrap stages
 
