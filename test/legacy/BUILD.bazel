@@ -1,0 +1,45 @@
+load("@rules_lean//lean:defs.bzl", "lean_module", "lean_test")
+
+# gazelle:lean_module_root
+
+# Legacy (non-`module`) files: `Util` is legacy, and `LegacyTest` is a legacy file importing
+# legacy, module-system (`Triple`) and standard library modules. Module-system files cannot import
+# legacy ones (Lean reports "cannot import non-`module` ... from `module`").
+lean_test(
+    name = "legacy_test",
+    main = ":LegacyTest",
+)
+
+lean_module(
+    name = "LegacyTest",
+    src = "LegacyTest.lean",
+    is_module = False,
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "LegacyTest",
+    public_deps = [
+        ":Triple",
+        ":Util",
+        "@rules_lean//lean/stdlib:Init",
+        "@rules_lean//lean/stdlib:Lean",
+    ],
+    visibility = ["//test/legacy:__subpackages__"],
+)
+
+lean_module(
+    name = "Triple",
+    src = "Triple.lean",
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "Triple",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//test/legacy:__subpackages__"],
+)
+
+lean_module(
+    name = "Util",
+    src = "Util.lean",
+    is_module = False,
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "Util",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//test/legacy:__subpackages__"],
+)

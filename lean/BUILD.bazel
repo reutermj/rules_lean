@@ -1,5 +1,6 @@
 load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 load("//lean/private:bootstrap_stages.bzl", "BOOTSTRAP_STAGES", "DEFAULT_BOOTSTRAP_STAGE")
+load("//lean/private:toolchain.bzl", "lean_runtime")
 
 toolchain_type(
     name = "toolchain_type",
@@ -25,3 +26,9 @@ string_flag(
     )
     for stage in BOOTSTRAP_STAGES
 ]
+
+# The resolved toolchain's runtime, for `lean_binary`/`lean_test` and other `cc_*` rules.
+lean_runtime(
+    name = "runtime",
+    visibility = ["//visibility:public"],
+)

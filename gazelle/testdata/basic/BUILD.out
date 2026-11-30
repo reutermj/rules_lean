@@ -1,0 +1,15 @@
+load("@rules_lean//lean:defs.bzl", "lean_module")
+
+# gazelle:lean_module_root
+
+lean_module(
+    name = "Main",
+    src = "Main.lean",
+    meta_deps = [
+        "//Hello:Greeting",
+        "@rules_lean//lean/stdlib:Init",
+    ],
+    module = "Main",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//:__subpackages__"],
+)

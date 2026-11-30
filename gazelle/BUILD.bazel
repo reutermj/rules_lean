@@ -1,0 +1,40 @@
+load("@gazelle//:def.bzl", "gazelle_binary", "gazelle_generation_test")
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "lean",
+    srcs = [
+        "header.go",
+        "lean.go",
+    ],
+    importpath = "github.com/reutermj/rules_lean/gazelle",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@gazelle//config",
+        "@gazelle//label",
+        "@gazelle//language",
+        "@gazelle//repo",
+        "@gazelle//resolve",
+        "@gazelle//rule",
+    ],
+)
+
+go_test(
+    name = "lean_test",
+    srcs = ["header_test.go"],
+    embed = [":lean"],
+)
+
+gazelle_binary(
+    name = "gazelle_lean",
+    languages = [":lean"],
+    visibility = ["//visibility:public"],
+)
+
+# Golden tests: each directory under testdata/ with a MODULE.bazel is a workspace; Gazelle runs
+# on it and the result must match the BUILD.out files.
+gazelle_generation_test(
+    name = "gazelle_test",
+    gazelle_binary = ":gazelle_lean",
+    test_data = glob(["testdata/**"]),
+)

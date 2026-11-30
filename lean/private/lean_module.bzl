@@ -23,7 +23,8 @@ _LeanClosureInfo = provider(
     doc = """Import artifacts needed when reaching a module in one particular way.
 
 Both depsets hold each module's artifacts as one contiguous group in `importArts` order
-(`.olean`, `.olean.server`, `.olean.private`, `.ir.sig`, `.ir`), which `_setup_member` relies on.""",
+(`.olean`, `.olean.server`, `.olean.private`, `.ir.sig`, `.ir`; a legacy, non-`module` file only
+has its `.olean`), which `_setup_member` relies on.""",
     fields = {
         "plain_files": "depset of modules' exported artifacts",
         "all_files": "depset of modules' artifacts including `.olean.private`",
@@ -37,10 +38,18 @@ LeanModuleInfo = provider(
         "public_closure": "_LeanClosureInfo for a plain import of this module.",
         "full_closure": "_LeanClosureInfo for a `meta import` of this module.",
         "all_closure": "_LeanClosureInfo for an `import all` of this module.",
+        "private_closure": "_LeanClosureInfo for an import from a legacy (non-`module`) file, which loads every transitively imported module with its private data.",
     },
 )
 
-_IMPORT_FLAGS = ["public", "meta", "all"]
+# Attribute -> the import flag it adds. A label in several of these attributes gets the union of
+# their flags, e.g. `public meta import M` lists `M` in both `public_deps` and `meta_deps`.
+_DEPS_ATTRS = {
+    "all_deps": "all",
+    "deps": None,
+    "meta_deps": "meta",
+    "public_deps": "public",
+}
 
 def _option_value(value):
     # `LeanOptions` in the setup file are typed JSON values.
@@ -65,14 +74,25 @@ _LEANC_COPTS = [
     "-w",
 ]
 
-def _artifact_module(file):
-    # Outputs are declared at `<package>/lib/lean/<Module/Path>.<ext>`; `short_path` is the same in
-    # every configuration, unlike `path`.
+# Output directories of module-system and legacy files. `_setup_member` tells them apart by
+# directory, since a legacy `.olean` is a complete `importArts` entry on its own.
+_MODULE_DIR = "lib/lean/"
+_LEGACY_DIR = "lib/legacy/"
+
+def _package_prefix(file):
+    # `short_path` is the same in every configuration, unlike `path`.
     prefix = ("../%s/" % file.owner.workspace_name) if file.owner.workspace_name else ""
     if file.owner.package:
         prefix += file.owner.package + "/"
-    prefix += "lib/lean/"
-    module_path = file.short_path[len(prefix):]
+    return prefix
+
+def _is_legacy_artifact(file):
+    return file.short_path.startswith(_package_prefix(file) + _LEGACY_DIR)
+
+def _artifact_module(file):
+    # Outputs are declared at `<package>/lib/{lean,legacy}/<Module/Path>.<ext>`.
+    out_dir = _LEGACY_DIR if _is_legacy_artifact(file) else _MODULE_DIR
+    module_path = file.short_path[len(_package_prefix(file)) + len(out_dir):]
     return module_path[:module_path.index(".")].replace("/", ".")
 
 def _setup_member(file):
@@ -83,7 +103,8 @@ def _setup_member(file):
     """
     path = json.encode(file.path)
     if file.basename.endswith(".olean"):
-        return ",%s:[[%s" % (json.encode(_artifact_module(file)), path)
+        member = ",%s:[[%s" % (json.encode(_artifact_module(file)), path)
+        return member + "]]" if _is_legacy_artifact(file) else member
     if file.basename.endswith(".ir.sig"):
         return "],[" + path
     if file.basename.endswith(".ir"):
@@ -106,34 +127,55 @@ def _import_closures(dep, flags):
         closures.append(info.all_closure)
     return closures or [info.public_closure]
 
-def _parse_kind(kind):
-    flags = kind.split(" ") if kind else []
-    for flag in flags:
-        if flag not in _IMPORT_FLAGS:
-            fail("unsupported import kind %r; expected space-separated flags from %r" % (kind, _IMPORT_FLAGS))
-    return flags
+def _imports(ctx):
+    """Returns the module's direct imports as a list of (target, set of flags)."""
+    flags = {}
+    targets = {}
+    for attr, flag in _DEPS_ATTRS.items():
+        for dep in getattr(ctx.attr, attr):
+            key = str(dep.label)
+            targets[key] = dep
+            flags.setdefault(key, {})
+            if flag:
+                flags[key][flag] = None
+    return [(targets[key], flags[key]) for key in sorted(targets)]
 
 def _lean_module_impl(ctx):
     module = ctx.attr.module
-    deps = [(dep, _parse_kind(kind)) for dep, kind in ctx.attr.deps.items()]
+    deps = _imports(ctx)
 
     lean_toolchain = ctx.toolchains[LEAN_TOOLCHAIN_TYPE]
+    is_module = ctx.attr.is_module
     module_path = module.replace(".", "/")
-    out_dir = "lib/lean/" + module_path
+    out_dir = (_MODULE_DIR if is_module else _LEGACY_DIR) + module_path
     olean = ctx.actions.declare_file(out_dir + ".olean")
-    olean_server = ctx.actions.declare_file(out_dir + ".olean.server")
-    olean_private = ctx.actions.declare_file(out_dir + ".olean.private")
     ilean = ctx.actions.declare_file(out_dir + ".ilean")
-    ir_sig = ctx.actions.declare_file(out_dir + ".ir.sig")
-    ir = ctx.actions.declare_file(out_dir + ".ir")
     c_file = ctx.actions.declare_file("lib/temp/" + module_path + ".c")
+    if is_module:
+        olean_server = ctx.actions.declare_file(out_dir + ".olean.server")
+        olean_private = ctx.actions.declare_file(out_dir + ".olean.private")
+        ir_sig = ctx.actions.declare_file(out_dir + ".ir.sig")
+        ir = ctx.actions.declare_file(out_dir + ".ir")
+        # Lean writes these next to the `.olean` for module-system files only.
+        extra_outputs = [olean_server, olean_private, ir_sig, ir]
+        exported_files = [olean, olean_server, ir_sig, ir]
+        all_files = [olean, olean_server, olean_private, ir_sig, ir]
+    else:
+        extra_outputs = []
+        exported_files = [olean]
+        all_files = []
 
-    # What this module needs for its own direct imports.
-    imports = _closure(transitive = [
-        closure
-        for dep, flags in deps
-        for closure in _import_closures(dep, flags)
-    ])
+    # What this module needs for its own direct imports. A legacy file imports at Lean's private
+    # level, which loads every transitive import with its private data (`importLevel` in
+    # src/lake/Lake/Build/Module.lean).
+    if is_module:
+        imports = _closure(transitive = [
+            closure
+            for dep, flags in deps
+            for closure in _import_closures(dep, flags)
+        ])
+    else:
+        imports = _closure(transitive = [dep[LeanModuleInfo].private_closure for dep, _ in deps])
 
     # The setup file is the action's own parameter file, so Bazel writes it with every artifact path
     # mapped like the rest of the command line. `[anonymous]` is a placeholder member that lets
@@ -141,25 +183,29 @@ def _lean_module_impl(ctx):
     setup_args = ctx.actions.args()
     setup_args.set_param_file_format("multiline")
     setup_args.use_param_file("--setup=%s", use_always = True)
-    setup_args.add('{"name":%s,"isModule":true,"dynlibs":[],"plugins":[],"options":%s,' % (
+    setup_args.add('{"name":%s,"isModule":%s,"dynlibs":[],"plugins":[],"options":%s,' % (
         json.encode(module),
+        json.encode(is_module),
         json.encode({k: _option_value(v) for k, v in ctx.attr.options.items()}),
     ))
     setup_args.add('"importArts":{"[anonymous]":[]')
-    if any(["all" in flags for _, flags in deps]):
+    if is_module and any(["all" in flags for _, flags in deps]):
         # Lean rejects duplicate JSON keys, so a module reached both through `import all` and
         # otherwise must appear once, with the widest artifacts (Lake's "no demotion" rule). Only
         # modules with a direct `import all` can see `.olean.private` at all, so only they pay for
         # flattening their closure here.
-        all_files = imports.all_files.to_list()
-        widened = {_artifact_module(f): None for f in all_files if f.basename.endswith(".olean")}
+        widest_files = imports.all_files.to_list()
+        widened = {_artifact_module(f): None for f in widest_files if f.basename.endswith(".olean")}
         setup_args.add_all(
-            [f for f in imports.plain_files.to_list() if _artifact_module(f) not in widened] + all_files,
+            [f for f in imports.plain_files.to_list() if _artifact_module(f) not in widened] + widest_files,
             map_each = _setup_member,
         )
     else:
-        # Expanded lazily from the depset so analysis never flattens the import closure.
+        # Expanded lazily from the depsets so analysis never flattens the import closure. Without
+        # an `import all`, a module appears in only one of them: module-system importers see no
+        # private data, and legacy importers see every module-system module with it.
         setup_args.add_all(imports.plain_files, map_each = _setup_member)
+        setup_args.add_all(imports.all_files, map_each = _setup_member)
     setup_args.add("}}")
 
     args = ctx.actions.args()
@@ -172,7 +218,7 @@ def _lean_module_impl(ctx):
         executable = lean_toolchain.compiler,
         arguments = [args, setup_args],
         inputs = depset([ctx.file.src], transitive = [imports.plain_files, imports.all_files]),
-        outputs = [olean, olean_server, olean_private, ilean, ir_sig, ir, c_file],
+        outputs = [olean, ilean, c_file] + extra_outputs,
         mnemonic = "LeanCompile",
         progress_message = "Compiling Lean module %s" % module,
         toolchain = LEAN_TOOLCHAIN_TYPE,
@@ -182,7 +228,6 @@ def _lean_module_impl(ctx):
         execution_requirements = {"supports-path-mapping": "1"},
     )
 
-    exported_files = [olean, olean_server, ir_sig, ir]
     public_closure = _closure(
         plain_files = exported_files,
         transitive = [
@@ -198,12 +243,19 @@ def _lean_module_impl(ctx):
         transitive = [dep[LeanModuleInfo].full_closure for dep, _ in deps],
     )
     all_closure = _closure(
-        all_files = [olean, olean_server, olean_private, ir_sig, ir],
+        # A legacy file has no private data to widen to.
+        plain_files = [] if is_module else exported_files,
+        all_files = all_files,
         transitive = [
             closure
             for dep, flags in deps
             for closure in _import_closures(dep, flags)
         ],
+    )
+    private_closure = _closure(
+        plain_files = [] if is_module else exported_files,
+        all_files = all_files,
+        transitive = [dep[LeanModuleInfo].private_closure for dep, _ in deps],
     )
 
     cc_info = _compile_c(ctx, c_file, deps, lean_toolchain.lean_h)
@@ -215,11 +267,12 @@ def _lean_module_impl(ctx):
             public_closure = public_closure,
             full_closure = full_closure,
             all_closure = all_closure,
+            private_closure = private_closure,
         ),
         cc_info,
         OutputGroupInfo(
             c = depset([c_file]),
-            olean = depset([olean, olean_server, olean_private]),
+            olean = depset([olean] + extra_outputs),
         ),
     ]
 
@@ -267,9 +320,25 @@ lean_module = rule(
     implementation = _lean_module_impl,
     doc = "Compiles one Lean module to its artifacts and a C object.",
     attrs = {
-        "deps": attr.label_keyed_string_dict(
-            doc = "Direct imports, mapped to their kind: space-separated flags from `public`, `meta` and `all` (empty for a plain private import).",
+        "all_deps": attr.label_list(
+            doc = "Modules imported with `import all`.",
             providers = [LeanModuleInfo, CcInfo],
+        ),
+        "deps": attr.label_list(
+            doc = "Modules imported with a plain (private) `import`.",
+            providers = [LeanModuleInfo, CcInfo],
+        ),
+        "meta_deps": attr.label_list(
+            doc = "Modules imported with `meta import`.",
+            providers = [LeanModuleInfo, CcInfo],
+        ),
+        "public_deps": attr.label_list(
+            doc = "Modules imported with `public import`.",
+            providers = [LeanModuleInfo, CcInfo],
+        ),
+        "is_module": attr.bool(
+            doc = "Whether the file starts with `module` (the module system). Legacy files produce only an `.olean` and import with Lean's private level.",
+            default = True,
         ),
         "lean_args": attr.string_list(
             doc = "Additional command-line arguments for `lean`, e.g. `-DwarningAsError=true`.",

@@ -1,0 +1,114 @@
+# rules_lean
+
+Bazel rules for [Lean 4](https://lean-lang.org). Every Lean module is its own Bazel target and is
+compiled by one action, so builds cache and run remotely module by module.
+
+The Lean compiler is built from source: Bazel bootstraps it from the C committed in the Lean
+repository (stage0) through stage1 to stage2, the stage Lean releases ship. Its C/C++ is compiled
+with whatever C/C++ toolchain your build registers. This repository uses
+[hermetic-llvm](https://github.com/hermeticbuild/hermetic-llvm).
+
+## Setup
+
+`MODULE.bazel`:
+
+```starlark
+bazel_dep(name = "rules_lean")
+git_override(
+    module_name = "rules_lean",
+    commit = "<commit>",
+    remote = "https://github.com/reutermj/rules_lean",
+)
+
+# A C/C++ toolchain for the compiler, the runtime and Lean's generated C, e.g.:
+bazel_dep(name = "llvm", version = "0.8.27")
+register_toolchains("@llvm//toolchain:all")
+```
+
+`.bazelrc`:
+
+```
+# Lets user code reuse the standard library the compiler was built from instead of compiling it
+# again in every configuration (see docs/issues/path-mapping.md). Reuse across builds also needs
+# a disk or remote cache.
+build --experimental_output_paths=strip
+build '--modify_execution_info=^(?!LeanCompile$).*=-supports-path-mapping'
+```
+
+The first build bootstraps the compiler: about 10 minutes from a cold cache on a 32-core machine,
+and cached after that.
+
+## Rules
+
+Load them from `@rules_lean//lean:defs.bzl`.
+
+| Rule | Purpose |
+|---|---|
+| `lean_module` | One `.lean` file. Its imports are listed by keyword: `deps` (`import`), `public_deps`, `meta_deps` and `all_deps`. `public meta import M` lists `M` in both `public_deps` and `meta_deps`. Set `is_module = False` for legacy files without a `module` header. |
+| `lean_binary` | A program whose `main` is a Lean module's `main`; a `cc_binary` underneath. |
+| `lean_test` | Like `lean_binary`; passes when `main` exits with code 0. |
+| `lean_library` | A group of modules plus the Lean runtime as a `CcInfo`, for C/C++ programs calling into Lean. |
+
+Lean's standard library is available as `@rules_lean//lean/stdlib:<Module>`, e.g.
+`@rules_lean//lean/stdlib:Lean.Elab.Command`.
+
+```starlark
+load("@rules_lean//lean:defs.bzl", "lean_binary", "lean_module")
+
+lean_module(
+    name = "Main",
+    src = "Main.lean",
+    module = "Main",
+    # Every file without `prelude` implicitly imports `Init` and `meta`-imports it.
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    deps = ["//hello/Hello:Greeting"],
+)
+
+lean_binary(
+    name = "hello",
+    main = ":Main",
+)
+```
+
+See [examples/hello](examples/hello) for a complete project.
+
+## Gazelle
+
+`@rules_lean//gazelle:lean` generates `lean_module` targets: one per `.lean` file, with imports
+resolved to labels, including the implicit `Init` import. `lean_binary` and `lean_test` are
+written by hand and kept by Gazelle.
+
+```starlark
+# BUILD.bazel
+load("@gazelle//:def.bzl", "gazelle", "gazelle_binary")
+
+gazelle_binary(
+    name = "gazelle_bin",
+    languages = ["@rules_lean//gazelle:lean"],
+)
+
+gazelle(
+    name = "gazelle",
+    gazelle = ":gazelle_bin",
+)
+```
+
+| Directive | Meaning |
+|---|---|
+| `# gazelle:lean_module_root` | Module names are relative to this directory (default: the repository root). |
+| `# gazelle:lean_stdlib <package>` | Package of the standard library targets (default `@rules_lean//lean/stdlib`). |
+
+## Bootstrap stages
+
+`--@rules_lean//lean:bootstrap_stage=stage0|stage1|stage2` selects which compiler builds Lean code;
+the default is `stage2`. A lower stage helps while changing the compiler itself. Set
+`--repo_env=RULES_LEAN_LEAN4_PATH=/path/to/lean4` to build from a local Lean checkout instead of
+the pinned commit.
+
+## Limitations
+
+- Tested on Linux x86-64 only.
+- Lake, `leanir` (separate code generation), plugins and shared libraries are not supported yet.
+- Module-system files cannot import legacy files; Lean itself rejects this.
+- See [docs/issues](docs/issues) for known issues.

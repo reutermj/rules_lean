@@ -1,0 +1,10 @@
+load("@gazelle//:def.bzl", "gazelle")
+
+# Golden test workspaces of the Lean extension, each its own repository.
+# gazelle:exclude gazelle/testdata
+
+# bazel run //:gazelle_update
+gazelle(
+    name = "gazelle_update",
+    gazelle = "//gazelle:gazelle_lean",
+)

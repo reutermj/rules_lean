@@ -1,0 +1,22 @@
+load("@rules_lean//lean:defs.bzl", "lean_module")
+
+lean_module(
+    name = "Core",
+    src = "Core.lean",
+    module = "Hello.Core",
+    public_deps = ["@rules_lean//lean/stdlib:Init.Prelude"],
+    visibility = ["//:__subpackages__"],
+)
+
+lean_module(
+    name = "Greeting",
+    src = "Greeting.lean",
+    all_deps = [":Core"],
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "Hello.Greeting",
+    public_deps = [
+        "@rules_lean//lean/stdlib:Init",
+        "@rules_lean//lean/stdlib:Std.Data.HashMap",
+    ],
+    visibility = ["//:__subpackages__"],
+)

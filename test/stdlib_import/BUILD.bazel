@@ -1,14 +1,17 @@
-load("//lean/private:lean_module.bzl", "lean_module")
+load("@rules_lean//lean:defs.bzl", "lean_module")
 
-# A user module importing Lean's standard library through `@lean4//stdlib`. It must reuse the
-# standard library the compiler was built from instead of compiling it again.
+# gazelle:lean_module_root
+
+# A user module importing Lean's standard library. It must reuse the standard library the compiler
+# was built from instead of compiling it again (see docs/issues/path-mapping.md).
 lean_module(
     name = "Hello",
     src = "Hello.lean",
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
     module = "Hello",
-    deps = {
-        # Implicit `import Init` and `meta import Init` of a file without `prelude`.
-        "@lean4//stdlib:Init": "public meta",
-        "@lean4//stdlib:Lean": "public",
-    },
+    public_deps = [
+        "@rules_lean//lean/stdlib:Init",
+        "@rules_lean//lean/stdlib:Lean",
+    ],
+    visibility = ["//test/stdlib_import:__subpackages__"],
 )

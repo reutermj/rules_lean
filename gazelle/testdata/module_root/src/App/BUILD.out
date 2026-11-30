@@ -1,0 +1,25 @@
+load("@rules_lean//lean:defs.bzl", "lean_module")
+
+lean_module(
+    name = "Main",
+    src = "Main.lean",
+    is_module = False,
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "App.Main",
+    public_deps = [
+        ":Util",
+        "@rules_lean//lean/stdlib:Init",
+        "@rules_lean//lean/stdlib:Lean",
+    ],
+    visibility = ["//src:__subpackages__"],
+)
+
+lean_module(
+    name = "Util",
+    src = "Util.lean",
+    is_module = False,
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "App.Util",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//src:__subpackages__"],
+)

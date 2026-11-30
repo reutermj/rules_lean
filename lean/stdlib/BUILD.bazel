@@ -1,0 +1,16 @@
+# Lean's standard library for code built with rules_lean, e.g. `@rules_lean//lean/stdlib:Init`.
+#
+# Aliases to `@lean4//stdlib`, which users cannot name directly: rules_lean creates that
+# repository, so its name is only visible inside rules_lean.
+
+load("//lean/private/bootstrap:lean4_modules.bzl", "LEAN4_MODULES")
+
+package(default_visibility = ["//visibility:public"])
+
+[
+    alias(
+        name = module,
+        actual = "@lean4//stdlib:" + module,
+    )
+    for module in LEAN4_MODULES
+]

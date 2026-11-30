@@ -195,12 +195,32 @@ def lean_cpp_stage(stage, src_dir, is_stage0, githash, version_substitutions):
         alwayslink = True,
     )
 
+    # `lean_initialize()`, which the generated initializer of every module using the `Lean`
+    # package calls.
+    cc_library(
+        name = stage + "_initialize",
+        srcs = [src_dir + "/initialize/init.cpp"],
+        copts = _CXXOPTS,
+        deps = [
+            ":%s_cpp_headers" % stage,
+            ":%s_leancpp" % stage,
+        ],
+        alwayslink = True,
+    )
+
+    # The runtime a Lean program links: the C runtime, the kernel and `lean_initialize()`.
+    cc_library(
+        name = stage + "_runtime",
+        deps = [
+            ":%s_initialize" % stage,
+            ":%s_leancpp" % stage,
+            ":%s_leanrt" % stage,
+        ],
+    )
+
     cc_library(
         name = stage + "_leanshell",
-        srcs = [
-            src_dir + "/initialize/init.cpp",
-            src_dir + "/util/shell.cpp",
-        ],
+        srcs = [src_dir + "/util/shell.cpp"],
         copts = _CXXOPTS,
         deps = [":%s_cpp_headers" % stage],
         alwayslink = True,
@@ -233,8 +253,7 @@ def lean_executable(name, cpp_stage, stdlib):
         ],
         deps = [
             ":%s_lean_main" % cpp_stage,
-            ":%s_leancpp" % cpp_stage,
-            ":%s_leanrt" % cpp_stage,
             ":%s_leanshell" % cpp_stage,
+            ":%s_runtime" % cpp_stage,
         ] + stdlib,
     )

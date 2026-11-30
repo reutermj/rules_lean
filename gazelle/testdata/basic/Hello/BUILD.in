@@ -1,0 +1,8 @@
+load("@rules_lean//lean:defs.bzl", "lean_module")
+
+# The file is gone, so Gazelle removes this target.
+lean_module(
+    name = "Removed",
+    src = "Removed.lean",
+    module = "Hello.Removed",
+)

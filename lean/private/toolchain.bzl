@@ -8,6 +8,7 @@ def _lean_toolchain_impl(ctx):
     return [platform_common.ToolchainInfo(
         compiler = ctx.attr.compiler[DefaultInfo].files_to_run,
         lean_h = ctx.attr.lean_h[CcInfo],
+        runtime = ctx.attr.runtime[CcInfo],
     )]
 
 lean_toolchain = rule(
@@ -25,5 +26,19 @@ lean_toolchain = rule(
             mandatory = True,
             providers = [CcInfo],
         ),
+        "runtime": attr.label(
+            doc = "`cc_library` with the runtime a Lean program links: the C runtime, the kernel and `lean_initialize()`.",
+            mandatory = True,
+            providers = [CcInfo],
+        ),
     },
+)
+
+def _lean_runtime_impl(ctx):
+    return [ctx.toolchains[LEAN_TOOLCHAIN_TYPE].runtime]
+
+lean_runtime = rule(
+    implementation = _lean_runtime_impl,
+    doc = "Forwards the resolved Lean toolchain's runtime, so `cc_*` rules can depend on it.",
+    toolchains = [LEAN_TOOLCHAIN_TYPE],
 )

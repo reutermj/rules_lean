@@ -1,0 +1,1 @@
+bazel_dep(name = "rules_lean", version = "0.0.1")
