@@ -1,16 +1,17 @@
 """Module extension that selects the Lean version rules_lean bootstraps.
 
     lean = use_extension("@rules_lean//lean:extensions.bzl", "lean")
-    lean.toolchain(version = "v4.37.0-rc1")
+    lean.toolchain(version = "v4.36.0")
 
-The version must be a key of `lean_versions.json` (tags and commits of
-https://github.com/leanprover/lean4), unless `url` and `sha256` are given. The root module's
+The version must be a key of `lean_versions.json`, unless `url` and `sha256` are given. It lists
+stable releases only, each patched on a `rules_lean/<release>` branch of
+https://github.com/reutermj/lean4 so Lean can import library bundles. The root module's
 choice wins; otherwise the first module that asks for a version decides.
 """
 
 load("//lean/private:lean_source.bzl", "lean_source")
 
-DEFAULT_VERSION = "v4.37.0-rc1"
+DEFAULT_VERSION = "v4.36.0"
 
 _VERSIONS = Label("//:lean_versions.json")
 

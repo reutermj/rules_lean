@@ -17,7 +17,7 @@ import sys
 import time
 
 bench, patched_lean, bundle_tool = sys.argv[1:4]
-toolchain = os.path.join(bench, "lean-4.37.0-rc1-linux")
+toolchain = os.path.join(bench, "lean-4.36.0-linux")
 official_lean = os.path.join(toolchain, "bin/lean")
 stdlib = os.path.join(toolchain, "lib/lean")
 mathlib = os.path.join(bench, "mathlib")

@@ -276,10 +276,10 @@
     "//lake:extensions.bzl%lake": {
       "general": {
         "bzlTransitiveDigest": "LpNd9ED35VLvUIT7/IIxYkFjrEbbLvmOGMvyuwWTVj0=",
-        "usagesDigest": "tKMpjrHe0MyX49k1dtWfGd4LOAHS3CKl2n0QX1uTbPk=",
+        "usagesDigest": "rVEK+iXNXOKSAE1YUJFju3gPTarGBpykUrWT8MUOXLw=",
         "recordedInputs": [
-          "FILE:@@//test/lake/lake-manifest.json b3e238a21611e8799c254261fef66b3d2ee23dde240ffe9764a90e0c169101cb",
-          "FILE:@@//test/mathlib/lake-manifest.json f29d26c8e0c8036736194328197bfd3e4542ee7431793a1d5b31a700a49bd2d5"
+          "FILE:@@//test/lake/lake-manifest.json 7b942e25f4f165785cbfc5c7caa5f44d49e195e7fb84ca50535db4e495975d38",
+          "FILE:@@//test/mathlib/lake-manifest.json 11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
         ],
         "generatedRepoSpecs": {
           "mathlib": {
@@ -313,7 +313,7 @@
                 "Cli": "Cli"
               },
               "package": "mathlib",
-              "rev": "af798d578731413b44689948db4669bd16a8aad9",
+              "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/mathlib4"
@@ -337,7 +337,7 @@
                 "Cli": "Cli"
               },
               "package": "batteries",
-              "rev": "3b21c69529339a002bf23da058d8b9b541d0a785",
+              "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/batteries"
@@ -361,7 +361,7 @@
                 "Cli": "Cli"
               },
               "package": "plausible",
-              "rev": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+              "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/plausible"
@@ -385,7 +385,7 @@
                 "Cli": "Cli"
               },
               "package": "LeanSearchClient",
-              "rev": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+              "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/LeanSearchClient"
@@ -409,7 +409,7 @@
                 "Cli": "Cli"
               },
               "package": "importGraph",
-              "rev": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+              "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/import-graph"
@@ -435,7 +435,7 @@
                 "Cli": "Cli"
               },
               "package": "proofwidgets",
-              "rev": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+              "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/ProofWidgets4"
@@ -459,7 +459,7 @@
                 "Cli": "Cli"
               },
               "package": "aesop",
-              "rev": "637fdbb8689a3387a82568b07355231f892144d7",
+              "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/aesop"
@@ -483,7 +483,7 @@
                 "Cli": "Cli"
               },
               "package": "Qq",
-              "rev": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+              "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover-community/quote4"
@@ -507,7 +507,7 @@
                 "Cli": "Cli"
               },
               "package": "Cli",
-              "rev": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+              "rev": "50810f72af7618bee62fe9800dc26e806c188703",
               "sha256": "",
               "src_dir": "",
               "url": "https://github.com/leanprover/lean4-cli"

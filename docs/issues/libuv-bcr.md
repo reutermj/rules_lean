@@ -2,7 +2,7 @@
 
 ## Problem
 
-Lean before 4.38 (e.g. v4.37.0-rc1, which Mathlib pins) uses `UV_ENOEXEC`, added in libuv 1.50.
+Lean before 4.38 (e.g. v4.36.0) uses `UV_ENOEXEC`, added in libuv 1.50.
 The Bazel Central Registry's newest libuv is 1.48.0.bcr.2.
 
 ## Current workaround

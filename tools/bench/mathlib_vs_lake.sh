@@ -20,8 +20,8 @@ RULES_LEAN=$(cd "$(dirname "$0")/../.." && pwd)
 BENCH=${1:-$RULES_LEAN/../rules_lean-bench}
 mkdir -p "$BENCH"
 BENCH=$(cd "$BENCH" && pwd)
-MATHLIB_REV=af798d578731413b44689948db4669bd16a8aad9
-LEAN_RELEASE=v4.37.0-rc1
+MATHLIB_REV=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+LEAN_RELEASE=v4.36.0
 BAZEL_FLAGS=(--repo_env=RULES_LEAN_LEAN4_PATH=${LEAN4_PATH:-})
 # shellcheck disable=SC2206
 BAZEL_FLAGS+=(${BAZEL_EXTRA:-})

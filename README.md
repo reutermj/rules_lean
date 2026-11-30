@@ -22,7 +22,7 @@ git_override(
 
 # Optional: the Lean version to bootstrap (default: see lean/extensions.bzl).
 lean = use_extension("@rules_lean//lean:extensions.bzl", "lean")
-lean.toolchain(version = "v4.37.0-rc1")
+lean.toolchain(version = "v4.36.0")
 
 # A C/C++ toolchain for the compiler, the runtime and Lean's generated C, e.g.:
 bazel_dep(name = "llvm", version = "0.8.27")
@@ -139,11 +139,13 @@ the pinned commit.
 
 ```starlark
 lean = use_extension("@rules_lean//lean:extensions.bzl", "lean")
-lean.toolchain(version = "v4.37.0-rc1")
+lean.toolchain(version = "v4.36.0")
 ```
 
-`version` is a key of [lean_versions.json](lean_versions.json) (tags and commits of
-https://github.com/leanprover/lean4). Other versions work with
+`version` is a key of [lean_versions.json](lean_versions.json). Only stable releases are listed.
+Each points at a `rules_lean/<release>` branch of https://github.com/reutermj/lean4: the release
+plus a small patch that lets Lean import library bundles (see docs/performance.md). Other
+versions work with
 `lean.toolchain(url = ..., sha256 = ..., strip_prefix = ...)`. The BUILD files for Lean's own
 modules are generated when the sources are fetched, so no per-version files are needed. The
 header grammar both parsers use is [lean/private/header/spec.json](lean/private/header/spec.json);

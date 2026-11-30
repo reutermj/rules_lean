@@ -1,12 +1,7 @@
 {
-  "v4.37.0-rc1": {
-    "url": "https://github.com/leanprover/lean4/archive/refs/tags/v4.37.0-rc1.tar.gz",
-    "sha256": "bbe9c0b7783525661eb9a6a62a105241b93e3638eea2345fb2e93636d0e7b21e",
-    "strip_prefix": "lean4-4.37.0-rc1"
-  },
-  "3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7": {
-    "url": "https://github.com/leanprover/lean4/archive/3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7.tar.gz",
-    "sha256": "eda3bd7320a986984fc46e6097c36fe2ee782feeceae91f02bf6ae95e31da2a4",
-    "strip_prefix": "lean4-3e00134f7966ba8eb89c8e50c88c3b2c4e5d44a7"
+  "v4.36.0": {
+    "url": "https://github.com/reutermj/lean4/archive/19c5b61bdfeec69dfdd5bb112e184fae8e2310e7.tar.gz",
+    "sha256": "1242887872fd6c7725c77896bbd91559bc8e0137f3626490d9b2631b2fa736c3",
+    "strip_prefix": "lean4-19c5b61bdfeec69dfdd5bb112e184fae8e2310e7"
   }
 }
