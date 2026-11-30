@@ -2,7 +2,7 @@
 
 ## Guidelines
 
-* **DO NOT** commit directly to the main branch; **YOU MUST** create a new feature branch for all changes
+* While the project is moving fast, commit on `main` and push directly to `origin/main`; no pull requests for now. Revisit once the rules stabilize.
 
 ## Runbooks
 
