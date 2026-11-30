@@ -22,12 +22,14 @@ load(":toolchain.bzl", "LEAN_TOOLCHAIN_TYPE")
 _LeanClosureInfo = provider(
     doc = """Import artifacts needed when reaching a module in one particular way.
 
-Both depsets hold each module's artifacts as one contiguous group in `importArts` order
-(`.olean`, `.olean.server`, `.olean.private`, `.ir.sig`, `.ir`; a legacy, non-`module` file only
-has its `.olean`), which `_setup_member` relies on.""",
+`plain_files` and `all_files` list every artifact of each module for the setup file, as one
+contiguous group in `importArts` order (`.olean`, `.olean.server`, `.olean.private`, `.ir.sig`,
+`.ir`; a legacy, non-`module` file only has its `.olean`), which `_setup_member` relies on. Lean
+only opens the parts an import needs, so `inputs` holds just those: the action's real inputs.""",
     fields = {
-        "plain_files": "depset of modules' exported artifacts",
-        "all_files": "depset of modules' artifacts including `.olean.private`",
+        "plain_files": "depset of modules' exported artifacts, for the setup file",
+        "all_files": "depset of modules' artifacts including `.olean.private`, for the setup file",
+        "inputs": "depset of the artifacts Lean reads for this kind of import",
     },
 )
 
@@ -111,10 +113,11 @@ def _setup_member(file):
         return "," + path + "]]"
     return "," + path
 
-def _closure(plain_files = [], all_files = [], transitive = []):
+def _closure(plain_files = [], all_files = [], inputs = [], transitive = []):
     return _LeanClosureInfo(
         plain_files = depset(plain_files, transitive = [c.plain_files for c in transitive]),
         all_files = depset(all_files, transitive = [c.all_files for c in transitive]),
+        inputs = depset(inputs, transitive = [c.inputs for c in transitive]),
     )
 
 def _import_closures(dep, flags):
@@ -160,10 +163,22 @@ def _lean_module_impl(ctx):
         extra_outputs = [olean_server, olean_private, ir_sig, ir]
         exported_files = [olean, olean_server, ir_sig, ir]
         all_files = [olean, olean_server, olean_private, ir_sig, ir]
+
+        # What Lean reads per kind of import when compiling a module-system file
+        # (`importModulesCore` in src/Lean/Environment.lean): plain and `public` imports need only
+        # the `.olean`; `meta` imports also need IR (`needsIRTrans`); `import all` loads private
+        # data, which also needs `.olean.server`. `.olean.server` is otherwise only for the
+        # language server.
+        plain_inputs = [olean]
+        meta_inputs = [olean, ir_sig, ir]
+        all_inputs = all_files
     else:
         extra_outputs = []
         exported_files = [olean]
         all_files = []
+        plain_inputs = [olean]
+        meta_inputs = [olean]
+        all_inputs = [olean]
 
     # What this module needs for its own direct imports. A legacy file imports at Lean's private
     # level, which loads every transitive import with its private data (`importLevel` in
@@ -220,10 +235,7 @@ def _lean_module_impl(ctx):
     ctx.actions.run(
         executable = lean_toolchain.compiler,
         arguments = [args, setup_args],
-        inputs = depset(
-            [ctx.file.src] + ctx.files.compile_data,
-            transitive = [imports.plain_files, imports.all_files],
-        ),
+        inputs = depset([ctx.file.src] + ctx.files.compile_data, transitive = [imports.inputs]),
         outputs = [olean, ilean, c_file] + extra_outputs,
         mnemonic = "LeanCompile",
         progress_message = "Compiling Lean module %s" % module,
@@ -236,6 +248,7 @@ def _lean_module_impl(ctx):
 
     public_closure = _closure(
         plain_files = exported_files,
+        inputs = plain_inputs,
         transitive = [
             # Along a chain of `public` imports, `all` does not widen anything (Lake's
             # `importAll && imp.importAll` with `importAll = false`); `meta` still does.
@@ -246,12 +259,14 @@ def _lean_module_impl(ctx):
     )
     full_closure = _closure(
         plain_files = exported_files,
+        inputs = meta_inputs,
         transitive = [dep[LeanModuleInfo].full_closure for dep, _ in deps],
     )
     all_closure = _closure(
         # A legacy file has no private data to widen to.
         plain_files = [] if is_module else exported_files,
         all_files = all_files,
+        inputs = all_inputs,
         transitive = [
             closure
             for dep, flags in deps
@@ -261,6 +276,8 @@ def _lean_module_impl(ctx):
     private_closure = _closure(
         plain_files = [] if is_module else exported_files,
         all_files = all_files,
+        # A legacy importer loads everything at Lean's private level.
+        inputs = all_inputs,
         transitive = [dep[LeanModuleInfo].private_closure for dep, _ in deps],
     )
 
