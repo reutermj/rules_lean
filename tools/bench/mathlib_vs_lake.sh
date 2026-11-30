@@ -8,7 +8,12 @@
 #   2. Bazel warm-up (caches the bootstrap and standard library)
 #   3. timed Bazel build, with every Lake-package module forced to recompile
 #
-# Set UNSANDBOXED=1 to run LeanCompile without the sandbox (which also needs path mapping off).
+# Environment:
+#   UNSANDBOXED=1      run LeanCompile without the sandbox (which also needs path mapping off)
+#   LEAN4_PATH=<dir>   bootstrap Lean from a local checkout instead of the pinned version
+#   BAZEL_EXTRA="..."  extra Bazel flags, e.g. "--@rules_lean//lean:stdlib_bundle"
+#   SKIP_LAKE=1        reuse an earlier lake-build.log in BENCH_DIR
+#   RUN_NAME=<name>    prefix of this run's result files (default: bazel)
 set -euo pipefail
 
 RULES_LEAN=$(cd "$(dirname "$0")/../.." && pwd)
@@ -17,7 +22,10 @@ mkdir -p "$BENCH"
 BENCH=$(cd "$BENCH" && pwd)
 MATHLIB_REV=af798d578731413b44689948db4669bd16a8aad9
 LEAN_RELEASE=v4.37.0-rc1
-BAZEL_FLAGS=(--repo_env=RULES_LEAN_LEAN4_PATH=)
+BAZEL_FLAGS=(--repo_env=RULES_LEAN_LEAN4_PATH=${LEAN4_PATH:-})
+# shellcheck disable=SC2206
+BAZEL_FLAGS+=(${BAZEL_EXTRA:-})
+RUN=${RUN_NAME:-bazel}
 if [ "${UNSANDBOXED:-}" = 1 ]; then
   BAZEL_FLAGS+=(--experimental_output_paths=off --strategy=LeanCompile=local)
 fi
@@ -38,12 +46,15 @@ if [ ! -d mathlib ]; then
 fi
 export PATH="$BENCH/lean-${LEAN_RELEASE#v}-linux/bin:$PATH"
 
-step "lake: resolving dependencies"
-(cd mathlib && lake resolve-deps >/dev/null)
-rm -rf mathlib/.lake/build mathlib/.lake/packages/*/.lake/build
-step "lake: cold build"
-{ time (cd mathlib && lake build Mathlib > "$BENCH/lake-build.log" 2>&1); } 2> lake-time.txt
-step "lake: done $(grep real lake-time.txt)"
+if [ "${SKIP_LAKE:-}" != 1 ]; then
+  step "lake: resolving dependencies"
+  (cd mathlib && lake resolve-deps >/dev/null)
+  rm -rf mathlib/.lake/build mathlib/.lake/packages/*/.lake/build
+  step "lake: cold build"
+  { time (cd mathlib && lake build Mathlib > "$BENCH/lake-build.log" 2>&1); } 2> lake-time.txt
+  step "lake: done $(grep real lake-time.txt)"
+
+fi
 
 cd "$RULES_LEAN"
 # Every Lake-package module gets a no-op option (maxHeartbeats at about its default) so it recompiles
@@ -66,21 +77,21 @@ PY
 
 step "bazel: warm-up"
 set_heartbeats 200001
-./bazel build "${BAZEL_FLAGS[@]}" @mathlib//:Mathlib > "$BENCH/bazel-warmup.log" 2>&1
-step "bazel: warm-up done $(grep Elapsed "$BENCH/bazel-warmup.log")"
+./bazel build "${BAZEL_FLAGS[@]}" @mathlib//:Mathlib > "$BENCH/$RUN-warmup.log" 2>&1
+step "bazel: warm-up done $(grep Elapsed "$BENCH/$RUN-warmup.log")"
 
 step "bazel: timed build"
 set_heartbeats 200002
-vmstat -w 10 > "$BENCH/vmstat.log" &
+vmstat -w 10 > "$BENCH/$RUN-vmstat.log" &
 VMSTAT=$!
 BEFORE=$(cpu)
-{ time ./bazel build "${BAZEL_FLAGS[@]}" --profile="$BENCH/bazel-timed.profile.gz" --noslim_profile \
-    @mathlib//:Mathlib > "$BENCH/bazel-timed.log" 2>&1; } 2> "$BENCH/bazel-timed-time.txt"
+{ time ./bazel build "${BAZEL_FLAGS[@]}" --profile="$BENCH/$RUN-timed.profile.gz" --noslim_profile \
+    @mathlib//:Mathlib > "$BENCH/$RUN-timed.log" 2>&1; } 2> "$BENCH/$RUN-timed-time.txt"
 AFTER=$(cpu)
 kill "$VMSTAT"
-echo "cpu jiffies before (user sys): $BEFORE" >> "$BENCH/bazel-timed-time.txt"
-echo "cpu jiffies after  (user sys): $AFTER" >> "$BENCH/bazel-timed-time.txt"
-step "bazel: done $(grep Elapsed "$BENCH/bazel-timed.log")"
+echo "cpu jiffies before (user sys): $BEFORE" >> "$BENCH/$RUN-timed-time.txt"
+echo "cpu jiffies after  (user sys): $AFTER" >> "$BENCH/$RUN-timed-time.txt"
+step "bazel: done $(grep Elapsed "$BENCH/$RUN-timed.log")"
 
-python3 -I "$RULES_LEAN/tools/bench/compare.py" "$BENCH/lake-build.log" "$BENCH/bazel-timed.profile.gz" > "$BENCH/compare.txt"
+python3 -I "$RULES_LEAN/tools/bench/compare.py" "$BENCH/lake-build.log" "$BENCH/$RUN-timed.profile.gz" > "$BENCH/$RUN-compare.txt"
 step "compared: see compare.txt"
