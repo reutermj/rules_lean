@@ -1,0 +1,63 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+load("//lean:defs.bzl", "lean_library", "lean_module", "lean_test")
+
+# gazelle:lean_module_root
+
+# Lean calling C and C++: `@[extern]` declarations implemented in a cc_library.
+cc_library(
+    name = "native",
+    srcs = [
+        "add.c",
+        "reverse.cc",
+    ],
+    deps = ["//lean:lean_h"],
+)
+
+lean_module(
+    name = "FfiNative",
+    src = "FfiNative.lean",
+    cc_deps = [":native"],
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "FfiNative",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//:__subpackages__"],
+)
+
+lean_module(
+    name = "FfiTest",
+    src = "FfiTest.lean",
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "FfiTest",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//:__subpackages__"],
+    deps = [":FfiNative"],
+)
+
+lean_test(
+    name = "native_test",
+    main = ":FfiTest",
+)
+
+# C calling Lean: a plain cc_test using `@[export]` functions through a lean_library.
+lean_module(
+    name = "FfiExport",
+    src = "FfiExport.lean",
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "FfiExport",
+    public_deps = ["@rules_lean//lean/stdlib:Init"],
+    visibility = ["//:__subpackages__"],
+)
+
+lean_library(
+    name = "export",
+    deps = [":FfiExport"],
+)
+
+cc_test(
+    name = "embed_test",
+    srcs = ["embed_test.c"],
+    # The runtime uses the local-exec TLS model, which only works in executables.
+    linkstatic = True,
+    deps = [":export"],
+)

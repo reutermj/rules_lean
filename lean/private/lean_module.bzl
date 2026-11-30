@@ -355,7 +355,7 @@ def _compile_c(ctx, c_file, deps, lean_h):
         linking_contexts = [lean_h.linking_context] + [
             dep[CcInfo].linking_context
             for dep, _ in deps
-        ],
+        ] + [dep[CcInfo].linking_context for dep in ctx.attr.cc_deps],
         alwayslink = True,
         # The runtime only supports static linking into executables (it uses the local-exec TLS
         # model), so per-module shared libraries would only bloat the action graph.
@@ -373,6 +373,10 @@ lean_module = rule(
         "all_deps": attr.label_list(
             doc = "Modules imported with `import all`.",
             providers = [LeanModuleInfo, CcInfo],
+        ),
+        "cc_deps": attr.label_list(
+            doc = "C/C++ libraries linked with the module, e.g. the implementations of its `@[extern]` declarations. They are linked into programs that use the module; they are not loaded while Lean elaborates it.",
+            providers = [CcInfo],
         ),
         "compile_data": attr.label_list(
             doc = "Files the module reads while it is elaborated, e.g. through `include_str`, which resolves paths relative to the source file.",

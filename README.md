@@ -77,6 +77,29 @@ lean_binary(
 
 See [examples/hello](examples/hello) for a complete project.
 
+## C and C++
+
+- **Lean calling C/C++:** implement `@[extern "sym"]` declarations in a `cc_library` that depends
+  on `@rules_lean//lean:lean_h`, and list it in the module's `cc_deps`. It is linked into every
+  program that uses the module.
+- **C/C++ calling Lean:** mark functions `@[export sym]` and depend on a `lean_library` of their
+  modules from a `cc_binary` or `cc_test` (with `linkstatic = True`, since the runtime is
+  static-only). The program initializes the runtime and its root modules before calling Lean:
+
+  ```c
+  void lean_initialize_runtime_module(void);  // not declared in lean.h
+  lean_object * initialize_MyModule(uint8_t builtin);
+
+  lean_initialize_runtime_module();  // or lean_initialize() if a module uses the `Lean` package
+  lean_object * res = initialize_MyModule(1);
+  if (!lean_io_result_is_ok(res)) { lean_io_result_show_error(res); return 1; }
+  lean_dec_ref(res);
+  lean_io_mark_end_initialization();
+  ```
+
+[test/ffi](test/ffi) has both. Calling `@[extern]` functions while Lean compiles a module (`#eval`,
+macros, tactics) is not supported yet: see docs/issues/compile-time-native-code.md.
+
 ## Lake packages
 
 The `lake` module extension fetches Lake packages from GitHub and generates their BUILD files,
@@ -154,6 +177,7 @@ after changing it, run `bazel run //lean/private/header:update`.
 ## Limitations
 
 - Tested on Linux x86-64 only.
-- Lake, `leanir` (separate code generation), plugins and shared libraries are not supported yet.
+- Not supported yet: native code during compilation (`precompileModules`, `extern_lib`, plugins),
+  `leanir` (separate code generation), and running Lake itself.
 - Module-system files cannot import legacy files; Lean itself rejects this.
 - See [docs/issues](docs/issues) for known issues.

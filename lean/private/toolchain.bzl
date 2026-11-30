@@ -42,3 +42,12 @@ lean_runtime = rule(
     doc = "Forwards the resolved Lean toolchain's runtime, so `cc_*` rules can depend on it.",
     toolchains = [LEAN_TOOLCHAIN_TYPE],
 )
+
+def _lean_headers_impl(ctx):
+    return [CcInfo(compilation_context = ctx.toolchains[LEAN_TOOLCHAIN_TYPE].lean_h.compilation_context)]
+
+lean_headers = rule(
+    implementation = _lean_headers_impl,
+    doc = "Forwards the resolved Lean toolchain's `lean.h`, for C/C++ code that implements or calls Lean functions.",
+    toolchains = [LEAN_TOOLCHAIN_TYPE],
+)
