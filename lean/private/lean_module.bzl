@@ -30,6 +30,7 @@ only opens the parts an import needs, so `inputs` holds just those: the action's
         "plain_files": "depset of modules' exported artifacts, for the setup file",
         "all_files": "depset of modules' artifacts including `.olean.private`, for the setup file",
         "inputs": "depset of the artifacts Lean reads for this kind of import",
+        "bundles": "depset of library bundles holding further modules (see `bundle_closure`)",
     },
 )
 
@@ -118,7 +119,27 @@ def _closure(plain_files = [], all_files = [], inputs = [], transitive = []):
         plain_files = depset(plain_files, transitive = [c.plain_files for c in transitive]),
         all_files = depset(all_files, transitive = [c.all_files for c in transitive]),
         inputs = depset(inputs, transitive = [c.inputs for c in transitive]),
+        bundles = depset(transitive = [c.bundles for c in transitive]),
     )
+
+def bundle_closure(bundle):
+    """A closure whose modules all come from one library bundle, for every kind of import."""
+    return _LeanClosureInfo(
+        plain_files = depset(),
+        all_files = depset(),
+        inputs = depset(),
+        bundles = depset([bundle]),
+    )
+
+def bundle_parts(info):
+    """The artifacts of every module in a `LeanModuleInfo`'s closure, for building a bundle."""
+    return depset(transitive = [info.private_closure.plain_files, info.private_closure.all_files])
+
+def bundle_line(file):
+    return "%s\t%s" % (_artifact_module(file), file.path)
+
+def _bundle_json(file):
+    return json.encode(file.path)
 
 def _import_closures(dep, flags):
     """What an importer needs for a direct import of `dep` with the given flags."""
@@ -206,6 +227,12 @@ def _lean_module_impl(ctx):
     if ctx.attr.package:
         # Lake passes the package to disambiguate native symbol names between packages.
         setup_args.add('"package":%s,' % json.encode(ctx.attr.package))
+    setup_args.add_joined(
+        imports.bundles,
+        join_with = ",",
+        format_joined = '"importBundles":[%s],',
+        map_each = _bundle_json,
+    )
     setup_args.add('"importArts":{"[anonymous]":[]')
     if is_module and any(["all" in flags for _, flags in deps]):
         # Lean rejects duplicate JSON keys, so a module reached both through `import all` and
@@ -235,7 +262,7 @@ def _lean_module_impl(ctx):
     ctx.actions.run(
         executable = lean_toolchain.compiler,
         arguments = [args, setup_args],
-        inputs = depset([ctx.file.src] + ctx.files.compile_data, transitive = [imports.inputs]),
+        inputs = depset([ctx.file.src] + ctx.files.compile_data, transitive = [imports.inputs, imports.bundles]),
         outputs = [olean, ilean, c_file] + extra_outputs,
         mnemonic = "LeanCompile",
         progress_message = "Compiling Lean module %s" % module,

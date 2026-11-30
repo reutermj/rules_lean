@@ -1,4 +1,4 @@
-load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "string_flag")
 load("//lean/private:bootstrap_stages.bzl", "BOOTSTRAP_STAGES", "DEFAULT_BOOTSTRAP_STAGE")
 load("//lean/private:toolchain.bzl", "lean_runtime")
 
@@ -30,5 +30,13 @@ string_flag(
 # The resolved toolchain's runtime, for `lean_binary`/`lean_test` and other `cc_*` rules.
 lean_runtime(
     name = "runtime",
+    visibility = ["//visibility:public"],
+)
+
+# Prototype: let user code import the standard library from one bundle file instead of thousands
+# of individual artifacts (docs/performance.md).
+bool_flag(
+    name = "stdlib_bundle",
+    build_setting_default = False,
     visibility = ["//visibility:public"],
 )

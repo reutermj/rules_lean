@@ -3,7 +3,8 @@
 load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
 load("//lean/private:bootstrap_stages.bzl", "DEFAULT_BOOTSTRAP_STAGE")
-load("//lean/private:lean_module.bzl", "LeanModuleInfo")
+load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load("//lean/private:lean_module.bzl", "LeanModuleInfo", "bundle_closure", "bundle_line", "bundle_parts")
 
 _BOOTSTRAP_STAGE = str(Label("//lean:bootstrap_stage"))
 
@@ -88,9 +89,21 @@ _previous_stage_transition = transition(
 
 def _lean_stdlib_module_impl(ctx):
     actual = ctx.attr.actual[0]
+    info = actual[LeanModuleInfo]
+    if ctx.attr._use_bundle[BuildSettingInfo].value and ctx.file.bundle:
+        # Importers read every standard library module from one bundle instead of thousands of
+        # individual files.
+        closure = bundle_closure(ctx.file.bundle)
+        info = LeanModuleInfo(
+            module = info.module,
+            public_closure = closure,
+            full_closure = closure,
+            all_closure = closure,
+            private_closure = closure,
+        )
     return [
         actual[DefaultInfo],
-        actual[LeanModuleInfo],
+        info,
         actual[CcInfo],
         actual[OutputGroupInfo],
     ]
@@ -107,6 +120,45 @@ standard library once more.""",
             cfg = _previous_stage_transition,
             mandatory = True,
             providers = [LeanModuleInfo, CcInfo],
+        ),
+        "bundle": attr.label(
+            doc = "The `lean_stdlib_bundle` holding this module, used with `--@rules_lean//lean:stdlib_bundle`.",
+            allow_single_file = True,
+        ),
+        "_use_bundle": attr.label(default = "//lean:stdlib_bundle"),
+    },
+)
+
+def _lean_stdlib_bundle_impl(ctx):
+    bundle = ctx.actions.declare_file(ctx.label.name + ".leanbundle")
+    parts = depset(transitive = [bundle_parts(dep[LeanModuleInfo]) for dep in ctx.attr.deps])
+    lines = ctx.actions.args()
+    lines.set_param_file_format("multiline")
+    lines.add_all(parts, map_each = bundle_line)
+    parts_file = ctx.actions.declare_file(ctx.label.name + ".parts")
+    ctx.actions.write(parts_file, lines)
+    ctx.actions.run(
+        executable = ctx.executable._tool,
+        arguments = ["-out", bundle.path, "-parts", parts_file.path],
+        inputs = depset([parts_file], transitive = [parts]),
+        outputs = [bundle],
+        mnemonic = "LeanBundle",
+        progress_message = "Bundling %d Lean modules" % len(ctx.attr.deps),
+    )
+    return [DefaultInfo(files = depset([bundle]))]
+
+lean_stdlib_bundle = rule(
+    implementation = _lean_stdlib_bundle_impl,
+    doc = "One library bundle with every module of the standard library, as built by the previous bootstrap stage.",
+    attrs = {
+        "deps": attr.label_list(
+            cfg = _previous_stage_transition,
+            providers = [LeanModuleInfo],
+        ),
+        "_tool": attr.label(
+            default = "//lean/private/bundle",
+            executable = True,
+            cfg = "exec",
         ),
     },
 )

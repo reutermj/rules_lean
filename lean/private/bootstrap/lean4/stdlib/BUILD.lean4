@@ -4,7 +4,7 @@
 # `lean_stdlib_module`.
 
 load("//:modules.bzl", "LEAN4_MODULES")
-load("@rules_lean//lean/private/bootstrap:stage_transition.bzl", "lean_stdlib_module")
+load("@rules_lean//lean/private/bootstrap:stage_transition.bzl", "lean_stdlib_bundle", "lean_stdlib_module")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -12,6 +12,12 @@ package(default_visibility = ["//visibility:public"])
     lean_stdlib_module(
         name = module,
         actual = label,
+        bundle = ":bundle",
     )
     for module, label in LEAN4_MODULES.items()
 ]
+
+lean_stdlib_bundle(
+    name = "bundle",
+    deps = LEAN4_MODULES.values(),
+)
