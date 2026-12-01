@@ -9,6 +9,7 @@ def _lean_toolchain_impl(ctx):
         compiler = ctx.attr.compiler[DefaultInfo].files_to_run,
         lean_h = ctx.attr.lean_h[CcInfo],
         runtime = ctx.attr.runtime[CcInfo],
+        sat_solver = ctx.attr.sat_solver[DefaultInfo].files_to_run,
     )]
 
 lean_toolchain = rule(
@@ -30,6 +31,12 @@ lean_toolchain = rule(
             doc = "`cc_library` with the runtime a Lean program links: the C runtime, the kernel and `lean_initialize()`.",
             mandatory = True,
             providers = [CcInfo],
+        ),
+        "sat_solver": attr.label(
+            doc = "The SAT solver `bv_decide` runs, with CaDiCaL's command line.",
+            default = Label("//lean/private/cadical"),
+            executable = True,
+            cfg = "exec",
         ),
     },
 )

@@ -276,8 +276,13 @@ def _lean_module_impl(ctx):
     args.add("-i", ilean)
     args.add("-c", c_file)
     args.add_all(ctx.attr.lean_args)
+
+    # `bv_decide` runs a SAT solver. `weak.` because modules that do not import it do not know the
+    # option.
+    args.add(lean_toolchain.sat_solver.executable, format = "-Dweak.sat.solver=%s")
     ctx.actions.run(
         executable = lean_toolchain.compiler,
+        tools = [lean_toolchain.sat_solver],
         arguments = [args, setup_args],
         inputs = depset([ctx.file.src] + ctx.files.compile_data, transitive = [imports.inputs, imports.bundles, dynlibs]),
         outputs = [olean, ilean, c_file] + extra_outputs,

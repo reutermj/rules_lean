@@ -16,6 +16,9 @@ bazel_dep(name = "gmp", version = "6.3.0.bcr.5")
 bazel_dep(name = "mimalloc", version = "3.5.3.bcr.2")
 bazel_dep(name = "openssl", version = "3.5.9.bcr.1")
 
+# The SAT solver of `bv_decide` (//lean/private/cadical).
+bazel_dep(name = "cadical", version = "3.0.0")
+
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 # libuv newer than the registry's 1.48, matching upstream Lean's pin; see

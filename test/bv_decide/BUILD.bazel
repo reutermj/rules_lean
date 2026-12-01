@@ -1,0 +1,21 @@
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_lean//lean:defs.bzl", "lean_module")
+
+# gazelle:lean_module_root
+
+build_test(
+    name = "bv_decide_test",
+    targets = [":BvDecide"],
+)
+
+lean_module(
+    name = "BvDecide",
+    src = "BvDecide.lean",
+    meta_deps = ["@rules_lean//lean/stdlib:Init"],
+    module = "BvDecide",
+    public_deps = [
+        "@rules_lean//lean/stdlib:Init",
+        "@rules_lean//lean/stdlib:Std.Tactic.BVDecide",
+    ],
+    visibility = ["//test/bv_decide:__subpackages__"],
+)

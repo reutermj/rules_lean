@@ -182,21 +182,23 @@ def _lean_sysroot_impl(ctx):
         out = ctx.actions.declare_file(root + "lib/lean/" + artifact_path(part))
         ctx.actions.symlink(output = out, target_file = part)
         files.append(out)
+    # Lake finds its installation, and `lean` finds `cadical`, from their own resolved paths
+    # (`IO.appPath`), so they must be real files rather than symlinks.
     lean = ctx.actions.declare_file(root + "bin/lean")
-    ctx.actions.symlink(output = lean, target_file = ctx.executable.lean, is_executable = True)
-
-    # Lake finds its installation from its own resolved path (`IO.appPath`), so it must be a real
-    # file next to `lean` rather than a symlink.
     lake = ctx.actions.declare_file(root + "bin/lake")
-    ctx.actions.run_shell(
-        command = 'cp "$1" "$2"',
-        arguments = [ctx.executable.lake.path, lake.path],
-        inputs = [ctx.executable.lake],
-        outputs = [lake],
-        mnemonic = "LeanSysrootLake",
-        progress_message = "Copying lake into %{label}",
-    )
-    all_files = depset(files + [lean, lake])
+    for src, out in [(ctx.executable.lean, lean), (ctx.executable.lake, lake)]:
+        ctx.actions.run_shell(
+            command = 'cp "$1" "$2"',
+            arguments = [src.path, out.path],
+            inputs = [src],
+            outputs = [out],
+            mnemonic = "LeanSysrootCopy",
+            progress_message = "Copying %s into %%{label}" % src.basename,
+        )
+    # `bv_decide` looks for `cadical` next to `lean`.
+    cadical = ctx.actions.declare_file(root + "bin/cadical")
+    ctx.actions.symlink(output = cadical, target_file = ctx.executable._cadical, is_executable = True)
+    all_files = depset(files + [lean, lake, cadical])
     return [
         DefaultInfo(files = all_files),
         LeanSysrootInfo(lake = lake, files = all_files),
@@ -214,5 +216,10 @@ build `lean` and `lake` are linked from). For running `lake` itself.""",
         ),
         "lake": attr.label(executable = True, mandatory = True, cfg = "target"),
         "lean": attr.label(executable = True, mandatory = True, cfg = "target"),
+        "_cadical": attr.label(
+            default = Label("//lean/private/cadical"),
+            executable = True,
+            cfg = "target",
+        ),
     },
 )

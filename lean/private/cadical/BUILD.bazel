@@ -1,0 +1,9 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+
+# The SAT solver `bv_decide` runs; see main.cpp.
+cc_binary(
+    name = "cadical",
+    srcs = ["main.cpp"],
+    visibility = ["//visibility:public"],
+    deps = ["@cadical"],
+)
