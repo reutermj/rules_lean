@@ -277,7 +277,7 @@
   "moduleExtensions": {
     "//lake:extensions.bzl%lake": {
       "general": {
-        "bzlTransitiveDigest": "tkjnVO9dux5fDRLda0A/c6X0yxvGCQj3FiTVxjzIqUQ=",
+        "bzlTransitiveDigest": "Umk2IN5tEO2FULBYxkXvaGY92pFyg5Ks1c2Ili8NOMc=",
         "usagesDigest": "i4HyOsDigMoc2iVagdsVxeVU1RY0Ah8tzfyW0aXKwmM=",
         "recordedInputs": [
           "REPO_MAPPING:,bazel_skylib bazel_skylib+",

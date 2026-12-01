@@ -214,12 +214,15 @@ build `lean` and `lake` are linked from). For running `lake` itself.""",
             cfg = _previous_stage_transition,
             providers = [LeanModuleInfo],
         ),
-        "lake": attr.label(executable = True, mandatory = True, cfg = "target"),
-        "lean": attr.label(executable = True, mandatory = True, cfg = "target"),
+        # The exec configuration builds optimized binaries, the same ones that compile modules: the
+        # sysroot's tools run on this machine, and the target configuration's default `fastbuild`
+        # makes `lean` about 8x slower.
+        "lake": attr.label(executable = True, mandatory = True, cfg = "exec"),
+        "lean": attr.label(executable = True, mandatory = True, cfg = "exec"),
         "_cadical": attr.label(
             default = Label("//lean/private/cadical"),
             executable = True,
-            cfg = "target",
+            cfg = "exec",
         ),
     },
 )
